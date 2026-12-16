@@ -114,7 +114,7 @@ data class GpuInfo(
             val samsung = Build.MANUFACTURER.equals("samsung", ignoreCase = true)
             return GpuInfo(
                 name = when {
-                    family == Family.POWERVR -> systemDriverName(SystemVulkanDriver.gpuName(), VulkanInfo.cachedOrNull())
+                    family == Family.POWERVR -> powerVrName(systemDriverName(SystemVulkanDriver.gpuName(), VulkanInfo.cachedOrNull()), TensorSoc.current())
                     mali != null && mali.isNotEmpty() -> mali
                     !adreno -> Build.HARDWARE.ifBlank { UNNAMED }
                     model > 0 -> "Adreno $model"
@@ -130,6 +130,10 @@ data class GpuInfo(
 
         fun systemDriverName(gpu: String, vulkan: Map<String, String>?): String =
             vulkan?.get("device")?.takeIf { it.contains(gpu, ignoreCase = true) } ?: gpu
+
+        /** The chip's own GPU name until the Vulkan driver has been asked for its name. */
+        internal fun powerVrName(name: String, tensor: TensorSoc?): String =
+            if (name == "PowerVR" && tensor?.powerVr == true) tensor.gpu else name
 
         internal fun verifiedOn(model: Int, device: String): Boolean =
             model == 722 && device.equals("Retroid Pocket Duo", ignoreCase = true)

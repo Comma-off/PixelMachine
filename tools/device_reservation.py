@@ -35,7 +35,7 @@ class UnconfirmedClaim(DeviceResolutionError):
 
 
 ROOT = "/data/local/tmp/droiddeck-reservations"
-STANDARD = "com.droiddeck.launcher"
+STANDARD = "com.pixel.machine"
 CONTROL = f"/sdcard/Android/data/{STANDARD}/files/.dd-personal"
 SNAPSHOT = f"""set -e
 read up rest < /proc/uptime
@@ -172,7 +172,7 @@ fi
 done
 echo saved
 ) 9>>lock
-am broadcast -a com.droiddeck.launcher.RESERVATION_CHANGED -n {STANDARD}/.ui.ReservationRefresh >/dev/null 2>&1 || true
+am broadcast -a com.droiddeck.launcher.RESERVATION_CHANGED -n {STANDARD}/com.droiddeck.launcher.ui.ReservationRefresh >/dev/null 2>&1 || true
 am broadcast --receiver-registered-only -a com.droiddeck.launcher.RESERVATION_CHANGED -p {shlex.quote(package)} >/dev/null 2>&1 || true
 if [ "$(if [ -f {CONTROL} ]; then cat {CONTROL}; fi)" != {expected} ]; then echo changed; fi"""
     reply = shell(adb, serial, script)

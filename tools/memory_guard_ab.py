@@ -22,8 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from adb_device import DeviceResolutionError, resolve_serial  # noqa: E402
 
 TOOLS = Path(__file__).resolve().parent
-PACKAGE = "com.droiddeck.launcher"
-SESSION = f"{PACKAGE}/.SessionActivity"
+PACKAGE = "com.pixel.machine"
+SESSION = f"{PACKAGE}/com.droiddeck.launcher.SessionActivity"
 HOG_PATH = "/data/local/tmp/dd-memory-hog.sh"
 HOG_MOUNT = "/dev/dd-memory-hog"
 SEED_PATH = "/data/local/tmp/dd-memory-burst.bin"
@@ -84,7 +84,7 @@ def activity_count(activities_dump: str, activity: str) -> int:
 
 
 def guard_count(activities_dump: str) -> int:
-    return activity_count(activities_dump, f"{PACKAGE}/.session.KeepTopActivity")
+    return activity_count(activities_dump, f"{PACKAGE}/com.droiddeck.launcher.session.KeepTopActivity")
 
 
 def session_count(activities_dump: str) -> int:

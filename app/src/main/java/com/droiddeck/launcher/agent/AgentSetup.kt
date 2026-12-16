@@ -140,7 +140,7 @@ object AgentSetup {
     private val main = Handler(Looper.getMainLooper())
     /** Advanced by every Allow, so a connection check started before it cannot overwrite what it found. */
     private var connectionGeneration = 0
-    private const val REPO = "https://github.com/Droid-Deck/DroidDeck.git"
+    private const val REPO = "https://github.com/Comma-off/PixelMachine.git"
     private const val CHECKOUT = "/root/DroidDeck"
     private val HELPERS = listOf("android-open", "dd-gh-login", "droiddeckctl", "droiddeck-scenario")
     /** DroidDeck's own skills (tools/agent/skills), given to every harness. */

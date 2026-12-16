@@ -88,7 +88,7 @@ internal class DeviceReservation(
     }
 
     companion object {
-        const val STANDARD = "com.droiddeck.launcher"
+        const val STANDARD = "com.pixel.machine"
         const val CHANGED = "com.droiddeck.launcher.RESERVATION_CHANGED"
 
         fun read(context: Context): DeviceReservation {

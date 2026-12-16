@@ -1,19 +1,29 @@
 package com.droiddeck.launcher.session
 
+import android.os.PowerManager
+import com.droiddeck.launcher.gpu.TensorSoc
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GameThreadHintsTest {
-    @Test fun `hints run on the Snapdragon 8 Elite only`() {
+    @Test fun `hints run on Tensor and the Snapdragon 8 Elite only`() {
         assertTrue(GameThreadHints.supported("CQ8725S"))
         assertTrue(GameThreadHints.supported("SM8750"))
         assertTrue(GameThreadHints.supported("QTI SM8750"))
         assertTrue(GameThreadHints.supported("QTI SM8750P"))
+        for (tensor in listOf("Tensor", "GS201", "Tensor G3", "Tensor G4", "Tensor G5", "Tensor G6"))
+            assertTrue(tensor, GameThreadHints.supported(tensor))
+        assertFalse(GameThreadHints.supported("Tensor G55"))
         assertFalse(GameThreadHints.supported("SM8650"))
         assertFalse(GameThreadHints.supported("SM8850"))
         assertFalse(GameThreadHints.supported(""))
+    }
+
+    @Test fun `the boost ends at severe heat on Tensor and critical elsewhere`() {
+        assertEquals(PowerManager.THERMAL_STATUS_SEVERE, GameThreadHints.hotStatus(TensorSoc.G5))
+        assertEquals(PowerManager.THERMAL_STATUS_CRITICAL, GameThreadHints.hotStatus(null))
     }
 
     @Test fun `a thread joins above 60 percent and leaves under 15`() {

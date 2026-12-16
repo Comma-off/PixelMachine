@@ -8,16 +8,16 @@ import memory_guard_ab as ab
 
 ACTIVITIES = """\
 Display #2 (activities from top to bottom):
-  * Task{b24f3e8 #1421 type=standard A=10120:com.droiddeck.launcher.keeptop U=0 visible=true visibleRequested=true mode=fullscreen translucent=true sz=1}
-    * Hist  #0: ActivityRecord{10082571 u0 com.droiddeck.launcher/.session.KeepTopActivity t1421}
+  * Task{b24f3e8 #1421 type=standard A=10120:com.pixel.machine.keeptop U=0 visible=true visibleRequested=true mode=fullscreen translucent=true sz=1}
+    * Hist  #0: ActivityRecord{10082571 u0 com.pixel.machine/com.droiddeck.launcher.session.KeepTopActivity t1421}
   * Task{3002b72 #6 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
     * Task{b347c40 #7 type=home A=10082:com.android.launcher3 nonResizable U=0 rootTaskId=6 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
     * Task{1ea585a #1448 type=home A=10130:rip.moth.cocoonshell nonResizable U=0 rootTaskId=6 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
 
 Display #0 (activities from top to bottom):
-  * Task{972c91 #1434 type=standard A=10120:com.droiddeck.launcher U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
-    * Hist  #1: ActivityRecord{240807202 u0 com.droiddeck.launcher/.session.KeepTopActivity t1633}
-    * Hist  #0: ActivityRecord{126627493 u0 com.droiddeck.launcher/.SessionActivity t1434}
+  * Task{972c91 #1434 type=standard A=10120:com.pixel.machine U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+    * Hist  #1: ActivityRecord{240807202 u0 com.pixel.machine/com.droiddeck.launcher.session.KeepTopActivity t1633}
+    * Hist  #0: ActivityRecord{126627493 u0 com.pixel.machine/com.droiddeck.launcher.SessionActivity t1434}
   * Task{93ad796 #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
     * Task{ae41383 #1408 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher U=0 rootTaskId=1 visible=true visibleRequested=true mode=fullscreen translucent=true sz=1}
 """
@@ -25,11 +25,11 @@ Display #0 (activities from top to bottom):
 WINDOWS = """\
   Window #19 Window{6dc6ad8 u0 NavigationBar2}:
     mDisplayId=2 rootTaskId=1 mSession=Session{1 2:u0a1} mClient=android.os.BinderProxy@1
-  Window #20 Window{cde10e4 u0 com.droiddeck.launcher}:
+  Window #20 Window{cde10e4 u0 com.pixel.machine}:
     mDisplayId=2 rootTaskId=1 mSession=Session{2 3:u0a120} mClient=android.os.BinderProxy@2
-  Window #21 Window{d8e62b4 u0 com.droiddeck.launcher/com.droiddeck.launcher.session.KeepTopActivity}:
+  Window #21 Window{d8e62b4 u0 com.pixel.machine/com.droiddeck.launcher.session.KeepTopActivity}:
     mDisplayId=2 taskId=1425 mSession=Session{2 3:u0a120} mClient=android.os.BinderProxy@3
-  Window #22 Window{aeb9be7 u0 com.droiddeck.launcher}:
+  Window #22 Window{aeb9be7 u0 com.pixel.machine}:
     mDisplayId=0 rootTaskId=1 mSession=Session{2 3:u0a120} mClient=android.os.BinderProxy@4
 """
 
@@ -46,9 +46,9 @@ EVENTS = """\
 11-19 22:50:33.400   514   514 I killinfo: [25557,10120,0,0,94252,1,79084]
 11-19 22:50:29.811  2034  3827 I am_proc_died: [0,31749,rip.moth.cocoonshell,102,2]
 11-19 22:50:30.199  2034  3827 I am_proc_died: [0,2286,rip.moth.cocoonshell,102,2]
-11-19 22:50:33.535  2034 10103 I am_proc_died: [0,25557,com.droiddeck.launcher,0,2]
+11-19 22:50:33.535  2034 10103 I am_proc_died: [0,25557,com.pixel.machine,0,2]
 11-19 22:50:34.551  2034 11587 I wm_task_to_front: [0,1408,0]
-11-19 22:42:44.766  2034  2707 I wm_create_activity: [0,1239004,1628,com.droiddeck.launcher/.session.KeepTopActivity,NULL,NULL,NULL,411107328]
+11-19 22:42:44.766  2034  2707 I wm_create_activity: [0,1239004,1628,com.pixel.machine/com.droiddeck.launcher.session.KeepTopActivity,NULL,NULL,NULL,411107328]
 11-19 22:42:44.816 16856 16856 I wm_on_top_resumed_lost_called: [24689759,com.droiddeck.launcher.SessionActivity,topStateChangedWhenResumed]
 11-19 22:42:44.817 16856 16856 I wm_on_top_resumed_lost_called: [24689760,com.droiddeck.launcher.MainActivity,pausing]
 """
@@ -68,7 +68,7 @@ class DumpParsingTest(unittest.TestCase):
 
     def test_android_13_activity_records_are_counted(self):
         self.assertEqual(1, ab.session_count(
-            "    * Hist  #1: ActivityRecord{e1ec207 u0 com.droiddeck.launcher/.SessionActivity} t14519}\n"))
+            "    * Hist  #1: ActivityRecord{e1ec207 u0 com.pixel.machine/com.droiddeck.launcher.SessionActivity} t14519}\n"))
 
     def test_the_visible_app_stands_in_when_no_home_is_on_the_other_display(self):
         dump = ("Display #4 (activities from top to bottom):\n"
@@ -117,7 +117,7 @@ class SummaryTest(unittest.TestCase):
         summary = ab.summarize_events(EVENTS)
         self.assertEqual(3, summary["lmkd_kills"])
         self.assertEqual(1, summary["lmkd_kills_down_to_adj0"])
-        self.assertEqual({"com.droiddeck.launcher": 1, "rip.moth.cocoonshell": 2}, summary["processes_died"])
+        self.assertEqual({"com.pixel.machine": 1, "rip.moth.cocoonshell": 2}, summary["processes_died"])
         self.assertEqual(0, summary["droiddeck_died_at_adj"])
         self.assertEqual(1, summary["session_top_lost"])
         self.assertEqual(1, summary["task_to_front"])

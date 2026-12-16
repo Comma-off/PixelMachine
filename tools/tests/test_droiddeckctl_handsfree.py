@@ -374,7 +374,7 @@ class DeviceTest(unittest.TestCase):
 class AppFrontTest(unittest.TestCase):
     RUNNING = {"ok": True, "session": {"running": True, "suspended": False}}
     FRONT = {"ok": True, "command": "resume", "front": True}
-    SESSION_TOP = b"  topResumedActivity=ActivityRecord{1 u0 com.droiddeck.launcher/.SessionActivity t5}"
+    SESSION_TOP = b"  topResumedActivity=ActivityRecord{1 u0 com.pixel.machine/com.droiddeck.launcher.SessionActivity t5}"
     OTHER_TOP = b"  topResumedActivity=ActivityRecord{1 u0 com.other.app/.Main t9}"
 
     def run_front(self, answers, tops=()):

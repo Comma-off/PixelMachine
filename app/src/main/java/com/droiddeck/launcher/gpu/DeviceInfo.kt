@@ -16,12 +16,12 @@ object DeviceInfo {
         val vk = VulkanInfo.query()
         val gpu = GpuInfo.detect()
         return listOf(
-            chip(), gpu(context, gpu), cpu(), memory(context), system(), vulkan(context, vk), drivers(context, gpu),
+            chip(), gpu(context, gpu), cpu(), memory(context), system(), vulkan(context, vk), drivers(context, gpu, vk),
         ).filter { it.rows.isNotEmpty() }
     }
 
     fun text(sections: List<Section>): String = buildString {
-        append("DroidDeck device info\n")
+        append("PixelMachine device info\n")
         for (s in sections) {
             append('\n').append(s.title).append('\n')
             for ((k, v) in s.rows) append("  ").append(k).append(": ").append(v).append('\n')
@@ -132,7 +132,7 @@ object DeviceInfo {
         hw[PackageManager.FEATURE_VULKAN_HARDWARE_LEVEL]?.let { add("Android hardware level", it.toString()) }
     })
 
-    private fun drivers(context: Context, gpu: GpuInfo) = Section("Drivers DroidDeck uses", buildList<Pair<String, String>> {
+    private fun drivers(context: Context, gpu: GpuInfo, vk: Map<String, String>) = Section("Drivers PixelMachine uses", buildList<Pair<String, String>> {
         add("Driver mode", SessionPrefs.gpuDriverMode(context))
         val turnip = TurnipDriver(context)
         val choice = turnip.effectiveId()
@@ -142,8 +142,16 @@ object DeviceInfo {
         val linux = LinuxVulkanDriverManager(context)
         val id = SessionPrefs.linuxDriver(context)
         add("Game driver", hostRoute(context) ?: if (id.isEmpty()) builtinDriverLabel(powerVr, runtime = true) else "${linux.getDriverName(id)} ${linux.getDriverVersion(id)}".trim())
+        if (powerVr && TensorSoc.current()?.powerVr == true && oldPowerVrDriver(vk["api"]))
+            add("Note", "Older PowerVR driver (Vulkan ${vk["api"]}): install the latest Android update for Google's newer one")
         if (gpu.oneUi8Gen2) add("Note", "One UI on an 8 Gen 2: needs the OneUI Turnip build")
     })
+
+    /** Pixel 10 shipped with a Vulkan 1.3 PowerVR driver; Google's later Android updates carry a Vulkan 1.4 one. */
+    internal fun oldPowerVrDriver(api: String?): Boolean {
+        val parts = api.orEmpty().split('.').mapNotNull { it.trim().toIntOrNull() }
+        return parts.size >= 2 && (parts[0] < 1 || (parts[0] == 1 && parts[1] < 4))
+    }
 
     internal fun hostRoute(context: Context): String? = when {
         com.droiddeck.launcher.session.VenusComponent.wanted(context) -> "Mali (Venus)"

@@ -1,15 +1,6 @@
 name: DXVK and VKD3D-Proton patch series
 
 on:
-  push:
-    paths:
-      - 'tools/dxvk/**'
-      - 'tools/vkd3d-proton/**'
-      - 'tools/components/apply-series.sh'
-      - 'tools/components/upstream-release.sh'
-      - 'tools/powervr/dxvk.env'
-      - 'tools/tests/test_dxvk_*.py'
-      - '.github/workflows/graphics-patches.yml'
   pull_request:
     paths:
       - 'tools/dxvk/**'

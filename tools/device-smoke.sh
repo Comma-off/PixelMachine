@@ -26,7 +26,7 @@ this covers what that does not: display changes and foldable states.
 EOF
 }
 
-pkg=com.droiddeck.launcher
+pkg=com.pixel.machine
 serial=${ADB_SERIAL:-${ANDROID_SERIAL:-}}
 apk=
 do_density=1
@@ -162,8 +162,8 @@ if [ -n "$apk" ]; then
 fi
 packages=$(sh_ pm list packages "$pkg") || { echo "could not query installed packages" >&2; exit 2; }
 if ! printf '%s\n' "$packages" | grep -Fxq "package:$pkg"; then echo "package $pkg is not installed" >&2; exit 2; fi
-if ! launch=$(sh_ am start -n "$pkg/.MainActivity") || printf '%s\n' "$launch" | grep -q '^Error'; then
-  bad "could not launch $pkg/.MainActivity"
+if ! launch=$(sh_ am start -n "$pkg/com.droiddeck.launcher.MainActivity") || printf '%s\n' "$launch" | grep -q '^Error'; then
+  bad "could not launch $pkg/com.droiddeck.launcher.MainActivity"
 fi
 sleep 6
 pid=$(app_pid)

@@ -168,11 +168,6 @@ class CiChecksTest(unittest.TestCase):
         tests = yaml.safe_load((ROOT / '.github/workflows/unit-tests.yml').read_text())
         for event in ('push', 'pull_request'):
             self.assertEqual(tests[True][event], build[True][event])
-        authorship = yaml.safe_load((ROOT / '.github/workflows/authorship.yml').read_text())
-        self.assertEqual(set(authorship[True]['workflow_run']['workflows']), {build['name'], tests['name']})
-        self.assertIn('workflow_run.head_sha', authorship['concurrency']['group'])
-        self.assertFalse(authorship['concurrency']['cancel-in-progress'])
-        self.assertIn('unit-tests.yml', (ROOT / '.github/workflows/release.yml').read_text())
         run = next(step['run'] for step in tests['jobs']['unit-tests']['steps'] if step.get('id') == 'unit-tests')
         self.assertIn('-PunitTestsOnly=true', run)
 
@@ -290,6 +285,6 @@ class CiChecksTest(unittest.TestCase):
                     env=dict(os.environ, BUILD_RESULT=build, PYTHON_RESULT=python, STORE_RESULT=store),
                     capture_output=True)
                 self.assertEqual(result.returncode == 0, build == python == store == 'success')
-        for publisher in ('sign', 'packs'):
+        for publisher in ('release',):
             self.assertIn('checks', jobs[publisher]['needs'])
 

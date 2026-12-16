@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="steamvr_recovery_title">Grafis SteamVR berhenti</string>
-    <string name="steamvr_recovery_countdown">DroidDeck akan dimulai ulang dalam %1$d detik untuk mereset grafis dan membuka kembali SteamVR. Game Anda yang sedang berjalan akan ditutup; progres yang belum disimpan tidak dapat dipulihkan.</string>
+    <string name="steamvr_recovery_countdown">PixelMachine akan dimulai ulang dalam %1$d detik untuk mereset grafis dan membuka kembali SteamVR. Game Anda yang sedang berjalan akan ditutup; progres yang belum disimpan tidak dapat dipulihkan.</string>
     <string name="steamvr_recovery_repeated">Gangguan grafis muncul lagi setelah mulai ulang baru-baru ini. Pemulihan otomatis dijeda agar tidak terjadi pengulangan terus-menerus. Memulai ulang akan menutup game Anda; progres yang belum disimpan tidak dapat dipulihkan.</string>
     <string name="steamvr_recovery_restart">Mulai ulang sekarang</string>
     <string name="steamvr_recovery_cancel">Biarkan terbuka</string>
     <string name="steamvr_recovery_restarting">Mereset grafis dan membuka kembali SteamVR…</string>
-    <string name="steamvr_recovery_failed">DroidDeck tidak bisa dimulai ulang secara otomatis. Tutup aplikasi sepenuhnya, lalu buka lagi.</string>
-    <string name="app_name">DroidDeck</string>
+    <string name="steamvr_recovery_failed">PixelMachine tidak bisa dimulai ulang secara otomatis. Tutup aplikasi sepenuhnya, lalu buka lagi.</string>
+    <string name="app_name">PixelMachine</string>
     <string-array name="loading_hints">
         <item>Saat pertama kali dijalankan, Steam akan diunduh. Ini mungkin memerlukan beberapa menit.</item>
         <item>Kontrolermu terlihat oleh Steam sebagai kontroler Steam Deck. Ubah menjadi pad Steam Controller, DualShock 4, DualSense, atau Xbox 360 di pengaturan sesi; perubahan berlaku pada sesi berikutnya.</item>
@@ -17,10 +17,10 @@
         <item>Mode latensi rendah di menu sesi mengirim input kontroler pada 1000 Hz, bukan 250 Hz, dengan sedikit tambahan penggunaan CPU dan baterai.</item>
         <item>Setiap gim punya profilnya sendiri dengan Proton, FEX, komponen, dan pengaturan lingkungan.</item>
         <item>Menu sesi memiliki tombol mikrofon untuk obrolan suara dan tombol Jeda sekarang untuk membekukan sesi sesuai permintaan.</item>
-        <item>Seret HUD DroidDeck untuk memindahkannya, cubit untuk mengubah ukurannya, dan dorong ke luar tepi layar untuk menambatkannya sebagai tab FPS kecil.</item>
+        <item>Seret HUD PixelMachine untuk memindahkannya, cubit untuk mengubah ukurannya, dan dorong ke luar tepi layar untuk menambatkannya sebagai tab FPS kecil.</item>
         <item>Pada konsol genggam layar ganda, layar bawah dapat menampilkan unduhan, notifikasi, tangkapan layar, dan obrolan Steam. Tukar layar menempatkan gim di sana.</item>
-        <item>Tambahkan pustaka Steam dari kartu SD, drive USB, atau SSD, dan DroidDeck menyatukan semua gim di Pustaka kamu.</item>
-        <item>Toko memungkinkanmu masuk ke Epic Games, GOG, Xbox, EA, Battle.net, Ubisoft Connect, Amazon Games, itch.io, dan Game Jolt, lalu memasang dan memperbarui gim mereka dari DroidDeck.</item>
+        <item>Tambahkan pustaka Steam dari kartu SD, drive USB, atau SSD, dan PixelMachine menyatukan semua gim di Pustaka kamu.</item>
+        <item>Toko memungkinkanmu masuk ke Epic Games, GOG, Xbox, EA, Battle.net, Ubisoft Connect, Amazon Games, itch.io, dan Game Jolt, lalu memasang dan memperbarui gim mereka dari PixelMachine.</item>
         <item>Komponen seperti FEX, DXVK, dan VKD3D-Proton memperbarui diri sendiri, dan Proton Experimental ARM64 menjadi default, atau Proton 11.0 ARM64 setelah build tersebut terpasang.</item>
         <item>Geser masuk dari tepi kanan untuk membuka menu sesi: mode touchpad, Keyboard PC, Mode latensi rendah, Profil gim, dan lainnya.</item>
         <item>Gim berjalan lambat? Batasi frame rate di Akses cepat, lalu coba versi Proton lain atau preset FEX lain di komponen gim.</item>
@@ -165,7 +165,7 @@
     <string name="user_apps_remove_confirm">Tekan lagi untuk menghapus</string>
     <string name="user_apps_stop_session">Hentikan sesi untuk menghapus</string>
     <string name="user_apps_script_linked">Menjalankan %1$s dari foldernya, ditautkan ke dalam sesi tempatnya berada. Menghapus aplikasi ini tidak memengaruhi folder tersebut.</string>
-    <string name="user_apps_script_copied">Menjalankan %1$s dari salinan foldernya di dalam DroidDeck. Menghapus aplikasi ini menghapus salinannya, bukan aslinya.</string>
+    <string name="user_apps_script_copied">Menjalankan %1$s dari salinan foldernya di dalam PixelMachine. Menghapus aplikasi ini menghapus salinannya, bukan aslinya.</string>
     <string name="user_apps_runtime_required">Instal runtime Linux terlebih dahulu</string>
     <string name="user_apps_file_gone">File tersebut sudah tidak ada</string>
     <string name="user_apps_no_space">Penyimpanan tidak cukup: menyalin folder memerlukan %1$s</string>
@@ -200,8 +200,8 @@
     <string name="app_fex_off">Nonaktif</string>
     <string name="app_fex_hint">FEX menjalankan program Linux x86 di perangkat ARM64 ini. Otomatis menggunakannya saat program dibuat untuk x86.</string>
     <string name="app_fex_x86">%1$s melalui FEX</string>
-    <string name="app_fex_not_ready">Program ini dibuat untuk PC %1$s dan berjalan melalui FEX, yang belum disiapkan. Buka Steam sekali saat masuk: DroidDeck akan mengunduh FEX dan Steam Linux Runtime yang diperlukan, lalu ini akan terbuka.</string>
-    <string name="session_proot_missing">proot DroidDeck tidak dapat diunduh. Periksa koneksi lalu coba lagi. Sesi tidak dimulai karena proot cadangan terlalu lambat untuk bermain.</string>
+    <string name="app_fex_not_ready">Program ini dibuat untuk PC %1$s dan berjalan melalui FEX, yang belum disiapkan. Buka Steam sekali saat masuk: PixelMachine akan mengunduh FEX dan Steam Linux Runtime yang diperlukan, lalu ini akan terbuka.</string>
+    <string name="session_proot_missing">proot PixelMachine tidak dapat diunduh. Periksa koneksi lalu coba lagi. Sesi tidak dimulai karena proot cadangan terlalu lambat untuk bermain.</string>
     <string name="session_powervr_missing">Lingkungan grafis PowerVR tidak dapat diunduh. Periksa koneksi dan coba lagi.</string>
     <string name="session_graphics_runtime_failed">Lingkungan grafis tidak dapat disiapkan, jadi sesi tidak dimulai.</string>
     <string name="session_game_environment_failed">Lingkungan game tidak dapat disiapkan, jadi sesi tidak dimulai.</string>
@@ -243,13 +243,13 @@
     <string name="edit_app_save">Simpan</string>
     <string name="add_app_checking_folder">Memeriksa folder…</string>
     <string name="add_app_folder_linked">Foldernya ditautkan ke dalam sesi: %1$s</string>
-    <string name="add_app_folder_copied">Foldernya berisi program Linux, yang tidak dapat dijalankan dari penyimpanan bersama, sehingga disalin ke dalam DroidDeck (%1$s).</string>
+    <string name="add_app_folder_copied">Foldernya berisi program Linux, yang tidak dapat dijalankan dari penyimpanan bersama, sehingga disalin ke dalam PixelMachine (%1$s).</string>
     <string name="add_app_confirm">Tambah</string>
     <string name="add_app_cancel">Batal</string>
     <string name="add_app_runtime_required">Instal runtime Linux dari Penyiapan terlebih dahulu.</string>
     <string name="add_app_busy">Tunggu %1$s selesai.</string>
     <string name="steam_compat_label">Kompatibel</string>
-    <string name="proton_compatible_note">Build yang ditandai “%1$s” di menu Kompatibilitas Steam memiliki perbaikan prefix dari DroidDeck dan dapat menjalankan gim di sini. Defaultnya adalah Proton Experimental ARM64 (%1$s), atau Proton 11.0 ARM64 (%1$s) setelah build yang lebih baru itu terinstal. Entri Proton asli milik Valve tanpa tanda ini tidak dapat menjalankan gim di perangkat ini.</string>
+    <string name="proton_compatible_note">Build yang ditandai “%1$s” di menu Kompatibilitas Steam memiliki perbaikan prefix dari PixelMachine dan dapat menjalankan gim di sini. Defaultnya adalah Proton Experimental ARM64 (%1$s), atau Proton 11.0 ARM64 (%1$s) setelah build yang lebih baru itu terinstal. Entri Proton asli milik Valve tanpa tanda ini tidak dapat menjalankan gim di perangkat ini.</string>
     <string name="proton_installed_compatible">Terinstal %1$s · %2$s</string>
     <string name="common_cancel">Batal</string>
     <string name="common_auto">Otomatis</string>
@@ -317,7 +317,7 @@
     <string name="back_double_tap_window">Jeda ketuk dua kali</string>
     <string name="back_tap_ms">%1$d ms</string>
     <string name="brightness_permission_title">Izinkan kontrol kecerahan</string>
-    <string name="brightness_permission_text">Siapkan kontrol kecerahan di DroidDeck.</string>
+    <string name="brightness_permission_text">Siapkan kontrol kecerahan di PixelMachine.</string>
     <string name="back_menu_then_qam">Menu → QAM</string>
     <string name="back_qam_then_menu">QAM → Menu</string>
     <string name="mode_session">Sesi</string>
@@ -348,7 +348,7 @@
     <string name="mode_suspend_note">Otomatis menjeda di latar belakang dan melanjutkan saat ditampilkan. Manual menunggu Lanjutkan. Tidak pernah terus berjalan.</string>
     <string name="mode_startup">Mulai</string>
     <string name="mode_startup_session">Buka saat peluncuran</string>
-    <string name="mode_startup_session_hint">Memulai sesi ini saat DroidDeck diluncurkan.</string>
+    <string name="mode_startup_session_hint">Memulai sesi ini saat PixelMachine diluncurkan.</string>
     <string name="mode_decky_checking">Memeriksa rilis…</string>
     <string name="mode_decky_ready">Siap menginstal %1$s.</string>
     <string name="mode_decky_none">Tidak ditemukan build yang kompatibel. Coba lagi nanti.</string>
@@ -366,8 +366,8 @@
     <string name="mode_client">Klien</string>
     <string name="mode_mangoapp">Overlay performa</string>
     <string name="mode_mangoapp_hint">Nonaktifkan jika gim crash atau layar menjadi hitam di mode Deck. Berlaku pada sesi berikutnya.</string>
-    <string name="mode_return_after_game">Kembali ke DroidDeck setelah bermain</string>
-    <string name="mode_return_after_game_hint">Saat gim yang Anda mulai dari DroidDeck atau peluncur lain ditutup, Steam keluar dengan rapi (save cloud selesai lebih dulu) dan Anda kembali ke sana. Nonaktif: tetap di Steam.</string>
+    <string name="mode_return_after_game">Kembali ke PixelMachine setelah bermain</string>
+    <string name="mode_return_after_game_hint">Saat gim yang Anda mulai dari PixelMachine atau peluncur lain ditutup, Steam keluar dengan rapi (save cloud selesai lebih dulu) dan Anda kembali ke sana. Nonaktif: tetap di Steam.</string>
     <string name="mode_shader_precache">Pra-cache shader</string>
     <string name="mode_shader_precache_hint">Steam mengunduh shader siap pakai untuk gim Anda dan memprosesnya di latar belakang, sehingga gim lebih jarang tersendat. Menonaktifkannya menghemat data, penyimpanan, dan baterai; gim membuat shader sambil dimainkan. Sama dengan setelan Downloads &gt; Shader Pre-Caching di Steam. Berlaku pada sesi berikutnya.</string>
     <string name="mode_steam_repair">Perbaiki klien Steam</string>
@@ -449,7 +449,7 @@
     <string name="mode_wifi_open_settings">Buka setelan</string>
     <string name="mode_wifi_continue">Lanjutkan</string>
     <string name="mode_wifi_explain_title">Aktifkan pencarian Wi-Fi?</string>
-    <string name="mode_wifi_explain_text">Android memerlukan izin Lokasi untuk membaca nama Wi-Fi dan menemukan jaringan di sekitar. DroidDeck menggunakan akses ini untuk menampilkan jaringan tersebut di Steam. Kami tidak melacak lokasi Anda. Akses internet tetap berfungsi tanpa izin ini.</string>
+    <string name="mode_wifi_explain_text">Android memerlukan izin Lokasi untuk membaca nama Wi-Fi dan menemukan jaringan di sekitar. PixelMachine menggunakan akses ini untuk menampilkan jaringan tersebut di Steam. Kami tidak melacak lokasi Anda. Akses internet tetap berfungsi tanpa izin ini.</string>
     <string name="mode_storage">Penyimpanan gim</string>
     <string name="mode_storage_auto">Otomatis - kartu SD jika ada, ditambah folder Games Anda</string>
     <string name="mode_storage_auto_none">Otomatis - folder Games Anda, ditambah kartu SD jika ada (tidak ada sekarang)</string>
@@ -469,7 +469,7 @@
     <string name="libraries_found_hint">Ditemukan di perangkat ini · %1$s · %2$s</string>
     <string name="libraries_add_found">Tambah</string>
     <string name="libraries_access_title">Temukan pustaka di penyimpanan internal</string>
-    <string name="libraries_access_hint">Izinkan akses semua file agar DroidDeck dapat melihat pustaka Steam yang disimpan aplikasi lain di penyimpanan internal</string>
+    <string name="libraries_access_hint">Izinkan akses semua file agar PixelMachine dapat melihat pustaka Steam yang disimpan aplikasi lain di penyimpanan internal</string>
     <string name="libraries_access_allow">Izinkan</string>
     <string name="libraries_used_inner">Ditambahkan %1$s, pustaka Steam di dalam folder yang Anda pilih</string>
     <string name="mode_storage_note">Gim yang melakukan streaming aset dari SD atau penyimpanan bersama dapat tersendat.</string>
@@ -586,7 +586,7 @@
     <string name="comp_nightlies_count">Tersedia · %1$d</string>
     <string name="comp_channel_stable">Stabil</string>
     <string name="comp_channel_nightly">Nightly</string>
-    <string name="comp_refresh_to_list">Segarkan untuk melihat daftar paket DroidDeck.</string>
+    <string name="comp_refresh_to_list">Segarkan untuk melihat daftar paket PixelMachine.</string>
     <string name="comp_nothing_new">Tidak ada yang baru sejak pemeriksaan terakhir.</string>
     <string name="comp_import_wcp">Impor .wcp</string>
     <string name="comp_restore_original">Pulihkan yang asli dari Proton ini</string>
@@ -598,7 +598,7 @@
     <string name="comp_tag_new">Baru</string>
     <string name="comp_tag_stored">Tersimpan</string>
     <string name="comp_mode_title">Cara build dipilih</string>
-    <string name="comp_mode_auto_detail">Build DroidDeck terbaru, selalu mutakhir</string>
+    <string name="comp_mode_auto_detail">Build PixelMachine terbaru, selalu mutakhir</string>
     <string name="comp_mode_manual_detail">Pilih dan pasang build sendiri</string>
     <string name="comp_auto_title">Auto menjaga %1$s tetap mutakhir</string>
     <string name="comp_auto_hint">Build baru dipasang di latar belakang. Jika game yang sebelumnya berjalan tertutup dalam hitungan detik dua kali, Auto kembali ke build yang berfungsi.</string>
@@ -641,8 +641,8 @@
     <string name="perf_gpu">GPU</string>
     <string name="perf_cap_off">Nonaktif</string>
     <string name="perf_gpuclock">Pertahankan GPU pada clock tertingginya</string>
-    <string name="perf_menu_fan_off">Kipas mati di menu DroidDeck</string>
-    <string name="perf_menu_fan_off_hint">Game Space menyalakan kipas setiap kali DroidDeck terbuka. Opsi ini membuatnya tetap mati di layar utama dan menu Steam. Setelan kipas Game Space berlaku lagi saat game dimulai.</string>
+    <string name="perf_menu_fan_off">Kipas mati di menu PixelMachine</string>
+    <string name="perf_menu_fan_off_hint">Game Space menyalakan kipas setiap kali PixelMachine terbuka. Opsi ini membuatnya tetap mati di layar utama dan menu Steam. Setelan kipas Game Space berlaku lagi saat game dimulai.</string>
     <string name="perf_fixes">Perbaikan sesi</string>
     <string name="perf_sysmem">Turnip: rendering sysmem</string>
     <string name="perf_sysmem_hint">Berlaku untuk klien Steam dan gim. Diperlukan pada Adreno 710/720/722.</string>
@@ -953,7 +953,7 @@
     <string name="setup_language_system">Default sistem (%1$s)</string>
     <string name="setup_language_system_short">Default sistem</string>
     <string name="setup_app_scale">Skala aplikasi</string>
-    <string name="setup_app_scale_hint">Teks dan kontrol DroidDeck</string>
+    <string name="setup_app_scale_hint">Teks dan kontrol PixelMachine</string>
     <string name="setup_app_scale_default">%1$d%% (Default)</string>
     <string name="setup_theme">Tema</string>
     <string name="setup_theme_hint">Tampilan peluncur</string>
@@ -961,11 +961,11 @@
     <string name="setup_launcher_icon_dark">Gelap</string>
     <string name="setup_launcher_icon_light">Terang</string>
     <string name="setup_home">Gunakan sebagai Layar Utama</string>
-    <string name="setup_home_on">DroidDeck dapat menjadi aplikasi Utama</string>
-    <string name="setup_home_off">DroidDeck tidak pernah ditawarkan sebagai aplikasi Utama</string>
+    <string name="setup_home_on">PixelMachine dapat menjadi aplikasi Utama</string>
+    <string name="setup_home_off">PixelMachine tidak pernah ditawarkan sebagai aplikasi Utama</string>
     <string name="setup_home_page">Tombol Beranda membuka</string>
-    <string name="setup_home_page_hint">Halaman yang ditampilkan saat DroidDeck menjadi aplikasi Beranda dan Anda menekan tombol Beranda</string>
-    <string name="setup_home_game_space_first">Di Tambahkan Game, setel DroidDeck ke Sertakan</string>
+    <string name="setup_home_page_hint">Halaman yang ditampilkan saat PixelMachine menjadi aplikasi Beranda dan Anda menekan tombol Beranda</string>
+    <string name="setup_home_game_space_first">Di Tambahkan Game, setel PixelMachine ke Sertakan</string>
     <string name="setup_orientation">Orientasi</string>
     <string name="setup_launcher_orientation">Orientasi peluncur</string>
     <string name="setup_launcher_orientation_auto">Ikuti rotasi perangkat</string>
@@ -995,7 +995,7 @@
     <string name="setup_default_home">Aplikasi Utama default</string>
     <string name="setup_choose_home">Pilih aplikasi Utama</string>
     <string name="setup_hide_home_from_recents">Sembunyikan peluncur dari Aplikasi terbaru saat tidak aktif</string>
-    <string name="setup_hide_home_from_recents_hint">Hanya berlaku saat DroidDeck menjadi aplikasi Beranda default dan tidak ada sesi yang berjalan.</string>
+    <string name="setup_hide_home_from_recents_hint">Hanya berlaku saat PixelMachine menjadi aplikasi Beranda default dan tidak ada sesi yang berjalan.</string>
     <string name="setup_choose">Pilih</string>
     <string name="setup_linux_apps">Aplikasi Linux (beta)</string>
     <string name="setup_tool_files">File</string>
@@ -1065,16 +1065,16 @@
     <string name="store_website">Situs web</string>
     <string name="store_verified">Terverifikasi</string>
     <string name="upd_title">Pembaruan</string>
-    <string name="upd_build">DroidDeck %1$s · %2$s</string>
+    <string name="upd_build">PixelMachine %1$s · %2$s</string>
     <string name="upd_checked">Diperiksa %1$s</string>
     <string name="upd_not_checked">Belum diperiksa</string>
-    <string name="upd_perm_title">Izinkan DroidDeck memperbarui dirinya sendiri</string>
+    <string name="upd_perm_title">Izinkan PixelMachine memperbarui dirinya sendiri</string>
     <string name="upd_perm_text">Pada layar berikutnya, aktifkan Izinkan dari sumber ini, lalu kembali. Pembaruan akan berlanjut secara otomatis.</string>
     <string name="upd_open_settings">Buka setelan</string>
     <string name="upd_not_now">Nanti saja</string>
     <string name="upd_signed_status">Ditandatangani berbeda</string>
     <string name="upd_signed_headline">Tidak dapat memperbarui di tempat</string>
-    <string name="upd_signed_detail">Salinan ini tidak ditandatangani dengan kunci rilis DroidDeck, sehingga pembaruan tidak dapat diinstal menimpanya. Hapus instalasinya untuk beralih.</string>
+    <string name="upd_signed_detail">Salinan ini tidak ditandatangani dengan kunci rilis PixelMachine, sehingga pembaruan tidak dapat diinstal menimpanya. Hapus instalasinya untuk beralih.</string>
     <string name="upd_available">Pembaruan tersedia</string>
     <string name="upd_blocked_status">Tidak dapat diinstal</string>
     <string name="upd_switch">Siap untuk beralih</string>
@@ -1096,7 +1096,7 @@
     <string name="upd_stop_session">Hentikan sesi yang berjalan untuk memperbarui.</string>
     <string name="upd_less">Lebih sedikit</string>
     <string name="upd_more">Lebih banyak</string>
-    <string name="upd_new_stable">DroidDeck %1$s</string>
+    <string name="upd_new_stable">PixelMachine %1$s</string>
     <string name="upd_new_preview">Build Preview baru</string>
     <string name="upd_new_test">Build pengujian PR #%1$d</string>
     <string name="upd_mb">%1$d MB</string>
@@ -1136,7 +1136,7 @@
     <string name="upd_lab">Build Lab</string>
     <string name="lab_builds">Build Lab</string>
     <string name="lab_in_use">Sedang digunakan</string>
-    <string name="lab_paused_row">Dijeda setelah Android mengoptimalkan ulang DroidDeck</string>
+    <string name="lab_paused_row">Dijeda setelah Android mengoptimalkan ulang PixelMachine</string>
     <string name="lab_not_loaded">Tidak dimuat: %1$s</string>
     <string name="lab_waiting">Menunggu mulai ulang</string>
     <string name="lab_kept">Dipertahankan</string>
@@ -1154,17 +1154,17 @@
     <string name="lab_delete_confirm">Hapus sekarang</string>
     <string name="lab_restart_failed">Tidak dapat menyiapkan mulai ulang: %1$s. Pasangkan debug nirkabel di Penyiapan lalu coba lagi.</string>
     <string name="lab_installed_title">Build Lab terpasang</string>
-    <string name="lab_installed_text">DroidDeck dimulai ulang pada %1$s</string>
+    <string name="lab_installed_text">PixelMachine dimulai ulang pada %1$s</string>
     <string name="lab_paused_title">Build Lab dijeda</string>
-    <string name="lab_paused_text">Android mengoptimalkan ulang DroidDeck, sehingga %1$s tidak dimuat. Buka Pembaruan untuk memulai ulang dengannya.</string>
+    <string name="lab_paused_text">Android mengoptimalkan ulang PixelMachine, sehingga %1$s tidak dimuat. Buka Pembaruan untuk memulai ulang dengannya.</string>
     <string name="lab_off_title">Build Lab dinonaktifkan</string>
-    <string name="lab_off_other_install">Build itu dibuat untuk versi DroidDeck lain. Disimpan di Pembaruan.</string>
-    <string name="lab_off_did_not_start">DroidDeck gagal dimulai dengannya dua kali.</string>
+    <string name="lab_off_other_install">Build itu dibuat untuk versi PixelMachine lain. Disimpan di Pembaruan.</string>
+    <string name="lab_off_did_not_start">PixelMachine gagal dimulai dengannya dua kali.</string>
     <string name="rail_agent">Dev Harness</string>
     <string name="agent_channel_name">Agen</string>
     <string name="agent_working">Agen sedang bekerja</string>
     <string name="agent_missing">Pasang Claude Code di lingkungan pengguna Linux untuk menggunakan agen.</string>
-    <string name="agent_hint">Tanyakan tentang sebuah game, crash, atau perubahan pada DroidDeck</string>
+    <string name="agent_hint">Tanyakan tentang sebuah game, crash, atau perubahan pada PixelMachine</string>
     <string name="agent_send">Kirim</string>
     <string name="agent_new">Percakapan baru</string>
     <string name="agent_stop">Hentikan</string>
@@ -1173,20 +1173,20 @@
     <string name="agent_storage_confirm">Hapus sekarang</string>
     <string name="agent_storage_claude">Claude Code</string>
     <string name="agent_storage_codex">Codex</string>
-    <string name="agent_storage_source">Kode sumber DroidDeck</string>
+    <string name="agent_storage_source">Kode sumber PixelMachine</string>
     <string name="agent_storage_caches">Cache unduhan</string>
     <string name="agent_storage_source_warning">Perubahan yang tidak di-push akan hilang</string>
     <string name="agent_storage_caches_warning">Build akan mengunduhnya lagi</string>
     <string name="agent_storage_reinstall_warning">Penyiapan dapat memasangnya lagi; sesi login tetap tersimpan</string>
-    <string name="agent_resumed">DroidDeck dimulai ulang pada build Lab Anda. Lanjutkan dari mana Anda berhenti.</string>
-    <string name="agent_empty">Tanyakan mengapa sebuah game tidak bisa dijalankan, minta penjelasan sebuah log, atau minta untuk mengubah DroidDeck lalu coba perubahannya di perangkat ini.</string>
+    <string name="agent_resumed">PixelMachine dimulai ulang pada build Lab Anda. Lanjutkan dari mana Anda berhenti.</string>
+    <string name="agent_empty">Tanyakan mengapa sebuah game tidak bisa dijalankan, minta penjelasan sebuah log, atau minta untuk mengubah PixelMachine lalu coba perubahannya di perangkat ini.</string>
     <string name="agent_failed">Gagal: %1$s</string>
     <string name="agent_exited">%1$s berakhir (kode keluar %2$d)</string>
     <string name="agent_stopped">Dihentikan</string>
     <string name="agent_no_reply">Berakhir tanpa balasan</string>
     <string name="agent_retry">Coba lagi</string>
     <string name="agent_setting_up">Menyiapkan agen</string>
-    <string name="agent_rebuild_lab">Buat ulang build Lab %1$s saya untuk versi DroidDeck yang terpasang, lalu mulai ulang dengannya.</string>
+    <string name="agent_rebuild_lab">Buat ulang build Lab %1$s saya untuk versi PixelMachine yang terpasang, lalu mulai ulang dengannya.</string>
     <string name="agent_tokens">%1$s masuk · %2$s keluar</string>
     <string name="agent_thinking">Sedang berpikir</string>
     <string name="agent_thought">Pemikiran</string>
@@ -1253,7 +1253,7 @@
     <string name="agent_lab_stage_starting">Memulai</string>
     <string name="agent_lab_stage_building">%1$d%%</string>
     <string name="agent_lab_stage_packaging">Mengemas</string>
-    <string name="agent_lab_stage_restarting">Memulai ulang DroidDeck pada build tersebut</string>
+    <string name="agent_lab_stage_restarting">Memulai ulang PixelMachine pada build tersebut</string>
     <string name="agent_lab_stage_ready">Selesai</string>
     <string name="agent_lab_stage_failed">Gagal: %1$s</string>
     <string name="agent_setup_title">Siapkan agen</string>
@@ -1261,7 +1261,7 @@
     <string name="agent_setup_retry">Coba lagi</string>
     <string name="agent_setup_done">Mulai mengobrol</string>
     <string name="agent_step_connection">Koneksi perangkat</string>
-    <string name="agent_step_connection_hint">Debugging nirkabel, agar agen dapat melihat dan mengendalikan DroidDeck</string>
+    <string name="agent_step_connection_hint">Debugging nirkabel, agar agen dapat melihat dan mengendalikan PixelMachine</string>
     <string name="agent_step_install">Instal %1$s</string>
     <string name="agent_step_install_hint">Ke dalam userland Linux, beserta git, gh, dan adb</string>
     <string name="agent_step_sign_in">Masuk ke %1$s</string>
@@ -1289,7 +1289,7 @@
     <string name="agent_action_install">Pasang</string>
     <string name="agent_action_sign_in">Masuk</string>
     <string name="upd_pr">PR #%1$d</string>
-    <string name="upd_not_built">Tidak dibuat untuk salinan DroidDeck ini</string>
+    <string name="upd_not_built">Tidak dibuat untuk salinan PixelMachine ini</string>
     <string name="upd_updated">Diperbarui %1$s</string>
     <string name="upd_test_name">pengujian PR #%1$d</string>
     <string name="upd_while_ago">beberapa waktu lalu</string>
@@ -1309,11 +1309,11 @@
     <string name="gate_fix_for_me">Perbaiki untuk saya</string>
     <string name="gate_toggle_steps">Aktifkan “Nonaktifkan batasan proses turunan”, lalu kembali. Biarkan Opsi pengembang tetap aktif, atau sakelarnya akan nonaktif lagi.</string>
     <string name="gate_open_dev">Buka Opsi pengembang</string>
-    <string name="gate_no_toggle">Versi Android ini tidak memiliki sakelar untuk itu, sehingga DroidDeck mengubahnya melalui Debugging nirkabel. Membutuhkan waktu sekitar satu menit, tanpa komputer.</string>
+    <string name="gate_no_toggle">Versi Android ini tidak memiliki sakelar untuk itu, sehingga PixelMachine mengubahnya melalui Debugging nirkabel. Membutuhkan waktu sekitar satu menit, tanpa komputer.</string>
     <string name="gate_needs_wifi">Debugging nirkabel memerlukan Wi-Fi. Jaringan apa pun berfungsi; tidak perlu internet.</string>
     <string name="gate_step1">Buka Setelan → Opsi pengembang → Debugging nirkabel dan aktifkan</string>
     <string name="gate_step2">Ketuk “Pasangkan perangkat dengan kode pemasangan”</string>
-    <string name="gate_step3">Masukkan kode ke notifikasi DroidDeck</string>
+    <string name="gate_step3">Masukkan kode ke notifikasi PixelMachine</string>
     <string name="pairguide_build_number">Di Tentang ponsel, ketuk Nomor build 7 kali</string>
     <string name="pairguide_wireless">Aktifkan Proses debug nirkabel</string>
     <string name="pairguide_pair">Buka Proses debug nirkabel, lalu ketuk “Sambungkan perangkat dengan kode penyambungan”</string>
@@ -1428,7 +1428,7 @@
     <string name="desktop_removing">Menghapus desktop</string>
     <string name="desktop_removed">Desktop dihapus</string>
     <string name="desktop_cleaning_legacy">Menghapus file LXQt lama</string>
-    <string name="desktop_removal_unknown">Perbarui DroidDeck sebelum menghapus versi desktop ini.</string>
+    <string name="desktop_removal_unknown">Perbarui PixelMachine sebelum menghapus versi desktop ini.</string>
     <string name="content_linux_desktop">Desktop Linux</string>
     <string name="content_linux_desktop_hint">KDE Plasma, Firefox, dan emulator Anda</string>
     <string name="games_empty">Gim yang Anda instal di Steam akan muncul di sini setelah sesi.</string>
@@ -1472,8 +1472,8 @@
     <string name="gpu_hide_other">Sembunyikan driver untuk GPU lain</string>
     <string name="gpu_show_other">Tampilkan driver untuk GPU lain</string>
     <string name="gpu_ubwc_title">Kompatibilitas UBWC</string>
-    <string name="gpu_ubwc_hint">Coba Aktif atau Nonaktif jika Steam atau Android menampilkan garis-garis atau berkedip. Berlaku untuk kedua driver setelah DroidDeck dimulai ulang.</string>
-    <string name="gpu_ubwc_restart">Mulai ulang DroidDeck untuk menerapkan.</string>
+    <string name="gpu_ubwc_hint">Coba Aktif atau Nonaktif jika Steam atau Android menampilkan garis-garis atau berkedip. Berlaku untuk kedua driver setelah PixelMachine dimulai ulang.</string>
+    <string name="gpu_ubwc_restart">Mulai ulang PixelMachine untuk menerapkan.</string>
     <string name="gpu_set_with_display">Diatur bersama driver tampilan: %1$s membawa keduanya.</string>
     <string name="gpu_set_with_runtime">Diatur bersama driver runtime: %1$s membawa keduanya.</string>
     <string name="gpu_runtime_hint">Digunakan oleh gim dan desktop.</string>
@@ -1481,7 +1481,7 @@
     <string name="gpu_auto_by_gpu">Otomatis - dipilih berdasarkan GPU</string>
     <string name="gpu_manage">Unduh, impor, atau hapus…</string>
     <string name="gpu_in_use_caps">DIGUNAKAN</string>
-    <string name="gpu_builtin">Driver bawaan DroidDeck</string>
+    <string name="gpu_builtin">Driver bawaan PixelMachine</string>
     <string name="gpu_matched_pair">Driver runtime dan tampilan diatur bersama sebagai pasangan yang cocok.</string>
     <string name="gpu_recommended_for">Direkomendasikan untuk GPU ini: %1$s.</string>
     <string name="gpu_refresh_hint">Segarkan untuk mencari driver bagi GPU ini.</string>
@@ -1591,7 +1591,7 @@
     <string name="unfolded_controls_with_controller_hint">Tetap tampilkan kontrol sentuh ini saat pengontrol terhubung.</string>
     <string name="pip_suspended">Ditangguhkan</string>
     <string name="pip_not_ready">Gambar dalam gambar tersedia setelah sesi siap.</string>
-    <string name="pip_permission">Izinkan gambar dalam gambar untuk DroidDeck di setelan Android.</string>
+    <string name="pip_permission">Izinkan gambar dalam gambar untuk PixelMachine di setelan Android.</string>
     <string name="pip_unavailable">Android tidak dapat membuka gambar dalam gambar.</string>
     <string name="game_more">Lainnya</string>
     <string name="game_edit_art">Edit gambar</string>
@@ -1606,7 +1606,7 @@
     <string name="game_link_copied">Tautan peluncuran disalin</string>
     <string name="game_shortcut_unsupported">Launcher ini tidak dapat menambahkan pintasan. Gunakan Salin tautan peluncuran.</string>
     <string name="game_link_invalid">Tautan peluncuran game tidak valid.</string>
-    <string name="game_link_missing">Game ini tidak lagi ada di pustaka DroidDeck Anda.</string>
+    <string name="game_link_missing">Game ini tidak lagi ada di pustaka PixelMachine Anda.</string>
     <string name="game_link_session_busy">Hentikan sesi saat ini sebelum meluncurkan game Steam.</string>
     <string name="game_link_failed">Tidak dapat mengirim game ke Steam. Coba luncurkan lagi.</string>
     <string name="setup_retry_removal">Ulangi penghapusan</string>
@@ -1699,7 +1699,7 @@
     <string name="upd_unknown_apps_failed">Tidak dapat membuka setelan Android “Instal aplikasi tidak dikenal”</string>
     <string name="upd_couldnt_check">Tidak dapat memeriksa: %1$s</string>
     <string name="upd_link_missing">Build %1$s tidak lagi dipublikasikan</string>
-    <string name="upd_no_download">Build ini tidak memiliki unduhan untuk salinan DroidDeck ini</string>
+    <string name="upd_no_download">Build ini tidak memiliki unduhan untuk salinan PixelMachine ini</string>
     <string name="upd_stop_first">Hentikan sesi yang berjalan dulu, baru perbarui</string>
     <string name="upd_stage_downloading">Mengunduh</string>
     <string name="upd_stage_installing">Menginstal</string>
@@ -1728,22 +1728,22 @@
     <string name="drivers_recommended_unpublished">Driver yang direkomendasikan belum dirilis saat ini</string>
     <string name="drivers_downloading_pair">Mengunduh %1$s %2$s…</string>
     <string name="drivers_updated_to">Diperbarui ke %1$s %2$s.</string>
-    <string name="drivers_updated_to_restart">Diperbarui ke %1$s %2$s. Driver tampilan berlaku setelah DroidDeck dimulai ulang.</string>
+    <string name="drivers_updated_to_restart">Diperbarui ke %1$s %2$s. Driver tampilan berlaku setelah PixelMachine dimulai ulang.</string>
     <string name="drivers_auto_waits_for_session">Pembaruan driver menunggu sesi berhenti.</string>
     <string name="drivers_auto_waits_for_network">%1$s %2$s akan diunduh setelah keluar dari data seluler dan penghemat baterai.</string>
     <string name="drivers_skipping_bad">%1$s %2$s tidak bisa menjalankan game di sini, jadi Otomatis tetap memakai driver yang berhasil.</string>
     <string name="drivers_rolled_back">%1$s dua kali tidak bisa menjalankan game, jadi Otomatis kembali ke driver yang berfungsi.</string>
     <string name="drivers_switched_to">Beralih ke %1$s %2$s.</string>
-    <string name="drivers_switched_to_restart">Beralih ke %1$s %2$s. Driver tampilan berlaku setelah DroidDeck dimulai ulang.</string>
+    <string name="drivers_switched_to_restart">Beralih ke %1$s %2$s. Driver tampilan berlaku setelah PixelMachine dimulai ulang.</string>
     <string name="drivers_using">Menggunakan %1$s %2$s.</string>
-    <string name="drivers_using_restart">Menggunakan %1$s %2$s. Driver tampilan berlaku setelah DroidDeck dimulai ulang.</string>
+    <string name="drivers_using_restart">Menggunakan %1$s %2$s. Driver tampilan berlaku setelah PixelMachine dimulai ulang.</string>
     <string name="drivers_using_quest">Driver tampilan bawaan Quest dan runtime bawaan sedang dipakai.</string>
-    <string name="drivers_using_quest_restart">Driver tampilan bawaan Quest dan runtime bawaan sedang dipakai. Driver tampilan berlaku setelah DroidDeck dimulai ulang.</string>
+    <string name="drivers_using_quest_restart">Driver tampilan bawaan Quest dan runtime bawaan sedang dipakai. Driver tampilan berlaku setelah PixelMachine dimulai ulang.</string>
     <string name="drivers_not_a_driver">Bukan zip driver: bukan driver AdrenoTools, Turnip -Linux, maupun bundle Android + Linux</string>
     <string name="drivers_import_failed">Impor gagal: %1$s</string>
     <string name="drivers_imported_unnamed">Driver diimpor</string>
     <string name="drivers_using_bundle">Menggunakan %1$s sebagai driver runtime dan tampilan.</string>
-    <string name="drivers_using_bundle_restart">Menggunakan %1$s sebagai driver runtime dan tampilan. Driver tampilan berlaku setelah DroidDeck dimulai ulang.</string>
+    <string name="drivers_using_bundle_restart">Menggunakan %1$s sebagai driver runtime dan tampilan. Driver tampilan berlaku setelah PixelMachine dimulai ulang.</string>
     <string name="drivers_deleted_bundle">Dihapus %1$s (kedua driver)</string>
     <string name="drivers_deleted">Dihapus %1$s</string>
     <string name="drivers_release_status">Terbaru: %1$s · diperiksa %2$s</string>
@@ -1757,7 +1757,7 @@
     <plurals name="drivers_ago_days">
         <item quantity="other">%1$d hari lalu</item>
     </plurals>
-    <string name="drivers_checking_sources">Memeriksa Banners-Turnip, WinNative, dan DroidDeck…</string>
+    <string name="drivers_checking_sources">Memeriksa Banners-Turnip, WinNative, dan PixelMachine…</string>
     <string name="drivers_check_failed">pemeriksaan gagal</string>
     <string name="drivers_installed_pick_either">Terinstal %1$s - pilih di salah satu daftar untuk mengatur kedua driver</string>
     <string name="drivers_installed_pick">Terinstal %1$s - pilih di menu</string>
@@ -1973,7 +1973,7 @@
     <string name="fm_decline">Tolak</string>
     <string name="fm_drive_not_readable">%1$s terpasang tetapi tidak dapat dibaca saat ini</string>
     <string name="fm_drive_access_title">Izinkan akses ke %1$s</string>
-    <string name="fm_drive_access_text">Android mengizinkan DroidDeck melihat drive ini tetapi tidak membacanya. Aktifkan Akses semua file untuk DroidDeck, lalu kembali.</string>
+    <string name="fm_drive_access_text">Android mengizinkan PixelMachine melihat drive ini tetapi tidak membacanya. Aktifkan Akses semua file untuk PixelMachine, lalu kembali.</string>
     <string name="fm_list_view">Tampilan daftar</string>
     <string name="fm_grid_view">Tampilan kisi</string>
     <string name="fm_search">Cari</string>
@@ -2132,12 +2132,12 @@
     <string name="bottom_page_chat">Obrolan &amp; suara</string>
     <string name="bottom_chat_why">Baca dan balas obrolan Steam di sini sementara gim tetap berjalan di layar utama. Fitur ini menggunakan akun yang dipakai untuk masuk ke Steam.</string>
     <string name="bottom_chat_not_signed_in">Steam belum memiliki info masuk web untuk dibagikan, jadi masuklah di sini sekali.</string>
-    <string name="bottom_chat_stopped">Android menutup halaman obrolan saat DroidDeck berada di latar belakang. Halaman akan terbuka lagi saat Anda kembali ke DroidDeck.</string>
+    <string name="bottom_chat_stopped">Android menutup halaman obrolan saat PixelMachine berada di latar belakang. Halaman akan terbuka lagi saat Anda kembali ke PixelMachine.</string>
     <string name="bottom_chat_open">Buka Steam Chat</string>
     <string name="bottom_chat_close">Tutup obrolan</string>
     <string name="bottom_chat_mic_on">Mik aktif</string>
     <string name="bottom_chat_mic_off">Mik mati</string>
-    <string name="bottom_chat_mic_unavailable">Mik mati untuk gim ini. Untuk berbicara, aktifkan Mikrofon di setelan Steam DroidDeck (Audio) lalu mulai gim lagi.</string>
+    <string name="bottom_chat_mic_unavailable">Mik mati untuk gim ini. Untuk berbicara, aktifkan Mikrofon di setelan Steam PixelMachine (Audio) lalu mulai gim lagi.</string>
     <string name="bottom_chat_volume">Volume %1$d%%</string>
     <string name="bottom_bar_hide">Sembunyikan bilah</string>
     <string name="bottom_bar_show">Tampilkan bilah</string>
@@ -2265,7 +2265,7 @@
     <string name="nexus_installing">Memasang %1$s di %2$s</string>
     <string name="nexus_installed">%1$s terpasang di %2$s.</string>
     <string name="nexus_file_gone">Nexus Mods tidak lagi menyediakan file ini.</string>
-    <string name="nexus_free_download">Tekan \"Slow download\" di Nexus Mods. DroidDeck memasang file saat situs menyerahkannya.</string>
+    <string name="nexus_free_download">Tekan \"Slow download\" di Nexus Mods. PixelMachine memasang file saat situs menyerahkannya.</string>
     <string name="nexus_empty">%1$s tidak berisi file.</string>
     <string name="nexus_needs">Membutuhkan</string>
     <string name="nexus_need_missing">Tidak ada</string>
@@ -2363,7 +2363,7 @@
     <string name="flatpakmgr_not_ready">Siapkan Flatpak terlebih dahulu</string>
     <string name="flatpakmgr_starting">Memulai</string>
     <string name="flatpakmgr_exit_status">Flatpak keluar dengan status %1$d</string>
-    <string name="flatpakmgr_wrong_arch">%1$s dibuat untuk %2$s, yang tidak dapat dijalankan DroidDeck. Aplikasi Flatpak di sini memerlukan versi ARM64 atau x86_64.</string>
+    <string name="flatpakmgr_wrong_arch">%1$s dibuat untuk %2$s, yang tidak dapat dijalankan PixelMachine. Aplikasi Flatpak di sini memerlukan versi ARM64 atau x86_64.</string>
     <string name="flatpakmgr_installing">Menginstal %1$s</string>
     <string name="flatpakmgr_updating">Memperbarui %1$s</string>
     <string name="flatpakmgr_removing">Menghapus %1$s</string>
@@ -2442,7 +2442,7 @@
     <string name="adbfix_not_confirmed">Android tidak mengonfirmasi bahwa batas proses turunan telah diubah: %1$s</string>
     <string name="adbfix_no_pairing">Tidak ada pemasangan Debugging nirkabel yang tersimpan</string>
     <string name="adbfix_enter_address">Masukkan alamat IP &amp; Port Debugging nirkabel saat ini</string>
-    <string name="adbpair_timed_out">Waktu tunggu munculan pemasangan habis. Coba lagi dari DroidDeck.</string>
+    <string name="adbpair_timed_out">Waktu tunggu munculan pemasangan habis. Coba lagi dari PixelMachine.</string>
     <string name="adbpair_discovery_failed_code">Tidak dapat mencari munculan pemasangan (%1$d). Pastikan Wi-Fi aktif.</string>
     <string name="adbpair_discovery_failed">Tidak dapat mencari munculan pemasangan: %1$s</string>
     <string name="adbpair_six_digits">Masukkan ke-6 digit kode tersebut</string>
@@ -2464,19 +2464,19 @@
     <string name="adbpair_enter_code">Masukkan kode</string>
     <string name="adbpair_title_working">Menyiapkan Steam</string>
     <string name="adbpair_title_done">Steam siap</string>
-    <string name="adbpair_done_text">Ketuk untuk kembali ke DroidDeck. Anda bisa menonaktifkan Debugging nirkabel sekarang.</string>
+    <string name="adbpair_done_text">Ketuk untuk kembali ke PixelMachine. Anda bisa menonaktifkan Debugging nirkabel sekarang.</string>
     <string name="adbpair_title_failed">Penyiapan Debugging nirkabel dihentikan</string>
     <string name="selfinst_download_failed">Unduhan gagal</string>
     <string name="selfinst_size_mismatch">Ukuran unduhan tidak sesuai dengan APK yang dipublikasikan dan dibuang - coba lagi</string>
     <string name="selfinst_checksum_mismatch">Unduhan tidak sesuai dengan checksum-nya dan dibuang - coba lagi</string>
     <string name="selfinst_wrong_package">Pembaruan ini untuk paket Android %1$s, bukan %2$s</string>
-    <string name="selfinst_metadata_signer">Metadata pembaruan tidak mencantumkan kunci penandatanganan rilis DroidDeck</string>
+    <string name="selfinst_metadata_signer">Metadata pembaruan tidak mencantumkan kunci penandatanganan rilis PixelMachine</string>
     <string name="selfinst_unreadable">Android tidak dapat membaca APK yang diunduh</string>
     <string name="selfinst_apk_wrong_package">APK yang diunduh untuk %1$s, bukan %2$s</string>
     <string name="selfinst_version_mismatch">APK yang diunduh mencantumkan versionCode %1$d, bukan %2$d yang dipublikasikan</string>
     <string name="selfinst_downgrade">Android tidak akan menginstal versionCode %1$d di atas %2$d yang terinstal</string>
     <string name="selfinst_no_signing">APK yang diunduh tidak memiliki informasi penandatanganan</string>
-    <string name="selfinst_wrong_signer">APK yang diunduh tidak ditandatangani dengan kunci rilis DroidDeck</string>
+    <string name="selfinst_wrong_signer">APK yang diunduh tidak ditandatangani dengan kunci rilis PixelMachine</string>
     <string name="appupd_http">Katalog pembaruan merespons HTTP %1$d</string>
     <string name="loadstate_starting">Memulai sesi…</string>
     <string name="loadstate_elapsed">%1$d:%2$02d berlalu · masih berjalan</string>
@@ -2532,7 +2532,7 @@
     <string name="cmgr_original_kept">Yang asli dari build terinstal disimpan: itulah cara untuk kembali.</string>
     <string name="cmgr_not_stored">Tidak tersimpan</string>
     <string name="cmgr_deleted_original">Menghapus yang asli %1$s dari %2$s.</string>
-    <string name="cmgr_nightlies_only">Unduhan hanya berasal dari rilis DroidDeck</string>
+    <string name="cmgr_nightlies_only">Unduhan hanya berasal dari rilis PixelMachine</string>
     <string name="cmgr_nightly_replaced">Unduhan gagal: build nightly ini mungkin sudah diganti dengan yang lebih baru. Segarkan daftar lalu coba lagi.</string>
     <string name="cmgr_list_predates_checksums">Daftar paket ini dibuat sebelum adanya checksum - segarkan dan coba lagi</string>
     <string name="cmgr_checksum_mismatch">Checksum tidak cocok</string>
@@ -2572,7 +2572,7 @@
     <string name="drivers_powervr_builtin">Driver PowerVR sistem dipilih untuk runtime dan tampilan.</string>
     <string name="drivers_mali_bridge_auto">Belum ada driver terbuka yang mendukung Mali ini: jembatan Mali aktif.</string>
     <string name="upd_block_non_adreno_test">Ini adalah build uji non-Snapdragon: build resmi di sini hanya berjalan di Adreno, jadi build resmi tidak dipasang menggantikannya. Build uji baru tersedia di github.com/The412Banner/droiddeck-nonadreno-drivers.</string>
-    <string name="session_killed_for_memory">Sesi terakhir berakhir karena Android menutup DroidDeck untuk membebaskan memori, bukan karena crash. Tutup aplikasi lain atau turunkan pengaturan tekstur game, lalu coba lagi.</string>
+    <string name="session_killed_for_memory">Sesi terakhir berakhir karena Android menutup PixelMachine untuk membebaskan memori, bukan karena crash. Tutup aplikasi lain atau turunkan pengaturan tekstur game, lalu coba lagi.</string>
     <string name="drivers_route_venus">Mali (Venus)</string>
     <string name="drivers_route_bridge">jembatan Mali</string>
     <string name="drivers_mali_no_pair_auto">Belum ada driver terbuka yang mendukung Mali ini: %1$s digunakan, dengan driver bawaan ponsel.</string>
@@ -2622,14 +2622,14 @@
     <string name="phantom_instructions_fix">%1$s Jika itu tidak memungkinkan, sambungkan perangkat ini ke komputer dengan ADB dan jalankan perintah di bawah. Kembali ke sini dan periksa lagi.</string>
     <string name="phantom_instructions_off">Sesi Steam dapat dimulai.</string>
     <string name="phantom_instructions_not_applicable">Versi Android ini tidak menggunakan batas ini.</string>
-    <string name="phantom_title_uncounted">Batas proses anak ditangani DroidDeck</string>
-    <string name="phantom_instructions_uncounted">DroidDeck menjalankan sebagian besar program sesi dalam proses yang tidak dihitung Android, sehingga sesi tetap jauh di bawah batas dan Opsi developer bisa tetap nonaktif. Steam dan beberapa proses pembantunya masih dihitung.</string>
+    <string name="phantom_title_uncounted">Batas proses anak ditangani PixelMachine</string>
+    <string name="phantom_instructions_uncounted">PixelMachine menjalankan sebagian besar program sesi dalam proses yang tidak dihitung Android, sehingga sesi tetap jauh di bawah batas dan Opsi developer bisa tetap nonaktif. Steam dan beberapa proses pembantunya masih dihitung.</string>
     <string name="phantom_fix_toggle">Aktifkan “Nonaktifkan batasan proses turunan” di Opsi developer, dan biarkan Opsi developer tetap aktif setelahnya.</string>
     <string name="phantom_fix_no_toggle">Versi Android ini tidak memiliki sakelar untuk itu. Gunakan Debugging nirkabel untuk mengubahnya dari perangkat ini.</string>
-    <string name="upd_block_no_apk">Build ini tidak memiliki unduhan untuk salinan DroidDeck ini.</string>
+    <string name="upd_block_no_apk">Build ini tidak memiliki unduhan untuk salinan PixelMachine ini.</string>
     <string name="upd_block_version_code">Android tidak akan menginstalnya di atas build ini karena versionCode %1$d lebih rendah dari %2$d yang terinstal.</string>
     <string name="upd_fail_downgrade">Android tidak akan menginstal versi yang lebih lama di atas versi yang lebih baru. Tetap gunakan build ini sampai saluran tersebut menyusul.</string>
-    <string name="upd_fail_signature">Salinan DroidDeck ini ditandatangani secara berbeda (build lokal?), sehingga Android tidak akan memperbaruinya di tempat.</string>
+    <string name="upd_fail_signature">Salinan PixelMachine ini ditandatangani secara berbeda (build lokal?), sehingga Android tidak akan memperbaruinya di tempat.</string>
     <string name="upd_fail_storage">Ruang kosong tidak cukup untuk pembaruan ini.</string>
     <string name="upd_fail_aborted">Pembaruan dibatalkan.</string>
     <string name="upd_fail_with_message">Pembaruan tidak terinstal: %1$s</string>
@@ -2654,7 +2654,7 @@
     <string name="gstore_volume_free">%1$s · %2$s kosong</string>
     <string name="mode_storage_auto_short">Otomatis</string>
     <string name="appupd_catalog_rejected">Katalog pembaruan gagal dalam pemeriksaannya (%1$s)</string>
-    <string name="main_adb_clip_label">Setelan proses turunan DroidDeck</string>
+    <string name="main_adb_clip_label">Setelan proses turunan PixelMachine</string>
     <string name="setup_signed_in_offline_unnamed">Masuk · mode offline</string>
     <string name="setup_signed_in_unnamed">Masuk</string>
     <string name="driver_tag_bundled">BAWAAN</string>
@@ -3076,7 +3076,7 @@
     <string name="gpu_display_next">Menggambar layar. Berlaku mulai sesi berikutnya.</string>
     <string name="gpu_previous_driver">driver sebelumnya</string>
     <string name="gpu_restart_banner">Mulai ulang untuk mengganti driver tampilan.</string>
-    <string name="gpu_restart_blocked">Hentikan sesi saat ini dan mulai ulang DroidDeck untuk mengganti driver tampilan.</string>
+    <string name="gpu_restart_blocked">Hentikan sesi saat ini dan mulai ulang PixelMachine untuk mengganti driver tampilan.</string>
     <string name="gpu_restart_now">Mulai ulang sekarang</string>
     <string name="gpu_restart_later">Nanti</string>
     <string name="gpu_auto_title">Otomatis memilih pasangan ini untuk %1$s Anda</string>
@@ -3162,7 +3162,7 @@
     <string name="touch_speed_normal">Normal</string>
     <string name="touch_speed_fast">Cepat</string>
     <string name="touch_edit_layout">Edit tata letak</string>
-    <string name="touch_droiddeck_menu">Menu DroidDeck</string>
+    <string name="touch_droiddeck_menu">Menu PixelMachine</string>
     <string name="touch_drag_hint">Seret kontrol ke layar</string>
     <string name="touch_arrange">Atur</string>
     <string name="touch_discard">Buang</string>
@@ -3225,7 +3225,7 @@
     <string name="glasses_driver_missing">Versi ini tidak menyertakan driver untuk kacamata ini.</string>
     <string name="glasses_connection_failed">Tidak bisa terhubung ke kacamata. Sambungkan ulang kabel atau ketuk Izinkan untuk mencoba lagi.</string>
     <string name="glasses_allow">Izinkan</string>
-    <string name="glasses_allow_hint">Izinkan DroidDeck mengatur refresh rate, mode 3D, kecerahan, volume, dan peredup lensa kacamata, serta membaca pelacakan kepalanya.</string>
+    <string name="glasses_allow_hint">Izinkan PixelMachine mengatur refresh rate, mode 3D, kecerahan, volume, dan peredup lensa kacamata, serta membaca pelacakan kepalanya.</string>
     <string name="glasses_asking">Menunggu Anda mengizinkannya di dialog Android…</string>
     <string name="glasses_denied">Kontrol ditolak. Izinkan untuk mengubah setelan kacamata.</string>
     <string name="glasses_no_control">Kacamata ini menampilkan game, tetapi setelannya tidak bisa diubah dari sini.</string>
@@ -3407,7 +3407,7 @@
     <string name="storage_internal">Penyimpanan internal</string>
     <string name="storage_used_of">%1$s dari %2$s terpakai</string>
     <string name="storage_free">%1$s kosong</string>
-    <string name="storage_droiddeck_uses">DroidDeck memakai %1$s. Diukur pada %2$s.</string>
+    <string name="storage_droiddeck_uses">PixelMachine memakai %1$s. Diukur pada %2$s.</string>
     <string name="storage_rescanning">memindai ulang…</string>
     <string name="storage_other_apps">Aplikasi Android lain</string>
     <string name="storage_safe_now">Bisa dikosongkan sekarang</string>
@@ -3443,7 +3443,7 @@
     <string name="storage_desktop_hint">Aplikasi dan runtime Flatpak</string>
     <string name="storage_system">Sistem Linux dan klien Steam</string>
     <string name="storage_system_hint">Diperlukan agar apa pun bisa berjalan</string>
-    <string name="storage_app_data">Data DroidDeck</string>
+    <string name="storage_app_data">Data PixelMachine</string>
     <string name="storage_app_data_hint">Log sesi lama %1$s · cache · driver</string>
     <string name="storage_legend_games">Gim</string>
     <string name="storage_legend_data">Data gim</string>
@@ -3451,7 +3451,7 @@
     <string name="storage_legend_stores">Toko lain</string>
     <string name="storage_legend_desktop">Aplikasi desktop</string>
     <string name="storage_legend_system">Sistem Linux</string>
-    <string name="storage_legend_app">DroidDeck</string>
+    <string name="storage_legend_app">PixelMachine</string>
     <string name="storage_clean_up_title">Bersihkan</string>
     <string name="storage_clean_up_lede">Tidak ada di sini yang menyentuh gim terpasang atau unduhan yang berjalan.</string>
     <string name="storage_nothing_to_clean">Tidak ada yang perlu dibersihkan sekarang.</string>
@@ -3501,8 +3501,8 @@
     <string name="storage_tool_fex">Menjalankan gim Linux x86</string>
     <string name="storage_tool_steam">Alat Steam</string>
     <string name="storage_tool_anticheat">Steam mengunduh ini untuk game yang menyertakan anti-cheat, bahkan saat anti-cheat tidak aktif. Menghapusnya membuat instalasi game tersebut mandek di 0%</string>
-    <string name="storage_tool_old_runtime">DroidDeck menjalankan gim tanpa runtime ini</string>
-    <string name="storage_tool_x86_proton">Proton x86, yang tidak bisa dijalankan DroidDeck</string>
+    <string name="storage_tool_old_runtime">PixelMachine menjalankan gim tanpa runtime ini</string>
+    <string name="storage_tool_x86_proton">Proton x86, yang tidak bisa dijalankan PixelMachine</string>
     <string name="storage_tool_custom_default">Bawaan untuk semua gim</string>
     <string name="storage_tool_custom_unused">Tidak ada gim yang memakainya</string>
     <string name="storage_tool_custom_unknown">Setelan Steam tidak terbaca, jadi ini disimpan</string>
@@ -3537,8 +3537,8 @@
         <item quantity="one">%d gim</item>
         <item quantity="other">%d gim</item>
     </plurals>
-    <string name="storage_tool_default_proton">Proton bawaan DroidDeck</string>
-    <string name="storage_tool_proton">Opsi Proton 11 DroidDeck</string>
+    <string name="storage_tool_default_proton">Proton bawaan PixelMachine</string>
+    <string name="storage_tool_proton">Opsi Proton 11 PixelMachine</string>
     <plurals name="storage_tool_custom_games">
         <item quantity="one">dipakai %d gim</item>
         <item quantity="other">dipakai %d gim</item>
@@ -3617,7 +3617,7 @@
     </plurals>
     <string name="boot_movie">Video boot</string>
     <string name="boot_movie_video">Video</string>
-    <string name="boot_movie_droiddeck">DroidDeck · %1$d fps</string>
+    <string name="boot_movie_droiddeck">PixelMachine · %1$d fps</string>
     <string name="boot_movie_note">60 fps terlihat lebih mulus tetapi memakai lebih banyak CPU saat Steam dimulai. Video yang dipilih di pengaturan Steam sendiri juga muncul di sini.</string>
     <string name="boot_movie_sound">Suara</string>
     <string name="boot_movie_skip">Lewati video pembukaan</string>
@@ -3632,24 +3632,24 @@
     <string name="boot_movie_imported_silent">%1$s sekarang menjadi video boot, tanpa suara</string>
     <string name="boot_movie_too_long">Video yang perlu dikonversi maksimal %1$d detik</string>
     <string name="boot_movie_converting">Mengonversi %1$d%%</string>
-    <string name="boot_movie_converting_started">Mengonversi %1$s untuk Steam. Biarkan DroidDeck tetap terbuka.</string>
+    <string name="boot_movie_converting_started">Mengonversi %1$s untuk Steam. Biarkan PixelMachine tetap terbuka.</string>
     <string name="boot_movie_unsupported">Perangkat ini tidak dapat mendekode video itu.</string>
     <string name="boot_movie_import_failed">Tidak dapat mengimpor video itu</string>
     <string name="boot_movie_remove_confirm">Hapus %1$s?</string>
-    <string name="boot_movie_remove_confirm_body">Ini menghapus video dari DroidDeck dan dari folder video Steam.</string>
+    <string name="boot_movie_remove_confirm_body">Ini menghapus video dari PixelMachine dan dari folder video Steam.</string>
     <string name="boot_movie_tab_installed">Terpasang</string>
     <string name="boot_movie_tab_import">Impor</string>
     <string name="boot_movie_tab_repo">SteamDeckRepo</string>
     <string name="boot_movie_tab_sound">Suara</string>
     <string name="boot_movie_installed">Video terpasang</string>
     <string name="boot_movie_browse">Telusuri</string>
-    <string name="boot_movie_source_droiddeck">DroidDeck</string>
+    <string name="boot_movie_source_droiddeck">PixelMachine</string>
     <string name="boot_movie_source_import">Diimpor</string>
     <string name="boot_movie_source_repo">SteamDeckRepo</string>
     <string name="boot_movie_source_steam">Steam</string>
     <string name="boot_movie_source_pointshop">Toko Poin</string>
     <string name="boot_movie_report">Laporan film boot</string>
-    <string name="boot_movie_report_hint">Menyimpan apa yang diketahui DroidDeck dan Steam tentang film boot ke berkas teks yang dapat dilampirkan pada laporan bug.</string>
+    <string name="boot_movie_report_hint">Menyimpan apa yang diketahui PixelMachine dan Steam tentang film boot ke berkas teks yang dapat dilampirkan pada laporan bug.</string>
     <string name="boot_movie_report_save">Simpan</string>
     <string name="boot_movie_report_saved">Disimpan di %1$s</string>
     <string name="boot_movie_report_failed">Laporan tidak dapat disimpan.</string>
@@ -3685,7 +3685,7 @@
     <string name="glasses_joycons_hint">Gunakan kamera kacamata pintar untuk memposisikan pengontrol Joy-Con yang terpasang. Rotasi dan input tombol berasal dari pengontrol Joy-Con. Posisi diperkirakan saat pergelangan tangan Anda tersembunyi. Menggantikan pengontrol yang dioperasikan dengan tangan kosong dan menghentikan pelacakan kamera ponsel. Arahkan pengontrol Joy-Con ke depan saat menghubungkan atau mengatur ulang pusat pelacakan.</string>
     <string name="glasses_joycons_requires_position">Aktifkan pelacakan posisi terlebih dahulu. Membutuhkan pengontrol Joy-Con yang mampu mendeteksi gerakan pada Android 12 atau yang lebih baru. Nonaktif secara default.</string>
     <string name="setup_tab_glasses">Kacamata pintar</string>
-    <string name="setup_glasses_scope">Pengaturan tampilan dan pelacakan kepala dibagikan di seluruh menu DroidDeck, game, dan sesi desktop.</string>
+    <string name="setup_glasses_scope">Pengaturan tampilan dan pelacakan kepala dibagikan di seluruh menu PixelMachine, game, dan sesi desktop.</string>
     <string name="setup_glasses_connect">Hubungkan kacamata pintar untuk mengubah pengaturan tampilan dan pelacakannya. Pengaturan yang Anda simpan akan tetap ada saat Anda memutuskan sambungan.</string>
     <string name="glasses_vr">VR</string>
     <string name="glasses_display_mode">Mode tampilan</string>
@@ -3705,7 +3705,7 @@
     <string name="glasses_refresh_30_hint">Aktifkan Game pada kacamata pintar untuk memilih mode 30 Hz asli layar.</string>
     <string name="glasses_3dof">Layar virtual 3DoF</string>
     <string name="glasses_3dof_hint">Pasang game datar di depan Anda sehingga Anda dapat melihat sekeliling. Mengaktifkan Game pada kacamata pintar tanpa beralih ke 3D.</string>
-    <string name="glasses_screen_app_wide">Lebar dan jarak memperbarui layar virtual yang dilacak untuk menu DroidDeck, game, dan sesi desktop secara instan.</string>
+    <string name="glasses_screen_app_wide">Lebar dan jarak memperbarui layar virtual yang dilacak untuk menu PixelMachine, game, dan sesi desktop secara instan.</string>
     <string name="glasses_head_tracking_spatial_vr_hint">Pelacakan posisi mencakup rotasi kepala di SteamVR. Untuk pelacakan hanya rotasi, matikan pelacakan posisi.</string>
     <string name="glasses_head_tracking_spatial_hint">Mengontrol pergerakan kepala di layar virtual. Pelacakan posisi mencakup rotasi kepala di SteamVR.</string>
     <string name="glasses_quick_actions">Tindakan cepat</string>
@@ -3801,8 +3801,8 @@
     <string name="spatial_timing_values">%1$.1f Hz • umur gambar %2$.1f ms • pemrosesan %3$.1f ms</string>
     <string name="spatial_input_values">Batas input %1$.1f Hz • %2$.0f%% gambar kamera. Pelacakan kepala berlanjut pada frekuensi maksimumnya.</string>
     <string name="spatial_frame_counts">%1$d diproses • %2$d dihilangkan • %3$d dilewati berdasarkan batas masukan</string>
-    <string name="spatial_print_job">DroidDeck ChArUco 30 mm</string>
-    <string name="spatial_print_title">DroidDeck - Kalibrasi Luma Ultra</string>
+    <string name="spatial_print_job">PixelMachine ChArUco 30 mm</string>
+    <string name="spatial_print_title">PixelMachine - Kalibrasi Luma Ultra</string>
     <string name="spatial_print_scale" formatted="false">Cetak pada ukuran 100% / Ukuran sebenarnya. Setiap kotak: 30 mm (1,181 in).</string>
     <string name="spatial_print_stationary">Jaga agar target kalibrasi tetap datar dan tidak bergerak; pindahkan kacamata pintar di antara pengambilan.</string>
     <string name="spatial_print_check">Pemeriksaan skala: 100 mm (3,937 in) di antara tick</string>
@@ -3887,7 +3887,7 @@
     <string name="setup_tab_sync">Syncthing</string>
     <string name="sync_group">Syncthing</string>
     <string name="sync_enable">Sinkronkan dengan Syncthing</string>
-    <string name="sync_enable_hint">Berbasis Syncthing-Fork, ini adalah implementasi Syncthing yang memungkinkan Anda menyinkronkan file di sistem file internal DroidDeck dengan instans Syncthing lain. Ini hanya untuk file yang Anda simpan di dalam sistem file internal DroidDeck.</string>
+    <string name="sync_enable_hint">Berbasis Syncthing-Fork, ini adalah implementasi Syncthing yang memungkinkan Anda menyinkronkan file di sistem file internal PixelMachine dengan instans Syncthing lain. Ini hanya untuk file yang Anda simpan di dalam sistem file internal PixelMachine.</string>
     <string name="sync_missing">Build ini tidak menyertakan Syncthing.</string>
     <string name="sync_starting">Memulai Syncthing</string>
     <string name="sync_status_starting">Memulai</string>
@@ -3917,7 +3917,7 @@
     <string name="sync_waiting">Menunggu Anda</string>
     <string name="sync_pending_device">%1$s ingin terhubung</string>
     <string name="sync_pending_folder">%1$s ingin berbagi “%2$s”</string>
-    <string name="sync_pending_folder_hint">Terima untuk memilih lokasi penyimpanannya di DroidDeck.</string>
+    <string name="sync_pending_folder_hint">Terima untuk memilih lokasi penyimpanannya di PixelMachine.</string>
     <string name="sync_review">Tinjau di UI web</string>
     <string name="sync_folders">Folder</string>
     <string name="sync_no_folders">Belum ada folder.</string>
@@ -3929,7 +3929,7 @@
     <string name="sync_folder_out_of_sync">Tidak sinkron</string>
     <string name="sync_folder_errors">%1$d file tidak dapat disinkronkan</string>
     <string name="sync_folder_blocked">Diblokir</string>
-    <string name="sync_folder_blocked_hint">Folder ini berada di luar penyimpanan DroidDeck, jadi DroidDeck menjedanya. Untuk menyinkronkan folder di luar DroidDeck, gunakan aplikasi Syncthing-Fork.</string>
+    <string name="sync_folder_blocked_hint">Folder ini berada di luar penyimpanan PixelMachine, jadi PixelMachine menjedanya. Untuk menyinkronkan folder di luar PixelMachine, gunakan aplikasi Syncthing-Fork.</string>
     <string name="sync_remove_folder">Hapus dari Syncthing</string>
     <string name="sync_remove_folder_hint">Menghapusnya tidak akan menghapus file apa pun.</string>
     <string name="sync_devices">Perangkat</string>
@@ -3957,12 +3957,12 @@
     <string name="sync_api_key">Kunci API</string>
     <string name="sync_regenerate">Buat ulang</string>
     <string name="sync_reset">Atur ulang Syncthing</string>
-    <string name="sync_reset_hint">ID perangkat baru, folder dan perangkat dihapus. File di penyimpanan DroidDeck tetap disimpan.</string>
+    <string name="sync_reset_hint">ID perangkat baru, folder dan perangkat dihapus. File di penyimpanan PixelMachine tetap disimpan.</string>
     <string name="sync_reset_button">Atur ulang</string>
     <string name="sync_reset_confirm_title">Atur ulang Syncthing?</string>
     <string name="sync_running_group">Berjalan</string>
     <string name="sync_run">Jalankan</string>
-    <string name="sync_run_open">Saat DroidDeck terbuka</string>
+    <string name="sync_run_open">Saat PixelMachine terbuka</string>
     <string name="sync_run_background">Di latar belakang</string>
     <string name="sync_wifi_only">Hanya Wi-Fi</string>
     <string name="sync_pause_games">Jeda selama bermain gim</string>
@@ -3974,7 +3974,7 @@
     <string name="sync_accept">Terima</string>
     <string name="sync_accept_title">Simpan “%1$s” ke</string>
     <string name="sync_add_folder">Tambah folder</string>
-    <string name="sync_add_folder_hint">Sinkronkan folder di penyimpanan DroidDeck</string>
+    <string name="sync_add_folder_hint">Sinkronkan folder di penyimpanan PixelMachine</string>
     <string name="sync_choose">Pilih</string>
     <string name="sync_add">Tambah</string>
     <string name="sync_add_failed">Folder tidak dapat ditambahkan.</string>
@@ -3984,10 +3984,10 @@
     <string name="sync_new_folder">Folder baru</string>
     <string name="sync_location_home">Folder home kontainer</string>
     <string name="sync_location_sync">Folder Sync</string>
-    <string name="sync_location_shared">Penyimpanan bersama DroidDeck</string>
-    <string name="sync_location_card">DroidDeck di %1$s</string>
-    <string name="sync_location_app">Data aplikasi DroidDeck</string>
-    <string name="sync_web_path_locked">Folder baru disimpan di folder Sync DroidDeck. Untuk menyinkronkan folder DroidDeck lain, gunakan Tambah folder di tab Syncthing.</string>
+    <string name="sync_location_shared">Penyimpanan bersama PixelMachine</string>
+    <string name="sync_location_card">PixelMachine di %1$s</string>
+    <string name="sync_location_app">Data aplikasi PixelMachine</string>
+    <string name="sync_web_path_locked">Folder baru disimpan di folder Sync PixelMachine. Untuk menyinkronkan folder PixelMachine lain, gunakan Tambah folder di tab Syncthing.</string>
     <string name="sync_web_title">Syncthing</string>
     <string name="sync_web_reload">Muat ulang</string>
     <string name="sync_not_running">Syncthing tidak berjalan.</string>
@@ -3998,22 +3998,22 @@
     <string name="session_end_gpu_unsupported">Sesi ini tidak dapat dimulai karena GPU ini tidak memiliki driver Vulkan Linux yang kompatibel dalam konfigurasi saat ini. Driver Adreno Turnip tidak dapat mengaktifkan dukungan untuk GPU MediaTek/Mali.</string>
     <string name="setup_group_memory">Memori</string>
     <string name="setup_clear_cached">Tutup aplikasi dalam cache sebelum sesi</string>
-    <string name="setup_clear_cached_hint">Saat sesi dimulai, DroidDeck menutup aplikasi yang disimpan Android di latar belakang agar gim mendapat lebih banyak memori. Debugging nirkabel harus aktif.</string>
-    <string name="setup_clear_cached_unpaired">DroidDeck harus disandingkan dengan Debugging nirkabel (Pasangkan, di bawah).</string>
+    <string name="setup_clear_cached_hint">Saat sesi dimulai, PixelMachine menutup aplikasi yang disimpan Android di latar belakang agar gim mendapat lebih banyak memori. Debugging nirkabel harus aktif.</string>
+    <string name="setup_clear_cached_unpaired">PixelMachine harus disandingkan dengan Debugging nirkabel (Pasangkan, di bawah).</string>
     <string name="setup_memory_hud">Tampilan memori</string>
-    <string name="setup_memory_hud_hint">Memori dan swap yang digunakan, di layar sesi. Lanjutan merincinya menjadi gim, DroidDeck, Android, dan GPU.</string>
+    <string name="setup_memory_hud_hint">Memori dan swap yang digunakan, di layar sesi. Lanjutan merincinya menjadi gim, PixelMachine, Android, dan GPU.</string>
     <string name="setup_memory_hud_simple">Sederhana</string>
     <string name="setup_memory_hud_advanced">Lanjutan</string>
     <string name="memory_hud_simple">RAM %1$s/%2$s GB · swap %3$s/%4$s GB</string>
-    <string name="memory_hud_split">gim %1$s · DroidDeck %2$s · Android %3$s GB</string>
+    <string name="memory_hud_split">gim %1$s · PixelMachine %2$s · Android %3$s GB</string>
     <string name="memory_hud_gpu">GPU %1$s GB</string>
     <string name="setup_bg_limit">Aplikasi latar belakang selama sesi</string>
-    <string name="setup_bg_limit_hint">Selama sesi berjalan, Android menyimpan paling banyak sejumlah ini aplikasi di cache dan menutup sisanya agar gim mendapat memorinya. DroidDeck mengembalikan batas seperti semula saat sesi berakhir. Debugging nirkabel harus aktif.</string>
+    <string name="setup_bg_limit_hint">Selama sesi berjalan, Android menyimpan paling banyak sejumlah ini aplikasi di cache dan menutup sisanya agar gim mendapat memorinya. PixelMachine mengembalikan batas seperti semula saat sesi berakhir. Debugging nirkabel harus aktif.</string>
     <string name="setup_bg_limit_4">Paling banyak 4</string>
     <string name="setup_bg_limit_1">Paling banyak 1</string>
     <string name="setup_bg_limit_0">Tidak ada</string>
     <string name="setup_adb_pair">Debugging nirkabel</string>
-    <string name="setup_adb_pair_hint">Menyandingkan DroidDeck dengan Debugging nirkabel Android untuk opsi di atas. Batas proses turunan tetap nonaktif.</string>
+    <string name="setup_adb_pair_hint">Menyandingkan PixelMachine dengan Debugging nirkabel Android untuk opsi di atas. Batas proses turunan tetap nonaktif.</string>
     <string name="setup_adb_pair_button">Pasangkan</string>
     <string name="epic_client_missing">Belum terinstal</string>
     <string name="epic_client_open">Buka</string>
@@ -4072,7 +4072,7 @@
     <string name="integration_app_info">Info aplikasi</string>
     <string name="integration_wifi">Nama Wi-Fi</string>
     <string name="integration_brightness">Kecerahan</string>
-    <string name="integration_home">DroidDeck sebagai Beranda</string>
+    <string name="integration_home">PixelMachine sebagai Beranda</string>
     <string name="integration_shortcuts">Tombol sistem</string>
     <string name="integration_wifi_hint">Tampilkan jaringan di Steam · memerlukan akses Lokasi, tidak pernah dilacak</string>
     <string name="integration_wifi_on">Jaringan tampil di Steam</string>
@@ -4159,7 +4159,7 @@
         <item quantity="other">%d aplikasi</item>
     </plurals>
     <string name="desktop_restore_title">Memulihkan perangkat lunak Anda</string>
-    <string name="desktop_restore_body">Menginstal ulang aplikasi yang Anda tambahkan setelah pembaruan DroidDeck.</string>
+    <string name="desktop_restore_body">Menginstal ulang aplikasi yang Anda tambahkan setelah pembaruan PixelMachine.</string>
     <string name="desktop_restore_done_title">Perangkat lunak dipulihkan</string>
     <string name="desktop_restore_done_body">Aplikasi yang Anda tambahkan sudah terinstal lagi.</string>
     <string name="desktop_restore_failed_title">Beberapa perangkat lunak tidak dapat dipulihkan</string>
@@ -4420,7 +4420,7 @@
     <string name="screen_effects_delete_hint">Hapus efek tersimpan untuk game ini agar mengikuti profil Default.</string>
     <string name="drawer_smaa">SMAA</string>
     <string name="drawer_resize">Ubah ukuran menu</string>
-    <string name="setup_agent_commands_hint">Izinkan kendali baris perintah atas sesi, input, dan log DroidDeck.</string>
+    <string name="setup_agent_commands_hint">Izinkan kendali baris perintah atas sesi, input, dan log PixelMachine.</string>
     <string name="setup_launcher_fullscreen">Peluncur layar penuh</string>
     <string name="setup_session_fullscreen">Layar penuh sesi</string>
     <string name="setup_fullscreen_landscape_only">Hanya lanskap</string>
@@ -4432,8 +4432,8 @@
     <string name="upd_kind_test">Build uji</string>
     <string name="upd_kind_lab">Build Lab</string>
     <string name="upd_lab_on_pr">Di build uji PR #%1$d</string>
-    <string name="upd_lab_on_version">Di DroidDeck %1$s</string>
-    <string name="upd_droiddeck_version">DroidDeck %1$s</string>
+    <string name="upd_lab_on_version">Di PixelMachine %1$s</string>
+    <string name="upd_droiddeck_version">PixelMachine %1$s</string>
     <string name="upd_built_ago">dibangun %1$s</string>
     <string name="upd_check_now">Periksa sekarang</string>
     <string name="upd_tests_short">Uji</string>
@@ -4464,10 +4464,10 @@
     <string name="agent_voice_setup_close">Tutup</string>
     <string name="agent_voice_setup_service">Layanan suara</string>
     <string name="agent_voice_setup_service_detail">Speech Services by Google mengubah suara Anda menjadi teks</string>
-    <string name="agent_voice_setup_app_mic">Mikrofon untuk DroidDeck</string>
+    <string name="agent_voice_setup_app_mic">Mikrofon untuk PixelMachine</string>
     <string name="agent_voice_setup_service_mic">Mikrofon untuk layanan suara</string>
     <string name="agent_voice_setup_service_mic_detail">Izin › Mikrofon › Izinkan</string>
-    <string name="agent_voice_denied">DroidDeck memerlukan mikrofon untuk mendikte</string>
+    <string name="agent_voice_denied">PixelMachine memerlukan mikrofon untuk mendikte</string>
     <string name="agent_attach_game">Lampirkan yang ditampilkan game</string>
     <string name="agent_attach_game_failed">Tidak dapat menangkap game</string>
     <string name="agent_done_channel">Balasan agen</string>
@@ -4505,10 +4505,10 @@
     <string name="agent_key_save">Simpan</string>
     <string name="agent_step_sign_in_key_hint">Model gratis, atau kunci dari penyedia Anda</string>
     <string name="agent_step_free_models">Model gratis · tambahkan kunci untuk lebih banyak</string>
-    <string name="gate_notifications_toast">Kode pemasangan muncul di notifikasi. Aktifkan notifikasi untuk DroidDeck, lalu coba lagi.</string>
+    <string name="gate_notifications_toast">Kode pemasangan muncul di notifikasi. Aktifkan notifikasi untuk PixelMachine, lalu coba lagi.</string>
     <string name="gate_other_toggle">ADB komputer</string>
     <string name="gate_other_no_toggle">ADB komputer, opsi pengembang</string>
-    <string name="game_link_program_unknown">Tambahkan game ini ke DroidDeck dulu, lalu jalankan dari frontend Anda.</string>
+    <string name="game_link_program_unknown">Tambahkan game ini ke PixelMachine dulu, lalu jalankan dari frontend Anda.</string>
     <string name="game_needs_app_model">%1$s adalah aplikasi UWP. Runtime ini tidak memiliki host model aplikasi Windows untuk menjalankannya.</string>
     <string name="main_storage_fat32">FAT32 tidak dapat menyimpan file lebih dari 4 GB, jadi beberapa game akan gagal terpasang. Format ulang ke exFAT.</string>
     <string name="fm_edit_open">Buka</string>
@@ -4562,7 +4562,7 @@
     <string name="setup_performance_compatibility_hint">Sinkronisasi Wine dan solusi grafis.</string>
     <string name="integration_manage_hint">Nama Wi-Fi, kecerahan, Beranda, tombol sistem, dan Bluetooth.</string>
     <string name="integration_bluetooth">Pengontrol Bluetooth</string>
-    <string name="integration_bluetooth_hint">Memungkinkan DroidDeck terhubung ke Steam Controllers dan pad Bluetooth lain</string>
+    <string name="integration_bluetooth_hint">Memungkinkan PixelMachine terhubung ke Steam Controllers dan pad Bluetooth lain</string>
     <string name="integration_shortcuts_install_failed">Tombol sistem tidak terpasang</string>
     <string name="integration_shortcuts_install_failed_with">Tombol sistem tidak terpasang: %1$s</string>
     <string name="theme_true_black">Hitam sejati</string>
@@ -4668,7 +4668,7 @@
     <string name="tabs_reset_title">Atur ulang tab</string>
     <string name="tabs_reset_hint">Steam, Desktop, Pustaka, Unduhan, Setelan, dan Pembaruan di bilah, sisanya di bawah Lainnya.</string>
     <string name="tabs_reset_body">Urutan tab Anda dan apa yang ada di bawah Lainnya atau disembunyikan kembali ke bawaan.</string>
-    <string name="onboarding_title">Menyiapkan DroidDeck</string>
+    <string name="onboarding_title">Menyiapkan PixelMachine</string>
     <string name="onboarding_summary">%1$d%% · Anda dapat terus memakai aplikasi</string>
     <string name="onboarding_step_runtime">Runtime Linux</string>
     <string name="onboarding_step_proton">DroidDeck Proton</string>
@@ -4821,7 +4821,7 @@
     <string name="ports_download_failed">Unduhan gagal.</string>
     <string name="ports_copy_failed">Penyalinan gagal: %1$s</string>
     <string name="ports_library_button">Port Android</string>
-    <string name="ports_allow_installs">Izinkan DroidDeck menginstal aplikasi, lalu tekan Instal lagi.</string>
+    <string name="ports_allow_installs">Izinkan PixelMachine menginstal aplikasi, lalu tekan Instal lagi.</string>
     <string name="ports_apk_unreadable">File yang diunduh bukan aplikasi yang bisa dibaca Android.</string>
     <string name="ports_apk_mismatch">Unduhan ini aplikasi yang berbeda (%1$s) dari yang tercantum di katalog, jadi tidak diinstal.</string>
     <string name="ports_apk_signer">Unduhan ini ditandatangani pihak selain penulis aplikasinya, jadi tidak diinstal.</string>
@@ -4836,7 +4836,7 @@
     <string name="ports_filter_updates">Pembaruan</string>
     <string name="ports_update_all">Perbarui semua (%1$d)</string>
     <string name="ports_old_key">Penulis aplikasi mengganti kunci tanda tangan, jadi rilis baru tidak bisa dipasang menimpa salinan ini. Hapus instalasinya, lalu instal lagi.</string>
-    <string name="ports_unknown_signer">Salinan ini ditandatangani pihak yang tidak tercantum di katalog, jadi DroidDeck tidak akan memperbaruinya.</string>
+    <string name="ports_unknown_signer">Salinan ini ditandatangani pihak yang tidak tercantum di katalog, jadi PixelMachine tidak akan memperbaruinya.</string>
     <string name="ports_to_text_folder">Folder yang disebut di instruksinya</string>
     <string name="ports_to_buddy_folder">Folder yang tercantum di Decomp Buddy</string>
     <string name="ports_suggested">disarankan, periksa instruksinya</string>
@@ -4845,10 +4845,10 @@
     <string name="ports_what_named">Hanya yang disebut di instruksi</string>
     <string name="ports_missing_file">%1$s tidak ada di folder itu, jadi tidak ada yang disalin. Pilih folder yang memuatnya.</string>
     <string name="ports_overlap">Folder tujuan berada di dalam folder gim, atau sebaliknya. Pilih folder terpisah.</string>
-    <string name="ports_unverified">Katalog tidak mencantumkan kunci tanda tangan aplikasi ini dan salinan ini tidak dipasang oleh DroidDeck, jadi pembaruannya tidak bisa diperiksa. Instal dari sini untuk mendapatkan pembaruan.</string>
+    <string name="ports_unverified">Katalog tidak mencantumkan kunci tanda tangan aplikasi ini dan salinan ini tidak dipasang oleh PixelMachine, jadi pembaruannya tidak bisa diperiksa. Instal dari sini untuk mendapatkan pembaruan.</string>
     <string name="ports_private_install_first">Instal %1$s dulu: Android membuat folder ini untuknya saat aplikasi diinstal.</string>
     <string name="ports_private_removed">Android menghapus folder ini beserta isinya jika aplikasi dihapus instalasinya.</string>
-    <string name="ports_public_folder">DroidDeck membuat folder ini jika belum ada. Folder ini tetap ada meskipun aplikasi dihapus instalasinya.</string>
+    <string name="ports_public_folder">PixelMachine membuat folder ini jika belum ada. Folder ini tetap ada meskipun aplikasi dihapus instalasinya.</string>
     <string name="ports_access_later">Setelah %1$s terinstal, berikan akses file saat diminta agar aplikasi bisa membaca file ini.</string>
     <string name="ports_access_all_files">%1$s membaca file ini dengan akses semua file. Android tidak menunjukkan ke aplikasi lain apakah izin itu aktif, jadi periksa setelannya.</string>
     <string name="ports_access_storage">%1$s memerlukan akses penyimpanan untuk membaca file ini.</string>
@@ -4902,13 +4902,13 @@
     <string name="ports_check_files_busy_move">Memindahkan file gim Anda</string>
     <string name="ports_uninstall_row">Hapus instalasi aplikasi</string>
     <string name="ports_library_button_state">Port Android · %1$s</string>
-    <string name="ports_check_installs">Izinkan DroidDeck menginstal aplikasi</string>
+    <string name="ports_check_installs">Izinkan PixelMachine menginstal aplikasi</string>
     <string name="ports_check_installs_detail">Android menanyakannya sekali, sebelum unduhan dimulai</string>
     <string name="ports_check_app">Instal aplikasi Android</string>
-    <string name="ports_check_app_detail">DroidDeck memeriksa paket dan CPU, serta penandatangannya jika tercantum di katalog, sebelum Android bertanya kepada Anda</string>
+    <string name="ports_check_app_detail">PixelMachine memeriksa paket dan CPU, serta penandatangannya jika tercantum di katalog, sebelum Android bertanya kepada Anda</string>
     <string name="ports_check_app_busy">Menginstal aplikasi Android</string>
     <string name="ports_check_app_ok">Aplikasi Android terinstal</string>
-    <string name="ports_check_files_access">Izinkan DroidDeck menyalin file</string>
+    <string name="ports_check_files_access">Izinkan PixelMachine menyalin file</string>
     <string name="ports_check_files_access_detail">Android meminta akses ke semua file satu kali</string>
     <string name="ports_check_files">Salin file gim Anda</string>
     <string name="ports_check_files_find">Temukan file gim Anda</string>
@@ -4918,9 +4918,9 @@
     <string name="drawer_page_power">Daya</string>
     <string name="power_manage_title">Kelola daya</string>
     <string name="power_master">Kelola daya untuk gim</string>
-    <string name="power_master_off">Nonaktif. DroidDeck tidak mengubah clock atau kipas.</string>
+    <string name="power_master_off">Nonaktif. PixelMachine tidak mengubah clock atau kipas.</string>
     <string name="power_master_on">Berlaku untuk %1$s. Semua dikembalikan saat gim ditutup.</string>
-    <string name="power_intro">Saat aktif, DroidDeck dapat mempertahankan laju bingkai dengan clock terendah yang mampu mencapainya, dan menjalankan kipas hingga suhu tertentu. DroidDeck mencatat nilai perangkat lebih dulu dan mengembalikannya saat gim ditutup. DroidDeck tidak pernah melampaui batas perangkat itu sendiri.</string>
+    <string name="power_intro">Saat aktif, PixelMachine dapat mempertahankan laju bingkai dengan clock terendah yang mampu mencapainya, dan menjalankan kipas hingga suhu tertentu. PixelMachine mencatat nilai perangkat lebih dulu dan mengembalikannya saat gim ditutup. PixelMachine tidak pernah melampaui batas perangkat itu sendiri.</string>
     <string name="power_scope">Berlaku untuk</string>
     <string name="power_scope_game">Gim ini</string>
     <string name="power_scope_all">Semua gim</string>
@@ -4934,11 +4934,11 @@
     <string name="power_fan_present">ada kipas</string>
     <string name="power_fan_absent">tanpa kipas</string>
     <string name="power_use_root">Gunakan root</string>
-    <string name="power_use_root_hint">Hanya jika Anda memilihnya. DroidDeck tidak pernah meminta root sendiri.</string>
+    <string name="power_use_root_hint">Hanya jika Anda memilihnya. PixelMachine tidak pernah meminta root sendiri.</string>
     <string name="power_back_to_stock">Kembali ke bawaan</string>
-    <string name="power_back_to_stock_hint">Mengembalikan setiap batas dan kipas ke nilai sebelum diubah DroidDeck, lalu mematikan Daya.</string>
+    <string name="power_back_to_stock_hint">Mengembalikan setiap batas dan kipas ke nilai sebelum diubah PixelMachine, lalu mematikan Daya.</string>
     <string name="power_no_access_title">Perangkat ini tidak menyediakan kontrol clock atau kipas</string>
-    <string name="power_no_access_hint">Android tidak mengizinkan aplikasi mengaturnya di sini, dan tidak ditemukan layanan yang didukung atau root. Anda tetap mendapatkan pembacaan langsung dan kontrol yang sudah ada di DroidDeck.</string>
+    <string name="power_no_access_hint">Android tidak mengizinkan aplikasi mengaturnya di sini, dan tidak ditemukan layanan yang didukung atau root. Anda tetap mendapatkan pembacaan langsung dan kontrol yang sudah ada di PixelMachine.</string>
     <string name="power_readonly_title">Saat ini</string>
     <string name="power_helps_title">Yang membantu menekan panas di sini</string>
     <string name="power_helps_frame_limit">Batas frame yang bisa Anda pertahankan jauh lebih hemat panas daripada tanpa batas. Ada di halaman Performa.</string>
@@ -4975,7 +4975,7 @@
     <string name="power_mhz">%1$d MHz</string>
     <string name="power_unavailable">-</string>
     <string name="power_pause_other">Dijeda: ada pihak lain yang mengubah batas</string>
-    <string name="power_pause_other_hint">DroidDeck berhenti menulis agar keduanya tidak saling bertabrakan.</string>
+    <string name="power_pause_other_hint">PixelMachine berhenti menulis agar keduanya tidak saling bertabrakan.</string>
     <string name="power_pause_refused">Dijeda: perangkat tidak menerima batas tersebut</string>
     <string name="power_pause_refused_hint">Batas ditolak tiga kali berturut-turut.</string>
     <string name="power_resume">Lanjutkan</string>
@@ -5000,14 +5000,14 @@
     <string name="power_fan_percent">%1$d%%</string>
     <string name="power_celsius">%1$d °C</string>
     <string name="power_foreign_title">Batas sudah diatur sebelumnya</string>
-    <string name="power_foreign_intro">Ada pihak lain yang mengaturnya sebelum sesi ini. DroidDeck membiarkannya sampai Anda memilih.</string>
+    <string name="power_foreign_intro">Ada pihak lain yang mengaturnya sebelum sesi ini. PixelMachine membiarkannya sampai Anda memilih.</string>
     <string name="power_foreign_cpu_max">Maksimum kluster %1$d</string>
     <string name="power_foreign_gpu_max">Maksimum GPU</string>
     <string name="power_foreign_row">Bawaan %1$d MHz · sekarang %2$d MHz</string>
     <string name="power_foreign_within">Bekerja dalam batas itu</string>
     <string name="power_foreign_within_hint">Turunkan di dalam batas yang ada. Setelan mereka tidak diubah atau dipulihkan.</string>
     <string name="power_foreign_take">Ambil alih untuk sesi ini</string>
-    <string name="power_foreign_take_hint">DroidDeck memakai nilainya sendiri. Saat gim ditutup, nilai mereka ditulis kembali persis.</string>
+    <string name="power_foreign_take_hint">PixelMachine memakai nilainya sendiri. Saat gim ditutup, nilai mereka ditulis kembali persis.</string>
     <string name="power_foreign_readonly">Jangan sentuh daya</string>
     <string name="power_foreign_readonly_hint">Hanya tampilkan pembacaan.</string>
     <string name="power_foreign_remember">Ingat pilihan saya untuk perangkat ini</string>
@@ -5015,9 +5015,9 @@
     <string name="power_foreign_active_take">Mengambil alih batas yang sudah diatur. Batas itu kembali saat gim ditutup.</string>
     <string name="power_foreign_change">Tanya lagi</string>
     <string name="power_tuners">Aplikasi daya lain</string>
-    <string name="power_tuners_hint">Biarkan satu aplikasi mengelola daya untuk satu gim pada satu waktu. Jika keduanya mengubah batas yang sama, DroidDeck berhenti menulis dan memberitahukannya.</string>
+    <string name="power_tuners_hint">Biarkan satu aplikasi mengelola daya untuk satu gim pada satu waktu. Jika keduanya mengubah batas yang sama, PixelMachine berhenti menulis dan memberitahukannya.</string>
     <string name="power_tuners_pulse_hint">PULSE menerapkan ulang batasnya setiap beberapa detik selama sakelarnya aktif, jadi matikan salah satunya untuk gim ini.</string>
-    <string name="power_foreign_intro_named">Ada yang mengaturnya sebelum sesi ini, kemungkinan besar %1$s. DroidDeck membiarkannya sampai Anda memilih.</string>
+    <string name="power_foreign_intro_named">Ada yang mengaturnya sebelum sesi ini, kemungkinan besar %1$s. PixelMachine membiarkannya sampai Anda memilih.</string>
     <string name="power_preset">Penurunan clock</string>
     <string name="power_preset_hint">Titik awal. Penggeser di bawah menyetelnya lebih lanjut.</string>
     <string name="power_preset_stock">Bawaan</string>

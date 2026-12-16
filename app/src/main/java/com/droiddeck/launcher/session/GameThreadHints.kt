@@ -9,6 +9,7 @@ import android.system.Os
 import android.system.OsConstants
 import android.util.Log
 import com.droiddeck.launcher.gpu.SocNames
+import com.droiddeck.launcher.gpu.TensorSoc
 import com.droiddeck.launcher.wayland.WaylandCompositor
 import java.io.File
 import kotlin.math.abs
@@ -34,12 +35,13 @@ object GameThreadHints {
     @Synchronized
     fun start(context: Context): String {
         if (!SessionPrefs.gameThreadHints(context)) return "game thread hints: off"
-        if (Build.VERSION.SDK_INT < 31 || !supported(SocNames.model())) return "game thread hints: Snapdragon 8 Elite only"
+        if (Build.VERSION.SDK_INT < 31 || !supported(SocNames.model())) return "game thread hints: Google Tensor and Snapdragon 8 Elite only"
         val hm = context.getSystemService(PerformanceHintManager::class.java)
             ?: return "game thread hints: no PerformanceHintManager"
         val pm = context.getSystemService(PowerManager::class.java)
         worker?.interrupt()
-        worker = Thread({ run(hm, pm) }, "game-thread-hints").apply { isDaemon = true; start() }
+        val hot = hotStatus(TensorSoc.of(SocNames.model()))
+        worker = Thread({ run(hm, pm, hot) }, "game-thread-hints").apply { isDaemon = true; start() }
         return "game thread hints: watching"
     }
 
@@ -49,7 +51,7 @@ object GameThreadHints {
         worker = null
     }
 
-    private fun run(hm: PerformanceHintManager, pm: PowerManager) {
+    private fun run(hm: PerformanceHintManager, pm: PowerManager, hot: Int) {
         val scanner = Scanner()
         var session: PerformanceHintManager.Session? = null
         var boosted = emptySet<Int>()
@@ -65,7 +67,7 @@ object GameThreadHints {
                     val fps = (frames.last() - frames.first()).toDouble() / (frames.size - 1).coerceAtLeast(1)
                     val paced = frames.size > PACE_WINDOW_S && holdsPace(fps, SessionState.refreshHz.toDouble())
                     pacedFor = if (paced) pacedFor + 1 else 0
-                    val spare = pm.isPowerSaveMode || pm.currentThermalStatus >= PowerManager.THERMAL_STATUS_CRITICAL
+                    val spare = pm.isPowerSaveMode || pm.currentThermalStatus >= hot
                     val next = when {
                         spare || pacedFor >= PACE_LEAVE_S -> emptySet()
                         paced -> pick(boosted, busy.filterKeys { it in boosted })
@@ -101,7 +103,11 @@ object GameThreadHints {
         }
     }
 
-    internal fun supported(soc: String): Boolean = SocNames.normalizedModel(soc) in SOCS
+    internal fun supported(soc: String): Boolean = SocNames.normalizedModel(soc) in SOCS || TensorSoc.of(soc) != null
+
+    /** Fanless Pixels share one heat budget between CPU and GPU, so the boost ends a step earlier there. */
+    internal fun hotStatus(tensor: TensorSoc?): Int =
+        if (tensor != null) PowerManager.THERMAL_STATUS_SEVERE else PowerManager.THERMAL_STATUS_CRITICAL
 
     internal fun holdsPace(fps: Double, refreshHz: Double): Boolean =
         fps >= 10 && refreshHz > 0 && (1..4).any { k -> abs(fps - refreshHz / k) < PACE_TOLERANCE * refreshHz / k }

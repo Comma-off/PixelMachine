@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 public final class Relay {
-    public static final String PACKAGE = "com.droiddeck.shortcuts";
+    public static final String PACKAGE = "com.pixel.machine.shortcuts";
     public static final String SERVICE = PACKAGE + ".ShortcutsService";
     public static final String ACTION = "com.droiddeck.shortcuts.RELAY";
     public static final String DESCRIPTOR = "com.droiddeck.shortcuts.Relay";

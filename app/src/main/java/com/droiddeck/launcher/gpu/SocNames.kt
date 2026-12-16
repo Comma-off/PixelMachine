@@ -43,13 +43,14 @@ object SocNames {
     fun name(model: String, platform: String = GpuInfo.systemProperty("ro.board.platform")): String? {
         val m = normalizedModel(model)
         MODELS[m]?.let { return it }
+        TensorSoc.of(m, platform)?.let { return it.label }
         if (m.isNotEmpty() && !m.startsWith("SM")) return null
         return PLATFORMS[platform.lowercase()]?.let { "$it family" }
     }
 
     // Without label's platform-family guess: a rebadged chip such as the Duo's CQ7790S reports a platform it is not.
     fun plainName(model: String = model(), maker: String = manufacturer()): String =
-        MODELS[normalizedModel(model)]?.let { "$it ($model)" } ?: "$maker $model".trim()
+        MODELS[normalizedModel(model)]?.let { "$it ($model)" } ?: TensorSoc.of(model)?.label ?: "$maker $model".trim()
 
     private fun manufacturer(): String =
         if (Build.VERSION.SDK_INT >= 31) Build.SOC_MANUFACTURER.takeIf { it != Build.UNKNOWN }.orEmpty() else ""
@@ -57,6 +58,7 @@ object SocNames {
     fun label(model: String = model(), platform: String = GpuInfo.systemProperty("ro.board.platform")): String {
         val name = name(model, platform)
         return when {
+            TensorSoc.of(model) != null -> name.orEmpty()
             name != null && model.isNotEmpty() -> "$name ($model)"
             name != null -> name
             else -> model

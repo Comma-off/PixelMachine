@@ -45,10 +45,10 @@ elif a[:1] == ["shell"]:
     elif a[:1] == ["getconf"]: print("4096")
     elif a[:1] == ["pidof"]: print("123")
     elif a[:2] == ["dumpsys", "activity"]:
-        print("topResumedActivity=ActivityRecord{abc u0 com.droiddeck.launcher/.MainActivity t1}")
+        print("topResumedActivity=ActivityRecord{abc u0 com.pixel.machine/.MainActivity t1}")
     elif a[:3] == ["pm", "list", "packages"]:
         if s.get("query_failed"): sys.exit(1)
-        print("package:" + s.get("package", "com.droiddeck.launcher"))
+        print("package:" + s.get("package", "com.pixel.machine"))
     elif a[:2] == ["am", "start"] and s.get("launch_failed"):
         print("Error: activity could not be started")
         sys.exit(1 if s["launch_failed"] == "exit" else 0)
@@ -140,7 +140,7 @@ class DeviceSmokeTest(unittest.TestCase):
         session = "x';id;#"
         result, state = self.run_smoke(session=session)
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-        self.assertIn(["run-as", "com.droiddeck.launcher", "cat", "files/logs/" + session + "/events.jsonl"], state["log_commands"])
+        self.assertIn(["run-as", "com.pixel.machine", "cat", "files/logs/" + session + "/events.jsonl"], state["log_commands"])
 
 
 if __name__ == "__main__":
