@@ -1,0 +1,57 @@
+name: UI previews
+run-name: UI previews of ${{ github.ref_name }}
+
+# Draws the Compose previews and pushes the pictures to the ui-previews branch, where they can be looked at without
+# Android Studio. Started by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: Extra unit test filter to run as well, e.g. *ThemeColorsTest
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ui-previews-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init external/MaliBridge
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: bash tools/ci/resolve-ndk.sh
+      - name: Render
+        env:
+          EXTRA: ${{ inputs.tests }}
+        run: |
+          set -o pipefail
+          filters=(--tests '*PreviewRenderTest')
+          if [ -n "$EXTRA" ]; then filters+=(--tests "$EXTRA"); fi
+          ./gradlew -PskipRust=true -PunitTestsOnly=true -PndkVersion="$NDK_VERSION" :app:testDebugUnitTest "${filters[@]}" --console=plain 2>&1 | tee build.log
+      - name: Push the pictures
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          out=$(mktemp -d)
+          cp -r app/build/preview-renders "$out/renders" 2>/dev/null || true
+          grep -E '^(e|w): |FAILED|Exception|Error|What went wrong|^> |BUILD' build.log | head -400 > "$out/log.txt" || true
+          echo "$REF $GITHUB_SHA" > "$out/source.txt"
+          cd "$out"
+          git init -q -b ui-previews
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Previews of $REF at ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" ui-previews
