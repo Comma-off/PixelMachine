@@ -13,7 +13,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.dp
-import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,7 +40,7 @@ class TapProbeTest {
             compose.mainClock.advanceTimeBy(1_000)
             log.append(" later=${selected.intValue}")
         }
-        fail(log.toString())
+        java.io.File("build/preview-renders/probe.txt").apply { parentFile!!.mkdirs(); appendText(log.toString() + "\n") }
     }
 
     @Test fun slider() {
@@ -55,6 +54,6 @@ class TapProbeTest {
         compose.mainClock.advanceTimeBy(1_000)
         slider.performTouchInput { click(Offset(2f, center.y)) }; log.append(" |left2 after a second")
         slider.performTouchInput { click(Offset(20f, center.y)) }; log.append(" |left20")
-        fail(log.toString())
+        java.io.File("build/preview-renders/probe.txt").apply { parentFile!!.mkdirs(); appendText(log.toString() + "\n") }
     }
 }

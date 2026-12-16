@@ -36,7 +36,7 @@ jobs:
           EXTRA: ${{ inputs.tests }}
         run: |
           set -o pipefail
-          filters=(--tests '*PreviewRenderTest')
+          filters=(); case "$EXTRA" in *Probe*) ;; *) filters=(--tests '*PreviewRenderTest');; esac
           if [ -n "$EXTRA" ]; then filters+=(--tests "$EXTRA"); fi
           for attempt in 1 2 3 4; do
             status=0
