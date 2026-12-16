@@ -28,6 +28,9 @@ PROBE = r"""
 #ifndef F_SEAL_EXEC
 #define F_SEAL_EXEC 0x0020
 #endif
+#ifndef MFD_NOEXEC_SEAL
+#define MFD_NOEXEC_SEAL 0x0008U
+#endif
 #ifndef MFD_EXEC
 #define MFD_EXEC 0x0010U
 #endif
@@ -141,6 +144,14 @@ int main(int argc, char **argv) {
   fchmod(frozen, 0);
   snprintf(path, sizeof(path), "/proc/self/fd/%d", frozen);
   report("frozen-region", open(path, O_RDONLY | O_CLOEXEC), frozen);
+
+  // Firefox's freezable shared memory: the read-only descriptor first, the size after.
+  // MFD_NOEXEC_SEAL leaves it sealable without MFD_ALLOW_SEALING; kernels before 6.3 do not know the flag.
+  int unsized = memfd_create("probe-unsized", MFD_NOEXEC_SEAL);
+  if (unsized < 0) unsized = memfd_create("probe-unsized", MFD_ALLOW_SEALING);
+  fchmod(unsized, 0);
+  snprintf(path, sizeof(path), "/proc/self/fd/%d", unsized);
+  report("unsized-region", open(path, O_RDONLY | O_CLOEXEC), unsized);
 
   int plain = open(argv[1], O_RDWR | O_CREAT | O_TRUNC | O_CLOEXEC, 0600);
   if (write(plain, "x", 1) != 1) return 4;
@@ -304,6 +315,11 @@ class NativeHookMemfdReopenTest(unittest.TestCase):
         self.assertEqual(["err", str(errno.EACCES)], self.bare["live-region"])
         self.assertEqual(["err", str(errno.EACCES)], self.hooked["live-region"])
         self.assertEqual(["err", str(errno.EACCES)], self.hooked_chmod_refused["live-region"])
+
+    def test_a_region_without_its_size_yet_is_refused_as_the_kernel_refuses_it(self):
+        self.assertEqual(["err", str(errno.EACCES)], self.bare["unsized-region"])
+        self.assertEqual(["err", str(errno.EACCES)], self.hooked["unsized-region"])
+        self.assertEqual(["err", str(errno.EACCES)], self.hooked_chmod_refused["unsized-region"])
 
     def test_a_region_sealed_against_writes_still_gets_a_copy(self):
         want = self.hooked["want"][0]
