@@ -40,4 +40,4 @@ DroidDeck already runs Steam on PowerVR experimentally: it loads the phone's own
 
 ## Taking in DroidDeck updates
 
-The import is one commit, so there is no shared git history. Fetch the old and new DroidDeck commits, apply their difference with `git diff OLD NEW -- . ':!docs/releases/media' ':!docs/media' | git apply -3`, then run `python3 tools/pixelmachine/rebrand.py`.
+The import is one commit, so there is no shared git history. Fetch the old and new DroidDeck commits, apply their difference with `git diff OLD NEW -- . ':!docs/releases/media' ':!docs/media' | git apply -3`, then run `python3 tools/pixelmachine/rebrand.py` and regenerate `docs/settings-map.md` as `AGENTS.md` describes.
