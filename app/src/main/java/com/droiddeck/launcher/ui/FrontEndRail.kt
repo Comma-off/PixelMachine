@@ -182,12 +182,12 @@ private fun BarItem(
             .testTag("rail-$key").then(modifier)
             .landingPop(Hops.railLanded[key] ?: 0)
             .bringIntoViewRequester(reveal)
-            .height(64.dp).widthIn(min = 56.dp).clip(shape).background(fill)
+            .height(64.dp).widthIn(min = 52.dp).clip(shape).background(fill)
             .glideBorder(focused, shape, if (current) colors.onBackground else pal.signal)
             .hoverable(src)
             .selectable(selected = current, interactionSource = src, indication = LocalIndication.current, role = Role.Tab, onClick = onClick)
             .then(if (current && named) Modifier else Modifier.semantics { contentDescription = label })
-            .padding(horizontal = if (current && named) 20.dp else 14.dp),
+            .padding(horizontal = if (current && named) 16.dp else 12.dp),
     ) {
         Box(contentAlignment = Alignment.Center) {
             androidx.compose.animation.Crossfade(icon, animationSpec = Motion.tw(220), label = "barIcon") { Icon(it, contentDescription = null, tint = ink, modifier = Modifier.size(28.dp)) }
@@ -206,7 +206,7 @@ private fun BarItem(
         ) {
             Text(
                 label, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(start = 10.dp).widthIn(max = 140.dp),
+                modifier = Modifier.padding(start = 8.dp).widthIn(max = 140.dp),
             )
         }
     }
