@@ -24,6 +24,9 @@ object ProtonExtras {
     private const val RELEASES = "https://api.github.com/repos/%s/releases?per_page=$RELEASE_PAGE_SIZE&page=%d"
     private const val RELEASE_PAGES = 5
     private const val RELEASE_TAG = "https://api.github.com/repos/%s/releases/tags/%s"
+    private const val GE_DOWNLOAD = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download"
+    private const val GE_FEED = "https://github.com/GloriousEggroll/proton-ge-custom/releases.atom"
+    private const val GE_KNOWN = "GE-Proton11-19"
     const val CHECK_EVERY_MS = 60L * 60 * 1000
     @Volatile
     var installInProgress = false
@@ -397,7 +400,8 @@ object ProtonExtras {
     }
 
     private fun prefetchNow(context: Context, tool: Tool, onProgress: (String, Int) -> Unit): String? {
-        val asset = releases(tool)?.let { pickAsset(tool, it) } ?: return context.getString(R.string.pextra_no_release, tool.name, tool.arch)
+        val found = releases(tool)
+        val asset = found?.let { pickAsset(tool, it) } ?: withoutApi(tool) ?: return notFound(context, tool, found != null, null)
         val downloads = File(context.filesDir, "proton-downloads").apply { mkdirs() }
         val archive = File(downloads, "${tool.id}-${asset.name}")
         if (asset.size > 0 && archive.length() > asset.size) archive.delete()
@@ -416,9 +420,11 @@ object ProtonExtras {
         cleanRemoved(toolsDir(context), cancelled)
         if (cancelled?.asBoolean == true) return context.getString(R.string.pextra_interrupted)
 
-        val asset = releases(tool, cancelled)?.let { pickAsset(tool, it) }
+        val found = releases(tool, cancelled)
+        val failure = if (found == null) Downloader.lastFailure() else null
+        val asset = found?.let { pickAsset(tool, it) } ?: withoutApi(tool) { Downloader.downloadString(it, cancelled) }
         if (cancelled?.asBoolean == true) return context.getString(R.string.pextra_interrupted)
-        if (asset == null) return context.getString(R.string.pextra_no_release, tool.name, tool.arch)
+        if (asset == null) return notFound(context, tool, found != null, failure)
         val downloads = File(context.filesDir, "proton-downloads").apply { mkdirs() }
         val archive = File(downloads, "${tool.id}-${asset.name}")
         if (asset.size > 0 && archive.length() > asset.size) archive.delete()
@@ -536,6 +542,27 @@ object ProtonExtras {
                 Log.w(TAG, "release metadata for ${tool.id}", e)
                 null
             }
+        }
+    }
+
+    private fun notFound(context: Context, tool: Tool, answered: Boolean, failure: String?): String =
+        if (answered) context.getString(R.string.pextra_no_release, tool.name, tool.arch)
+        else context.getString(R.string.pextra_lookup_failed, tool.name, failure ?: "offline")
+
+    /**
+     * GE-Proton's newest ARM64 build without GitHub's API, which answers an address only 60 times an hour: the tags come
+     * from the release feed, and a build counts once its checksum file names it.
+     */
+    internal fun withoutApi(tool: Tool, fetch: (String) -> String? = { Downloader.downloadString(it) }): Asset? {
+        if (tool.id != "ge") return null
+        val listed = fetch(GE_FEED)?.let { feed ->
+            Regex("/releases/tag/(GE-Proton[0-9]+-[0-9]+)\"").findAll(feed).map { it.groupValues[1] }.toList()
+        }.orEmpty()
+        return (listed.take(3) + GE_KNOWN).distinct().firstNotNullOfOrNull { tag ->
+            val name = "$tag-aarch64.tar.gz"
+            val sums = "$GE_DOWNLOAD/$tag/$tag-aarch64.sha512sum"
+            val named = fetch(sums)?.let { Regex("(?i)\\b[0-9a-f]{128}\\b").containsMatchIn(it) && name in it } == true
+            if (named) Asset(tag, name, "$GE_DOWNLOAD/$tag/$name", sums, 0L) else null
         }
     }
 

@@ -442,6 +442,24 @@ class ProtonExtrasTest {
     }
 
     @Test
+    fun geProtonIsFoundWithoutTheApi() {
+        val base = "https://github.com/GloriousEggroll/proton-ge-custom/releases"
+        val sum = "a".repeat(128)
+        val feed = listOf("GE-Proton12-2", "GE-Proton12-1", "GE-Proton11-19")
+            .joinToString("") { "<link rel=\"alternate\" type=\"text/html\" href=\"$base/tag/$it\"/>" }
+        val pages = mapOf("$base.atom" to feed, "$base/download/GE-Proton12-1/GE-Proton12-1-aarch64.sha512sum" to "$sum  GE-Proton12-1-aarch64.tar.gz\n")
+        val asset = ProtonExtras.withoutApi(tool("ge")) { pages[it] }!!
+        assertEquals("the newest with an ARM64 build", "GE-Proton12-1", asset.tag)
+        assertEquals("$base/download/GE-Proton12-1/GE-Proton12-1-aarch64.tar.gz", asset.url)
+        assertEquals("$base/download/GE-Proton12-1/GE-Proton12-1-aarch64.sha512sum", asset.sha512)
+
+        val known = "$base/download/GE-Proton11-19/GE-Proton11-19-aarch64.sha512sum"
+        assertEquals("GE-Proton11-19", ProtonExtras.withoutApi(tool("ge")) { if (it == known) "$sum  GE-Proton11-19-aarch64.tar.gz" else null }!!.tag)
+        assertNull(ProtonExtras.withoutApi(tool("ge")) { null })
+        assertNull(ProtonExtras.withoutApi(tool("cachyos")) { error("not asked") })
+    }
+
+    @Test
     fun laterPagesAreReadOnlyUntilAStableBaselineIsFound() {
         val tool = tool("droiddeck")
         val pages = mapOf(
