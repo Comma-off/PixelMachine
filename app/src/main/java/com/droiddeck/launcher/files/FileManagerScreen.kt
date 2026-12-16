@@ -65,7 +65,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.pulltorefresh.PullToRefreshContainer
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -199,6 +200,7 @@ fun FileManagerScreen(
     var operationProgress by remember { mutableFloatStateOf(0f) }
     val listState = rememberLazyListState()
     val pullState = rememberPullToRefreshState()
+    var refreshing by remember { mutableStateOf(false) }
 
     var showFavorites by remember { mutableStateOf(false) }
     var favTick by remember { mutableIntStateOf(0) }
@@ -230,10 +232,10 @@ fun FileManagerScreen(
         }
     }
 
-    if (pullState.isRefreshing) {
+    if (refreshing) {
         LaunchedEffect(true) {
             loadDirectory(currentDir, resetScroll = false)
-            pullState.endRefresh()
+            refreshing = false
         }
     }
 
@@ -1156,7 +1158,7 @@ fun FileManagerScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .nestedScroll(pullState.nestedScrollConnection),
+                .pullToRefresh(refreshing, pullState) { refreshing = true },
         ) {
             val shownEntries = visibleEntries
 
@@ -1316,12 +1318,9 @@ fun FileManagerScreen(
                     }
                 }
             }
-            if (pullState.verticalOffset > 0.5f || pullState.isRefreshing) {
-                PullToRefreshContainer(
-                    state = pullState,
-                    modifier = Modifier.align(Alignment.TopCenter),
-                )
-            }
+            PullToRefreshDefaults.LoadingIndicator(
+                state = pullState, isRefreshing = refreshing, modifier = Modifier.align(Alignment.TopCenter),
+            )
         }
         }
             }
