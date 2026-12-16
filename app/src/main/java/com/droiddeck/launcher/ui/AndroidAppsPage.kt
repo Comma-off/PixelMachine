@@ -374,7 +374,7 @@ internal fun AndroidAppsPage(s: FrontEndState, a: FrontEndActions, modifier: Mod
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(start = 2.dp, end = 4.dp)) {
                             Text(stringResource(R.string.content_android_apps), fontSize = if (narrow) 20.sp else 24.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1)
                             val shownCount = s.androidApps.count { AppsView.keeps(it) } + if (filter == AppsView.ALL) pins.size else 0
-                            Text(androidx.compose.ui.res.pluralStringResource(R.plurals.apps_count, shownCount, shownCount), fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1)
+                            Text(androidx.compose.ui.res.pluralStringResource(R.plurals.apps_count, shownCount, shownCount), fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1)
                         }
                     },
                 ) {
@@ -661,7 +661,7 @@ private fun AlphabetScroller(entries: List<AppEntry>, grid: LazyGridState, leadI
             for (l in letters) {
                 val on = l == (dragging ?: current)
                 Text(
-                    l, fontSize = 10.sp, lineHeight = 11.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
+                    l, fontSize = 11.sp, lineHeight = 11.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
                     color = if (on) pal.signal else colors.onSurfaceVariant, textAlign = TextAlign.Center,
                 )
             }
@@ -856,7 +856,7 @@ private fun FolderIcon(apps: List<HomeApp.LaunchableApp>, size: androidx.compose
     val cell = (size - 14.dp) / 2
     Box(
         Modifier.size(size).clip(RoundedCornerShape(size / 3.5f)).background(colors.surfaceVariant)
-            .glideBorder(false, RoundedCornerShape(size / 3.5f), pal.signal, pal.line2)
+            .glideBorder(false, RoundedCornerShape(size / 3.5f), pal.signal)
             .padding(5.dp),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -958,7 +958,7 @@ private fun FolderSheet(
             Column(
                 modifier = Modifier.widthIn(max = 620.dp).fillMaxWidth(0.9f).heightIn(max = 520.dp)
                     .clip(Shape16).background(pal.surfaceVariant.copy(alpha = 0.97f))
-                    .glideBorder(false, Shape16, pal.signal, pal.signal.copy(alpha = 0.22f))
+                    .glideBorder(false, Shape16, pal.signal)
                     .pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false).consume() } }
                     .onPreviewKeyEvent { event ->
                         val k = event.nativeKeyEvent
@@ -1154,7 +1154,7 @@ private fun ProviderCard(p: HomeWidgets.Provider, first: Boolean, onClick: () ->
             if (preview != null) Image(preview.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
         }
         Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
-            Text(p.label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(p.label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val cells = "${(p.widthDp / 80f).roundToInt().coerceAtLeast(1)} × ${(p.heightDp / 80f).roundToInt().coerceAtLeast(1)}"
             Text(if (p.appLabel == p.label) cells else "${p.appLabel} · $cells", fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
@@ -1177,7 +1177,7 @@ fun PinRequestPrompt(label: String, appLabel: String, icon: Bitmap?, wide: Boole
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 modifier = Modifier.widthIn(min = 280.dp, max = 420.dp)
                     .clip(Shape16).background(pal.surfaceVariant.copy(alpha = 0.97f))
-                    .glideBorder(false, Shape16, pal.signal, pal.signal.copy(alpha = 0.22f))
+                    .glideBorder(false, Shape16, pal.signal)
                     .pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false).consume() } }
                     .controllerBack(onCancel)
                     .padding(18.dp),
@@ -1196,8 +1196,8 @@ fun PinRequestPrompt(label: String, appLabel: String, icon: Bitmap?, wide: Boole
                         else Box(Modifier.size(52.dp).clip(CircleShape).background(artBrush(hueOf(label))))
                     }
                     Column(Modifier.weight(1f)) {
-                        Text(label, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        Text(appLabel, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(label, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(appLabel, fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End), modifier = Modifier.fillMaxWidth()) {

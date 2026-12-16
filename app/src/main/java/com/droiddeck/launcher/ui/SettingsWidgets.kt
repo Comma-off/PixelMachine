@@ -218,15 +218,15 @@ internal fun TabStrip(
         // Centred, the bumpers sit at the edges and the tabs in the middle, as in the bottom bar.
         Box(if (centered) Modifier.weight(1f) else Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) { androidx.compose.foundation.layout.BoxWithConstraints {
         if (tabsAsMenu(maxWidth, tabs.size)) TabMenu(tabs, selected, onSelect, focus = focusRequesters) else Row(
-            modifier = Modifier.clip(shape).background(colors.surfaceVariant)
-                .horizontalScroll(scroll).selectableGroup().padding(3.dp),
+            horizontalArrangement = Arrangement.spacedBy(ConnectedGap),
+            modifier = Modifier.clip(shape).horizontalScroll(scroll).selectableGroup(),
         ) {
             tabs.forEachIndexed { i, label ->
                 val on = i == selected
                 val src = remember { MutableInteractionSource() }
                 val hot = src.collectIsFocusedAsState().value || src.collectIsHoveredAsState().value
                 val pick = { onSelect(i) }
-                val tabShape = CircleShape
+                val tabShape = connectedShape(i, tabs.size, on, src.collectIsPressedAsState().value)
                 val reveal = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
                 if (on) LaunchedEffect(Unit) { reveal.bringIntoView() }
                 Text(
@@ -237,7 +237,7 @@ internal fun TabStrip(
                         .testTag("tab-$i")
                         .then(focusRequesters?.getOrNull(i)?.let { Modifier.focusRequester(it) } ?: Modifier)
                         .clip(tabShape)
-                        .background(if (on) pal.signal else if (hot) pal.signal.copy(alpha = 0.16f) else Color.Transparent)
+                        .background(if (on) pal.signal else if (hot) pal.selected else colors.surfaceVariant)
                         .glideBorder(hot, tabShape, if (on) colors.onBackground else pal.signal)
                         .hoverable(src).selectable(selected = on, interactionSource = src, indication = null, role = Role.Tab, onClick = pick)
                         .controllerConfirm(onClick = pick)
@@ -263,7 +263,7 @@ internal fun BumperKey(label: String, description: String, onClick: () -> Unit) 
     ) {
         Text(
             label, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant,
-            modifier = Modifier.clip(cap).background(colors.surfaceVariant).border(1.dp, pal.line2, cap)
+            modifier = Modifier.clip(cap).background(colors.surfaceVariant)
                 .padding(horizontal = 6.dp, vertical = 3.dp),
         )
     }
@@ -383,8 +383,8 @@ fun AnchoredMenu(
                     .heightIn(max = maxHeight)
                     .shadow(24.dp, RowShape, ambientColor = Color.Black, spotColor = Color.Black)
                     .clip(RowShape)
-                    .background(pal.surfaceVariant.copy(alpha = 0.95f))
-                    .border(1.dp, pal.signal.copy(alpha = 0.22f), RowShape)
+                    .background(pal.surfaceVariant)
+                    
                     .passSteps(hostView)
                     .controllerBack(onDismiss)
                     .padding(6.dp),
@@ -446,27 +446,27 @@ fun MenuItem(
     if (checked && LocalRevealChecked.current) LaunchedEffect(Unit) { reveal.bringIntoView() }
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth().heightIn(min = 44.dp)
             .bringIntoViewRequester(reveal)
             .graphicsLayer { translationX = shift.dp.toPx() }
             .then(focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (hot && enabled) Color.White.copy(alpha = 0.07f) else Color.Transparent)
-            .glideBorder(hot && enabled, RoundedCornerShape(12.dp), pal.signal)
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (checked) pal.selected else Color.Transparent)
+            .glideBorder(hot && enabled, RoundedCornerShape(14.dp), pal.signal)
             .alpha(if (enabled) 1f else 0.4f)
             .semantics { selected = checked }
             .hoverable(src).clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = src, indication = LocalIndication.current, enabled = enabled, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 9.dp),
     ) {
-        Text("✓", fontSize = 12.sp, color = pal.signal, modifier = Modifier.width(18.dp).alpha(if (checked) 1f else 0f).clearAndSetSemantics {})
-        val ink = if (checked) pal.signal else colors.onBackground
+        Box(Modifier.width(26.dp)) { if (checked) androidx.compose.material3.Icon(Icons.Filled.Check, contentDescription = null, tint = colors.onBackground, modifier = Modifier.size(18.dp)) }
+        val ink = colors.onBackground
         if (leading != null) {
             androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides ink) { leading() }
             Spacer(Modifier.width(8.dp))
         }
         Column(modifier = Modifier.weight(1f)) {
-            Text(label, fontSize = 13.5.sp, color = ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(label, fontSize = 14.sp, color = ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (detail != null) Text(detail, fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         if (trailing != null) { Spacer(Modifier.width(8.dp)); trailing() }
@@ -498,7 +498,7 @@ fun ValueChip(text: String, open: Boolean, enabled: Boolean = true, modifier: Mo
             targetState = text,
             transitionSpec = { (fadeIn(Motion.tw(260)) + slideInVertically(Motion.tw(260)) { it / 2 }) togetherWith (fadeOut(Motion.tw(160)) + slideOutVertically(Motion.tw(160)) { -it / 2 }) },
             label = "chipText",
-        ) { t -> Text(t, fontSize = if (compact) 12.sp else 13.sp,
+        ) { t -> Text(t, fontSize = if (compact) 12.sp else 14.sp,
             lineHeight = if (compact) 16.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
             fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         Spacer(Modifier.width(8.dp))
@@ -522,15 +522,11 @@ fun SettingsGroup(title: String, compact: Boolean = false, detail: String? = nul
         modifier = Modifier.fillMaxWidth().padding(top = if (tight) 4.dp else 16.dp, bottom = if (tight) 3.dp else 6.dp),
     ) {
         Text(title, fontSize = if (tight) 12.sp else 14.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, modifier = Modifier.padding(start = 4.dp).weight(1f))
-        if (detail != null) Text(detail, fontSize = if (tight) 11.sp else 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant)
+        if (detail != null) Text(detail, fontSize = if (tight) 12.sp else 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant)
     }
     Column(modifier = Modifier.fillMaxWidth().clip(GroupShape).background(colors.surface)) { content() }
     }
 }
-
-/** The page showing through between a group's rows, so each reads as a segment of one card. */
-@Composable
-private fun RowGap() = Box(Modifier.fillMaxWidth().height(2.dp).background(LocalPalette.current.background))
 
 @Composable
 fun SettingsRow(label: String, hint: String?, highlighted: Boolean = false, hintLines: Int? = null, stacked: Boolean = false, tightControlSpacing: Boolean = false, sideBySide: Boolean = false, control: @Composable () -> Unit) {
@@ -547,7 +543,7 @@ fun SettingsRow(label: String, hint: String?, highlighted: Boolean = false, hint
         modifier = Modifier.searchTarget(label).fillMaxWidth().background(bg).padding(horizontal = 10.dp, vertical = 6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(label, fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
+            Text(label, fontSize = 14.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
                 modifier = Modifier.weight(1f))
             control()
         }
@@ -557,7 +553,7 @@ fun SettingsRow(label: String, hint: String?, highlighted: Boolean = false, hint
             horizontal = if (compact) 10.dp else 14.dp,
             vertical = if (tightControlSpacing) 2.dp else if (compact) 6.dp else 12.dp),
     ) {
-        Text(label, fontSize = if (compact) 13.sp else 15.sp,
+        Text(label, fontSize = if (compact) 14.sp else 16.sp,
             lineHeight = if (compact) 16.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
             fontWeight = FontWeight.SemiBold, color = colors.onBackground)
         if (hint != null || hintLines != null) hintText(if (compact) 11.sp else 13.sp)
@@ -567,7 +563,7 @@ fun SettingsRow(label: String, hint: String?, highlighted: Boolean = false, hint
         modifier = Modifier.searchTarget(label).fillMaxWidth().background(bg).padding(horizontal = 14.dp, vertical = 11.dp),
     ) {
         Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+            Text(label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
             if (hint != null || hintLines != null) hintText(12.5.sp)
         }
         control()
@@ -616,13 +612,13 @@ fun UncertainMark(description: String) {
         modifier = Modifier.size(22.dp).clip(CircleShape).background(colors.surfaceVariant)
             .semantics { contentDescription = description },
     ) {
-        Text("?", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+        Text("?", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
     }
 }
 
 @Composable
 fun ToggleRow(host: MenuHost, key: String, label: String, hint: String?, checked: Boolean, enabled: Boolean = true, chipModifier: Modifier = Modifier, sideBySide: Boolean = false, onChange: (Boolean) -> Unit) =
-    SettingsRow(label, hint, sideBySide = sideBySide) {
+    SettingsRow(label, hint, sideBySide = sideBySide || !LocalCompactSettings.current) {
         ToggleSwitch(checked, enabled, label, chipModifier.testTag("setting-$key")) { host.open = null; onChange(it) }
     }
 
@@ -675,7 +671,7 @@ fun SliderRow(
     Column(Modifier.searchTarget(label).fillMaxWidth()) {
         ValueSlider(value, range, step, enabled, label, format,
             modifier = modifier.padding(horizontal = 6.dp, vertical = 3.dp), onChange = onChange)
-        if (hint != null) Text(hint, fontSize = 12.5.sp, color = colors.onSurfaceVariant,
+        if (hint != null) Text(hint, fontSize = 13.sp, color = colors.onSurfaceVariant,
             modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 8.dp))
         RowGap()
     }
@@ -736,7 +732,7 @@ fun ValueSlider(
             .padding(horizontal = 8.dp, vertical = 6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (label != null) Text(label, fontSize = if (compact) 13.sp else 15.sp, fontWeight = FontWeight.SemiBold,
+            if (label != null) Text(label, fontSize = if (compact) 14.sp else 16.sp, fontWeight = FontWeight.SemiBold,
                 color = colors.onBackground, modifier = Modifier.weight(1f))
             else Spacer(Modifier.weight(1f))
             Text(text, fontSize = if (compact) 12.sp else 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1)
@@ -852,7 +848,7 @@ fun SettingsPage(
                 ) {
                     if (showBack) BackLink(stringResource(R.string.mode_back), compact = true, onClick = onBack)
                     Text(
-                        title, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.onBackground,
+                        title, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = colors.onBackground,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                     )
                     if (action != null) action()
@@ -921,25 +917,15 @@ fun <T> SegmentedTabs(options: List<Pair<T, String>>, selected: T?, modifier: Mo
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
     val index = options.indexOfFirst { it.first == selected }
-    val shape = CircleShape
-    val pillShape = CircleShape
     BoxWithConstraints(modifier) {
-        val segment = minOf(92.dp, (maxWidth - 8.dp) / options.size)
-        val slide by animateDpAsState(segment * index.coerceAtLeast(0), Motion.sp(0.75f), label = "tabPill")
-        val shown by animateFloatAsState(if (index >= 0) 1f else 0f, Motion.tw(180), label = "tabPillShown")
+        val segment = minOf(92.dp, (maxWidth - 8.dp - ConnectedGap * (options.size - 1)) / options.size)
         Box(
             modifier = Modifier
-                .height(48.dp).width(segment * options.size + 8.dp)
+                .height(48.dp).width(segment * options.size + ConnectedGap * (options.size - 1) + 8.dp)
                 .alpha(if (enabled) 1f else 0.5f)
-                .clip(shape).background(colors.surfaceVariant)
-                .padding(4.dp),
+                .padding(horizontal = 4.dp),
         ) {
-            Box(
-                Modifier.offset(x = slide).width(segment).fillMaxHeight()
-                    .graphicsLayer { alpha = shown }
-                    .clip(pillShape).background(pal.signal),
-            )
-            Row(Modifier.selectableGroup()) {
+            Row(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(ConnectedGap)) {
                 options.forEachIndexed { i, (value, label) ->
                     val src = remember { MutableInteractionSource() }
                     val hot = src.collectIsFocusedAsState().value || src.collectIsHoveredAsState().value
@@ -953,10 +939,11 @@ fun <T> SegmentedTabs(options: List<Pair<T, String>>, selected: T?, modifier: Mo
                         Motion.tw(220), label = "tabInk",
                     )
                     val pick = { onPick(value) }
+                    val pillShape = connectedShape(i, options.size, chosen, src.collectIsPressedAsState().value)
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = tabModifier(value).width(segment).fillMaxHeight()
-                            .clip(pillShape)
+                            .clip(pillShape).background(if (chosen) pal.signal else if (hot) pal.selected else colors.surfaceVariant)
                             .glideBorder(hot, pillShape, if (chosen) pal.onSignal else pal.signal)
                             .hoverable(src)
                             .selectable(selected = chosen, enabled = enabled, role = Role.Tab, interactionSource = src, indication = LocalIndication.current, onClick = pick)

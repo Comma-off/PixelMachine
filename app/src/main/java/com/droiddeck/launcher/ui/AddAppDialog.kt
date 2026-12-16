@@ -273,7 +273,7 @@ internal fun EditAppDialog(app: UserApps.App, onDismiss: () -> Unit, onSave: (St
                 )
                 app.repo?.let { repo -> IconSuggestions(repo, icon) { icon = it } }
                 if (fexChoice) {
-                    Text(stringResource(R.string.app_fex_title), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.app_fex_title), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     SegmentedTabs(
                         listOf(
                             LinuxFex.AUTO to stringResource(R.string.app_fex_auto),
@@ -353,7 +353,7 @@ internal fun AppDialog(
                         .shadow(24.dp, Shape16, ambientColor = Color.Black, spotColor = Color.Black)
                         .clip(Shape16)
                         .background(pal.surfaceVariant.copy(alpha = 0.97f))
-                        .border(1.dp, pal.signal.copy(alpha = 0.22f), Shape16)
+                        
                         .blockTouches()
                         .controllerBack(back ?: close)
                         .then(modifier)
@@ -425,7 +425,7 @@ private fun Panel(title: String, content: @Composable ColumnScope.() -> Unit) {
         modifier = Modifier.fillMaxWidth().fillMaxHeight().clip(Shape14)
             .background(colors.surface.copy(alpha = 0.6f)).padding(14.dp),
     ) {
-        Text(title, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant)
+        Text(title, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant)
         content()
     }
 }
@@ -481,7 +481,7 @@ private fun AppPreview(icon: Any?, glyph: ImageVector, name: String?, kind: Stri
     val pal = LocalPalette.current
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.fillMaxWidth().clip(Shape12).background(colors.surfaceVariant).border(1.dp, pal.line2, Shape12).padding(10.dp),
+        modifier = Modifier.fillMaxWidth().clip(Shape12).background(colors.surfaceVariant).padding(10.dp),
     ) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(48.dp).clip(Shape12).background(colors.surface)) {
             AnimatedContent(icon, transitionSpec = { (fadeIn(Motion.tw(260)) + scaleIn(Motion.sp(0.6f), 0.85f)) togetherWith fadeOut(Motion.tw(160)) }, label = "appIcon") { model ->
@@ -491,7 +491,7 @@ private fun AppPreview(icon: Any?, glyph: ImageVector, name: String?, kind: Stri
         }
         Column(Modifier.weight(1f)) {
             Text(
-                name ?: stringResource(R.string.add_app_preview_name), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                name ?: stringResource(R.string.add_app_preview_name), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 color = if (name != null) colors.onBackground else colors.onSurfaceVariant,
             )
             Text(kind, fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1)
@@ -536,7 +536,7 @@ private fun SuggestedIcon(url: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.size(44.dp).graphicsLayer { scaleX = scale; scaleY = scale }.clip(Shape12).background(colors.surface)
-            .glideBorder(hot, Shape12, pal.signal, pal.line2)
+            .glideBorder(hot, Shape12, pal.signal)
             .hoverable(src).selectable(selected = selected, role = androidx.compose.ui.semantics.Role.RadioButton, interactionSource = src, indication = LocalIndication.current, onClick = onClick)
             .controllerConfirm(onClick = onClick),
     ) {
@@ -557,10 +557,10 @@ private fun FileRow(path: String?, onChoose: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(
                 contentAlignment = Alignment.CenterStart,
-                modifier = Modifier.weight(1f).height(44.dp).background(colors.surfaceVariant, FieldShape).border(1.dp, pal.line2, FieldShape).padding(horizontal = 12.dp),
+                modifier = Modifier.weight(1f).height(44.dp).background(colors.surfaceVariant, FieldShape).padding(horizontal = 12.dp),
             ) {
                 Text(
-                    path?.substringAfterLast('/') ?: stringResource(R.string.add_app_no_file), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    path?.substringAfterLast('/') ?: stringResource(R.string.add_app_no_file), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     color = if (path != null) colors.onBackground else colors.onSurfaceVariant,
                 )
             }

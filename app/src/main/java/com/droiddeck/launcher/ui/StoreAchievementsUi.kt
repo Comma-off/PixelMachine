@@ -124,7 +124,7 @@ internal fun AchievementsProgress(state: AchievementsState, compact: Boolean = f
     if (list.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(R.string.achievements_count, state.done, list.size), fontSize = 13.sp, color = colors.onSurfaceVariant)
+            Text(stringResource(R.string.achievements_count, state.done, list.size), fontSize = 14.sp, color = colors.onSurfaceVariant)
             if (state.all) Trophy(16.dp)
         }
         LinearProgressIndicator(
@@ -140,8 +140,7 @@ private fun AchievementGroupLabel(label: String) {
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 2.dp)) {
-        Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant)
-        Box(Modifier.weight(1f).height(1.dp).background(pal.line))
+        Text(label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant)
     }
 }
 
@@ -175,7 +174,7 @@ internal fun AchievementRow(a: Achievement, compact: Boolean, modifier: Modifier
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier.fillMaxWidth().clip(shape)
             .background(colors.surface).then(if (hot) Modifier.background(pal.signal.copy(alpha = 0.10f)) else Modifier)
-            .glideBorder(hot, shape, pal.signal, pal.line)
+            .glideBorder(hot, shape, pal.signal)
             .focusable(interactionSource = interaction)
             .padding(if (compact) 8.dp else 10.dp),
     ) {
@@ -184,13 +183,13 @@ internal fun AchievementRow(a: Achievement, compact: Boolean, modifier: Modifier
         Column(Modifier.weight(1f)) {
             Text(
                 if (secret) stringResource(R.string.achievements_hidden) else a.name,
-                fontSize = if (compact) 14.sp else 15.sp, fontWeight = FontWeight.SemiBold,
+                fontSize = if (compact) 14.sp else 16.sp, fontWeight = FontWeight.SemiBold,
                 color = if (a.unlocked) colors.onBackground else colors.onSurfaceVariant,
                 maxLines = if (compact) 1 else 2, overflow = TextOverflow.Ellipsis,
             )
             val desc = if (secret) stringResource(R.string.achievements_hidden_detail) else a.description
             if (desc.isNotEmpty()) Text(
-                desc, fontSize = if (compact) 12.sp else 13.sp, lineHeight = if (compact) 16.sp else 18.sp,
+                desc, fontSize = if (compact) 12.sp else 14.sp, lineHeight = if (compact) 16.sp else 18.sp,
                 color = colors.onSurfaceVariant, maxLines = if (compact) 1 else 3, overflow = TextOverflow.Ellipsis,
             )
         }
@@ -216,7 +215,7 @@ internal fun StoreAchievementsCardContent(label: String, state: AchievementsStat
         modifier = modifier.clip(shape).background(colors.surface).padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.achievements_title), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.achievements_title), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, modifier = Modifier.weight(1f))
             if (!list.isNullOrEmpty()) {
                 if (state.all) Trophy(16.dp, Modifier.padding(end = 6.dp))
                 Text(
@@ -224,12 +223,12 @@ internal fun StoreAchievementsCardContent(label: String, state: AchievementsStat
                         withStyle(SpanStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)) { append("${state.done}") }
                         append(" / ${list.size}")
                     },
-                    fontSize = 13.sp, color = colors.onSurfaceVariant,
+                    fontSize = 14.sp, color = colors.onSurfaceVariant,
                 )
             }
         }
         if (list.isNullOrEmpty()) {
-            Text(achievementsNote(state, label).orEmpty(), fontSize = 13.sp, color = colors.onSurfaceVariant)
+            Text(achievementsNote(state, label).orEmpty(), fontSize = 14.sp, color = colors.onSurfaceVariant)
             return@Column
         }
         LinearProgressIndicator(
@@ -246,7 +245,7 @@ internal fun StoreAchievementsCardContent(label: String, state: AchievementsStat
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
                 for (a in shown) AchievementIcon(a, size)
                 if (shown.size < ordered.size) Box(contentAlignment = Alignment.Center, modifier = Modifier.size(size).clip(RoundedCornerShape(12.dp)).background(pal.surfaceVariant)) {
-                    Text("+${ordered.size - shown.size}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant, maxLines = 1)
+                    Text("+${ordered.size - shown.size}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant, maxLines = 1)
                 }
             }
         }
@@ -260,7 +259,7 @@ internal fun AchievementsTab(label: String, state: AchievementsState, modifier: 
     val list = state.list
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = modifier.fillMaxWidth().tabPanel()) {
         if (list.isNullOrEmpty()) {
-            Text(achievementsNote(state, label).orEmpty(), fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.readable().padding(4.dp))
+            Text(achievementsNote(state, label).orEmpty(), fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.readable().padding(4.dp))
             return@Column
         }
         Box(Modifier.fillMaxWidth().readable().padding(4.dp)) { AchievementsProgress(state) }
@@ -311,7 +310,7 @@ internal fun SessionAchievementsPanel(label: String, state: AchievementsState, t
         AnimatedVisibility(slide, enter = slideInHorizontally(Motion.sp(0.8f)) { it } + fadeIn(Motion.tw(160)), label = "achievementsPanel") {
         Column(
             (if (floating) Modifier.padding(12.dp).fillMaxHeight().width(minOf(420.dp, maxWidth * 0.92f)).clip(RoundedCornerShape(28.dp))
-                .background(pal.background).border(1.dp, pal.line2, RoundedCornerShape(28.dp))
+                .background(pal.background)
             else Modifier.fillMaxHeight().width(minOf(420.dp, maxWidth * 0.92f)).background(pal.background.copy(alpha = 0.97f)))
                 .blockTouches()
                 .controllerBack(onClose)
@@ -321,7 +320,7 @@ internal fun SessionAchievementsPanel(label: String, state: AchievementsState, t
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.achievements_title), fontSize = if (short) 18.sp else 20.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
-                    if (title != null) Text(title, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (title != null) Text(title, fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 state.list?.takeIf { it.isNotEmpty() }?.let { list ->
                     if (state.all) Trophy(20.dp, Modifier.padding(end = 6.dp))
@@ -330,7 +329,7 @@ internal fun SessionAchievementsPanel(label: String, state: AchievementsState, t
             }
             val list = state.list
             if (list.isNullOrEmpty()) {
-                Text(achievementsNote(state, label).orEmpty(), fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 14.dp))
+                Text(achievementsNote(state, label).orEmpty(), fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 14.dp))
             } else {
                 LinearProgressIndicator(
                     progress = { state.done / list.size.toFloat() },
@@ -384,15 +383,15 @@ internal fun DrawerAchievementsPage(game: StoreAchievements.Game, title: String?
     }
     Column(Modifier.fillMaxWidth().padding(top = 8.dp, start = 4.dp, end = 4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text(title.orEmpty(), fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+            Text(title.orEmpty(), fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             state.list?.takeIf { it.isNotEmpty() }?.let { list ->
                 if (state.all) Trophy(18.dp, Modifier.padding(end = 6.dp))
-                Text(stringResource(R.string.achievements_count_short, state.done, list.size), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = pal.signal)
+                Text(stringResource(R.string.achievements_count_short, state.done, list.size), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = pal.signal)
             }
         }
         val list = state.list
         if (list.isNullOrEmpty()) {
-            Text(achievementsNote(state, label).orEmpty(), fontSize = 13.sp, color = colors.onSurfaceVariant,
+            Text(achievementsNote(state, label).orEmpty(), fontSize = 14.sp, color = colors.onSurfaceVariant,
                 modifier = Modifier.padding(top = 12.dp).then(track("achievements"))
                     .onFocusChanged { if (it.isFocused) noteHadFocus = true }.focusable())
             return@Column
@@ -431,7 +430,7 @@ internal fun DrawerAchievementsRow(progress: Pair<Int, Int>?, modifier: Modifier
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         modifier = modifier.fillMaxWidth().height(44.dp).clip(shape)
             .background(colors.surface).then(if (hot) Modifier.background(pal.signal.copy(alpha = 0.14f)) else Modifier)
-            .glideBorder(hot, shape, pal.signal, pal.line)
+            .glideBorder(hot, shape, pal.signal)
             .clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = interaction, indication = LocalIndication.current, onClick = onClick)
             .controllerConfirm(onClick = onClick)
             .padding(horizontal = 12.dp),
@@ -440,7 +439,7 @@ internal fun DrawerAchievementsRow(progress: Pair<Int, Int>?, modifier: Modifier
         Icon(Icons.Filled.EmojiEvents, null, tint = if (all) TrophyGold else if (hot) pal.signal else colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
         Text(stringResource(R.string.achievements_title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, modifier = Modifier.weight(1f))
         if (progress != null && progress.second > 0) {
-            Text(stringResource(R.string.achievements_count_short, progress.first, progress.second), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = pal.signal)
+            Text(stringResource(R.string.achievements_count_short, progress.first, progress.second), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = pal.signal)
         }
     }
 }

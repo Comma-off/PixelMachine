@@ -363,7 +363,7 @@ internal fun WinComponentsDialog(
                         suggestions.forEachIndexed { i, f ->
                             if (i > 0) Divider()
                             Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)) {
-                                Text(f.original, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+                                Text(f.original, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
                                 Text(stringResource(R.string.wincomp_suggestion_reason, originName(f.origin.name)), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
@@ -458,7 +458,7 @@ private fun ComponentRow(
             modifier = Modifier.fillMaxWidth().alpha(if (dim) 0.55f else 1f),
         ) {
             Column(Modifier.weight(1f)) {
-                Text(name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+                Text(name, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
                 if (detail.isNotEmpty()) Text(detail, fontSize = 12.sp, lineHeight = 16.sp, color = colors.onSurfaceVariant)
             }
             ToggleSwitch(checked, enabled, name, modifier.alpha(if (busy) 0.5f else 1f), onChange)

@@ -68,7 +68,7 @@ internal fun sourceLabel(source: String): String = when (source) {
 internal fun SourceChip(source: String, small: Boolean = false, modifier: Modifier = Modifier, label: String? = null, colours: SourceColours? = null) {
     val c = colours ?: sourceColours(source)
     Text(
-        label ?: sourceLabel(source), fontSize = if (small) 10.sp else 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.4.sp,
+        label ?: sourceLabel(source), fontSize = if (small) 11.sp else 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.4.sp,
         color = c.ink, maxLines = 1,
         modifier = modifier.clip(RoundedCornerShape(10.dp)).background(c.fill)
             .padding(horizontal = if (small) 6.dp else 8.dp, vertical = if (small) 1.dp else 2.dp),
@@ -89,7 +89,7 @@ internal fun StateChip(text: String, tone: ChipTone, small: Boolean = false, fra
     Box(Modifier.clip(shape).background(fill)) {
         if (fraction != null) ChipFill(fraction, key, ink.copy(alpha = 0.26f))
         Text(
-            text, fontSize = if (small) 9.sp else 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.3.sp, color = ink, maxLines = 1,
+            text, fontSize = if (small) 11.sp else 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.3.sp, color = ink, maxLines = 1,
             modifier = Modifier.padding(horizontal = if (small) 5.dp else 8.dp, vertical = if (small) 1.dp else 2.dp),
         )
     }

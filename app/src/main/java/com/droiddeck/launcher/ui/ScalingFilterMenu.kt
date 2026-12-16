@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -39,15 +39,15 @@ internal fun ScalingFilterMenu(
         options.forEachIndexed { index, (option, label) ->
             val selected = mode == option
             val pick = { onPick(option) }
-            OutlinedButton(
+            FilledTonalButton(
                 onClick = pick,
                 modifier = Modifier.fillMaxWidth()
                     .padding(top = if (index == 0) 0.dp else 6.dp)
                     .controllerConfirm(onClick = pick),
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    containerColor = if (selected) colors.primary.copy(alpha = 0.16f) else colors.surface,
-                    contentColor = if (selected) colors.primary else colors.onSurface,
+                colors = ButtonDefaults.filledTonalButtonColors(
+                    containerColor = if (selected) colors.secondaryContainer else colors.surfaceVariant,
+                    contentColor = colors.onSurface,
                 ),
             ) { Text(label) }
         }
@@ -57,7 +57,7 @@ internal fun ScalingFilterMenu(
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 6.dp),
         )
-        OutlinedButton(
+        FilledTonalButton(
             onClick = onResetGame,
             modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
                 .controllerConfirm(onClick = onResetGame),

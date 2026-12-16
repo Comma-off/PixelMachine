@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -134,16 +134,16 @@ internal fun FrameGenMenu(
                     (option.engine == FrameGen.ENGINE_OFF && selectedEngine == null)
                 val enabled = option.engine != FrameGen.ENGINE_LSFG || lsfgPickable || selected
                 val pick = { onPick(option) }
-                OutlinedButton(
+                FilledTonalButton(
                     onClick = pick,
                     enabled = enabled,
                     modifier = (if (index == 0) focusModifier else Modifier).fillMaxWidth()
                         .padding(top = if (index == 0) 0.dp else 6.dp)
                         .controllerConfirm(enabled = enabled, onClick = pick),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        containerColor = if (selected) colors.primary.copy(alpha = 0.16f) else colors.surface,
-                        contentColor = if (selected) colors.primary else colors.onSurface,
+                    colors = ButtonDefaults.filledTonalButtonColors(
+                        containerColor = if (selected) colors.secondaryContainer else colors.surfaceVariant,
+                        contentColor = colors.onSurface,
                     ),
                 ) { Text(FrameGen.label(context, option)) }
             }
@@ -174,7 +174,7 @@ internal fun FrameGenMenu(
             }
             if (gameProfileId != null) {
                 val resetGame = onResetGame
-                OutlinedButton(
+                FilledTonalButton(
                     onClick = resetGame,
                     modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
                         .controllerConfirm(onClick = resetGame),
@@ -196,13 +196,13 @@ internal fun FrameGenMenu(
                 if (selectedEngine == FrameGen.ENGINE_LSFG) AdaptiveControls(mode, lossless.ready, onPick)
             }
         } else {
-            OutlinedButton(
+            FilledTonalButton(
                 onClick = { onPick(FrameGen.Mode.OFF.copy(multiplier = mode.multiplier)) },
                 modifier = Modifier.fillMaxWidth().controllerConfirm(
                     onClick = { onPick(FrameGen.Mode.OFF.copy(multiplier = mode.multiplier)) },
                 ),
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                colors = ButtonDefaults.outlinedButtonColors(
+                colors = ButtonDefaults.filledTonalButtonColors(
                     containerColor = if (selectedEngine == null) colors.primary.copy(alpha = 0.16f) else colors.surface,
                     contentColor = if (selectedEngine == null) colors.primary else colors.onSurface,
                 ),
@@ -216,14 +216,14 @@ internal fun FrameGenMenu(
                         val pick = {
                             onPick(if (selected) FrameGen.Mode.OFF.copy(multiplier = mode.multiplier) else FrameGen.Mode(engine, mode.multiplier.coerceIn(2, 4)))
                         }
-                        OutlinedButton(
+                        FilledTonalButton(
                             onClick = pick,
                             enabled = enabled,
                             modifier = Modifier.fillMaxWidth().controllerConfirm(enabled = enabled, onClick = pick),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                containerColor = if (selected) colors.primary.copy(alpha = 0.16f) else colors.surface,
-                                contentColor = if (selected) colors.primary else colors.onSurface,
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = if (selected) colors.secondaryContainer else colors.surfaceVariant,
+                                contentColor = colors.onSurface,
                             ),
                         ) { Text(label) }
                     }
@@ -239,15 +239,15 @@ internal fun FrameGenMenu(
                         val pick = {
                             onPick(if (selected) FrameGen.Mode.OFF.copy(multiplier = mode.multiplier) else FrameGen.Mode(engine, mode.multiplier.coerceIn(2, 4)))
                         }
-                        OutlinedButton(
+                        FilledTonalButton(
                             onClick = pick,
                             enabled = enabled,
                             modifier = (if (index == focusIndex) focusModifier else Modifier)
                                 .weight(1f).controllerConfirm(enabled = enabled, onClick = pick),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                containerColor = if (selected) colors.primary.copy(alpha = 0.16f) else colors.surface,
-                                contentColor = if (selected) colors.primary else colors.onSurface,
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = if (selected) colors.secondaryContainer else colors.surfaceVariant,
+                                contentColor = colors.onSurface,
                             ),
                         ) { Text(label) }
                     }
@@ -270,15 +270,15 @@ internal fun FrameGenMenu(
                 (2..4).forEach { multiplier ->
                     val selected = mode.multiplier == multiplier && mode.target == 0
                     val pickMultiplier = { onPick(mode.copy(multiplier = multiplier, target = 0)) }
-                    OutlinedButton(
+                    FilledTonalButton(
                         onClick = pickMultiplier,
                         enabled = multiplierEnabled,
                         modifier = Modifier.fillMaxWidth().controllerConfirm(enabled = multiplierEnabled, onClick = pickMultiplier)
                             .frameGenFocus(sessionHost),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            containerColor = if (selected) colors.secondary.copy(alpha = 0.18f) else colors.surface,
-                            contentColor = if (selected) colors.secondary else colors.onSurface,
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = if (selected) colors.secondaryContainer else colors.surfaceVariant,
+                            contentColor = colors.onSurface,
                         ),
                     ) { Text("${multiplier}×") }
                 }
@@ -291,15 +291,15 @@ internal fun FrameGenMenu(
                 (2..4).forEach { multiplier ->
                     val selected = mode.multiplier == multiplier && mode.target == 0
                     val pickMultiplier = { onPick(mode.copy(multiplier = multiplier, target = 0)) }
-                    OutlinedButton(
+                    FilledTonalButton(
                         onClick = pickMultiplier,
                         enabled = multiplierEnabled,
                         modifier = Modifier.weight(1f).controllerConfirm(enabled = multiplierEnabled, onClick = pickMultiplier)
                             .frameGenFocus(sessionHost),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            containerColor = if (selected) colors.secondary.copy(alpha = 0.18f) else colors.surface,
-                            contentColor = if (selected) colors.secondary else colors.onSurface,
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = if (selected) colors.secondaryContainer else colors.surfaceVariant,
+                            contentColor = colors.onSurface,
                         ),
                     ) { Text("${multiplier}×") }
                 }
@@ -312,14 +312,14 @@ internal fun FrameGenMenu(
                 FrameGen.setPacer(context, enabled)
                 pacerEnabled = enabled
             }
-            OutlinedButton(
+            FilledTonalButton(
                 onClick = togglePacer,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                     .controllerConfirm(onClick = togglePacer).frameGenFocus(sessionHost),
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    containerColor = if (pacerEnabled) colors.primary.copy(alpha = 0.16f) else colors.surface,
-                    contentColor = if (pacerEnabled) colors.primary else colors.onSurface,
+                colors = ButtonDefaults.filledTonalButtonColors(
+                    containerColor = if (pacerEnabled) colors.secondaryContainer else colors.surfaceVariant,
+                    contentColor = colors.onSurface,
                 ),
             ) {
                 Text("ZeroPacer" + if (pacerEnabled) " ✓" else "")
@@ -385,7 +385,7 @@ internal fun FrameGenMenu(
                 }
                 onResetGame()
             }
-            OutlinedButton(
+            FilledTonalButton(
                 onClick = resetGame,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                     .testTag("framegen-use-global").controllerConfirm(onClick = resetGame)
@@ -410,14 +410,14 @@ private fun LsfgFlowScaleButton(
     sessionHost: MenuHost? = null,
 ) {
     val colors = MaterialTheme.colorScheme
-    OutlinedButton(
+    FilledTonalButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.controllerConfirm(enabled = enabled, onClick = onClick).frameGenFocus(sessionHost),
         contentPadding = contentPadding,
-        colors = ButtonDefaults.outlinedButtonColors(
-            containerColor = if (selected) colors.secondary.copy(alpha = 0.18f) else colors.surface,
-            contentColor = if (selected) colors.secondary else colors.onSurface,
+        colors = ButtonDefaults.filledTonalButtonColors(
+            containerColor = if (selected) colors.secondaryContainer else colors.surfaceVariant,
+            contentColor = colors.onSurface,
         ),
     ) { Text(stringResource(R.string.lsfg_flow_scale, percent)) }
 }
@@ -501,7 +501,7 @@ private fun SessionFrameGenEngine(
     ) {
         AdaptiveFlow(Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(label, fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+                Text(label, fontSize = 14.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
                 CompositionLocalProvider(LocalChipMinWidth provides 0.dp) {
                     ValueChip(
                         selectedLabel, open,
@@ -520,10 +520,10 @@ private fun SessionFrameGenEngine(
             if (!open) trailing()
         }
         if (blockedSelection && !open) {
-            Text(losslessNote, fontSize = 11.sp, lineHeight = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
+            Text(losslessNote, fontSize = 12.sp, lineHeight = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
         }
     }
-    Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    RowGap()
     if (open) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp).controllerBack(close)) {
             options.forEach { (engine, text) ->
@@ -567,7 +567,7 @@ private fun AdaptiveControls(mode: FrameGen.Mode, losslessReady: Boolean, onPick
     val panelHz = LocalView.current.display?.mode?.refreshRate ?: 60f
     val colors = MaterialTheme.colorScheme
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(label, fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+        Text(label, fontSize = 14.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
         ToggleSwitch(on, enabled = losslessReady || on, label = label, modifier = Modifier.testTag("framegen-adaptive")) { checked ->
             onPick(
                 if (checked) FrameGen.Mode(FrameGen.ENGINE_LSFG, target = adaptiveTarget(if (SessionState.running) SessionState.refreshHz else panelHz))

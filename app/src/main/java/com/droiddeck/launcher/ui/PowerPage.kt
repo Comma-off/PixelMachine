@@ -70,7 +70,7 @@ internal fun DrawerPowerPage(host: MenuHost, a: DrawerActions, track: (String) -
     if (config.mode == PowerMode.CUSTOM) CustomGroup(host, ui, config, track, save)
     FanGroup(host, ui, config, track, save)
     Text(
-        stringResource(R.string.power_credits), fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        stringResource(R.string.power_credits), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
     )
 }
@@ -122,7 +122,7 @@ private fun ManageGroup(
                 stringResource(if (PowerManager.ui.fanPresent) R.string.power_fan_present else R.string.power_fan_absent),
             ) else null,
         ) {
-            Text(accessLabel(ui.access), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(accessLabel(ui.access), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (ui.rootOffered) SettingsRow(stringResource(R.string.power_use_root), stringResource(R.string.power_use_root_hint)) {
             DrawerOutlineButton(stringResource(R.string.power_use_root), modifier = track("power-root")) { PowerManager.allowRoot(context) }
@@ -134,10 +134,10 @@ private fun ManageGroup(
             stringResource(R.string.power_tuners),
             stringResource(if ("PULSE" in ui.tuners) R.string.power_tuners_pulse_hint else R.string.power_tuners_hint),
         ) {
-            Text(ui.tuners.joinToString(", "), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(ui.tuners.joinToString(", "), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (!config.enabled && writable) Text(
-            stringResource(R.string.power_intro), fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            stringResource(R.string.power_intro), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
         )
     }
@@ -147,19 +147,19 @@ private fun ManageGroup(
 private fun NoAccessGroups(ui: PowerUiState) {
     SettingsGroup(stringResource(R.string.power_readonly_title), key = "power-readonly") {
         Text(
-            stringResource(R.string.power_no_access_title), fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+            stringResource(R.string.power_no_access_title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
         )
         Text(
-            stringResource(R.string.power_no_access_hint), fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            stringResource(R.string.power_no_access_hint), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 8.dp),
         )
         LiveRows(ui)
     }
     SettingsGroup(stringResource(R.string.power_helps_title), key = "power-helps") {
         for (id in listOf(R.string.power_helps_frame_limit, R.string.power_helps_refresh, R.string.power_helps_cores)) Text(
-            stringResource(id), fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            stringResource(id), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
         )
     }
@@ -173,7 +173,7 @@ private fun ForeignGroup(host: MenuHost, ui: PowerUiState, track: (String) -> Mo
         if (ui.foreignPending) {
             Text(
                 if (ui.tuners.isEmpty()) stringResource(R.string.power_foreign_intro)
-                else stringResource(R.string.power_foreign_intro_named, ui.tuners.joinToString(" or ")), fontSize = 12.5.sp,
+                else stringResource(R.string.power_foreign_intro_named, ui.tuners.joinToString(" or ")), fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
             )
@@ -319,7 +319,7 @@ private fun LiveRows(ui: PowerUiState) {
 
 @Composable
 private fun LiveRow(label: String, value: String) = SettingsRow(label, null) {
-    Text(value, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+    Text(value, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
 }
 
 @Composable

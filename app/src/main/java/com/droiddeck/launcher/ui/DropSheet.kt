@@ -458,27 +458,19 @@ internal fun BoxWithConstraintsScope.DropSheet(
                     true
                 }
             },
-    ) { button(enabled) }
+    ) { CompositionLocalProvider(LocalSplitLead provides (state.lipShow.value * (1f - state.lipGone.value)).coerceIn(0f, 1f)) { button(enabled) } }
 
     val r0 = rest
     if (r0 != null && (state.lipShow.value > 0.01f || state.pull.value > 0.5f)) {
-        var handleSize by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
-        val lipH = 32.dp + state.pull.value.dp
         val drop = { if (!state.open && enabled) state.open = true }
-        val settingsLabel = stringResource(R.string.sheet_lip)
-        Box(
-            contentAlignment = Alignment.BottomCenter,
+        SplitTrail(
+            stringResource(R.string.sheet_lip), with(density) { r0.height.toDp() }, down = true, onClick = drop,
+            pull = { -state.pull.value.coerceIn(0f, 8f) * density.density },
             modifier = Modifier
-                .offset { IntOffset((r0.center.x - handleSize.width / 2f).roundToInt(), (r0.top + lower * state.ride.value - handleSize.height + (1f - state.lipShow.value) * 8.dp.toPx()).roundToInt()) }
-                .onSizeChanged { handleSize = it }
+                .offset { IntOffset((r0.right + ConnectedGap.toPx()).roundToInt(), (r0.top + lower * state.ride.value).roundToInt()) }
                 .graphicsLayer { alpha = state.lipShow.value * (1f - state.lipGone.value) * (1f - covered()) }
-                .zIndex(2f)
-                .heightIn(min = 44.dp).testTag("drop-open")
-                .semantics { contentDescription = settingsLabel }
-                .focusProperties { canFocus = false }
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = drop),
-        ) {
-            Handle(lipH, above = true)
-        }
+                .zIndex(2f).testTag("drop-open")
+                .focusProperties { canFocus = false },
+        )
     }
 }

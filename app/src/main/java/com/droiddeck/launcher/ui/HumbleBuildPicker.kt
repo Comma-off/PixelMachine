@@ -96,7 +96,7 @@ internal fun HumbleBuildPicker(requested: CatalogItem, onDismiss: () -> Unit) {
         val list = loaded
         when {
             list == null -> LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 8.dp))
-            list.isEmpty() -> Text(stringResource(R.string.stores_itch_pick_none), fontSize = 13.sp, color = colors.onSurfaceVariant)
+            list.isEmpty() -> Text(stringResource(R.string.stores_itch_pick_none), fontSize = 14.sp, color = colors.onSurfaceVariant)
             else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 for (build in list) key(build.id) { BuildRow(requested, build) { install(build) } }
             }
@@ -115,8 +115,8 @@ private fun BuildRow(item: CatalogItem, build: HumbleBuild, onInstall: () -> Uni
     ).joinToString(" · ")
     ListRow(enabled = build.installable || item.storeUrl.isNotBlank(), onClick = { if (build.installable) onInstall() else openStoreUrl(ctx, item) }) {
         Column(Modifier.weight(1f)) {
-            Text(build.file.filename, fontSize = 13.sp, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(detail, fontSize = 11.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(build.file.filename, fontSize = 14.sp, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(detail, fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Text(stringResource(if (build.installable) R.string.stores_install else R.string.stores_itch_build_linux_soon), fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1)
     }

@@ -125,8 +125,8 @@ internal fun TabChip(label: String, selected: Boolean, modifier: Modifier = Modi
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier.clip(shape)
-            .background(if (selected) pal.signal.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.03f))
-            .border(if (selected) 2.dp else 1.dp, if (selected) pal.signal else pal.line, shape)
+            .background(if (selected) pal.selected else MaterialTheme.colorScheme.surfaceVariant)
+            
             .glideBorder(hot, shape, pal.signal)
             .hoverable(src)
             .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, role = Role.Tab, onClick = onClick)
@@ -280,7 +280,7 @@ private fun InstalledMoviesDialog(a: ModeSettingsActions, onDismiss: () -> Unit)
             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
         ) {
             Text(
-                stringResource(R.string.boot_movie_installed), fontSize = 15.sp, color = MaterialTheme.colorScheme.onBackground,
+                stringResource(R.string.boot_movie_installed), fontSize = 16.sp, color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
             )
             Box {
@@ -469,13 +469,13 @@ private fun RepoTab(a: ModeSettingsActions) {
             }
         }
         when (val r = result) {
-            null -> Text(stringResource(R.string.common_working), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 12.dp))
+            null -> Text(stringResource(R.string.common_working), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 12.dp))
             is SteamDeckRepo.Page.Failed -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(stringResource(R.string.boot_movie_repo_failed), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.boot_movie_repo_failed), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                 SecondaryButton(stringResource(R.string.boot_movie_repo_retry), compact = true) { retry++ }
             }
             is SteamDeckRepo.Page.Ok -> {
-                if (r.posts.isEmpty()) Text(stringResource(R.string.boot_movie_repo_empty), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 12.dp))
+                if (r.posts.isEmpty()) Text(stringResource(R.string.boot_movie_repo_empty), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 12.dp))
                 r.posts.chunked(2).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         row.forEach { post ->
@@ -540,8 +540,8 @@ private fun RepoCard(
     Column(
         verticalArrangement = Arrangement.spacedBy(5.dp),
         modifier = modifier.clip(shape)
-            .background(if (inUse) pal.signal.copy(alpha = 0.14f) else colors.surface.copy(alpha = 0.6f))
-            .border(if (inUse) 2.dp else 1.dp, if (inUse) pal.signal else pal.line, shape).padding(6.dp),
+            .background(if (inUse) pal.selected else colors.surface)
+            .padding(6.dp),
     ) {
         Box(
             contentAlignment = Alignment.Center,
@@ -556,8 +556,8 @@ private fun RepoCard(
                 Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = Color.White, modifier = Modifier.size(26.dp))
             }
         }
-        Text(post.title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(repoInfo(post), fontSize = 11.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(post.title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(repoInfo(post), fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         RepoAction(installed, inUse, percent, busy, Modifier.fillMaxWidth(), onInstall, onUse)
     }
 }
@@ -637,7 +637,7 @@ private fun MoviePreview(url: String, modifier: Modifier = Modifier) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier.clip(shape).background(Color.Black)
-            .glideBorder(hot, shape, pal.signal, pal.line)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = null, role = Role.Button, onClick = toggle)
             .controllerConfirm(onClick = toggle),
     ) {
@@ -675,8 +675,8 @@ private fun MoviePreview(url: String, modifier: Modifier = Modifier) {
                 }
             },
         )
-        if (state == 0) Text(stringResource(R.string.common_working), fontSize = 13.sp, color = Color.White.copy(alpha = 0.8f))
-        if (state == 2) Text(stringResource(R.string.boot_movie_repo_preview_failed), fontSize = 13.sp, color = Color.White.copy(alpha = 0.8f), modifier = Modifier.padding(12.dp))
+        if (state == 0) Text(stringResource(R.string.common_working), fontSize = 14.sp, color = Color.White.copy(alpha = 0.8f))
+        if (state == 2) Text(stringResource(R.string.boot_movie_repo_preview_failed), fontSize = 14.sp, color = Color.White.copy(alpha = 0.8f), modifier = Modifier.padding(12.dp))
     }
 }
 

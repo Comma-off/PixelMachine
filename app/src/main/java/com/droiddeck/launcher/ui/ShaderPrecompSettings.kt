@@ -63,7 +63,7 @@ internal fun ShaderPrepProgress(game: Library.SteamGame?, modifier: Modifier = M
     Column(modifier.widthIn(max = 480.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             runningLabel(stringResource(R.string.shader_prep_preparing), state),
-            fontSize = 13.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 14.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
         LinearProgressIndicator(progress = { state.gameFraction() }, modifier = Modifier.fillMaxWidth())

@@ -1,5 +1,7 @@
 package com.droiddeck.launcher.ui
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.fadeIn
@@ -370,7 +372,7 @@ internal fun InstallWhere(item: CatalogItem) {
             anchor = from, side = StepSide.Right, accent = pal.signal, pillCorner = 12.dp, items = 1 + targets.size,
             maxWidth = (28 + 192 * targets.size - 8).dp,
             onDismiss = { if (StoresState.pendingInstall === item) StoresState.pendingInstall = null },
-            handle = { Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, maxLines = 1) },
+            handle = { Text(label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, maxLines = 1) },
         ) {
             StepTitle(title)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -544,9 +546,9 @@ internal fun StoreChip(
                 else if (!f.isFocused) onFocused(null)
             }
             .heightIn(min = 44.dp).graphicsLayer { scaleX = scale * (1f + 0.08f * lift); scaleY = scale * (1f + 0.08f * lift) }.clip(shape)
-            .background(if (under) Color.Transparent else lerp(colors.surface, pal.signal, 0.18f * lift))
+            .background(if (under) Color.Transparent else lerp(colors.surfaceVariant, pal.signal, 0.18f * lift))
             .shownFill(on, mark)
-            .glideBorder(hot, shape, pal.signal, if (under) Color.Transparent else lerp(pal.line, pal.signal, lift))
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Tab, onClick = onClick)
             .controllerConfirm(onClick = onClick)
             .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier)
@@ -555,7 +557,7 @@ internal fun StoreChip(
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides ink) {
             Box(Modifier.pulseRing(picked, mark), contentAlignment = Alignment.Center) { lead() }
         }
-        if (label != null) Text(label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (label != null) Text(label, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
         trail?.invoke()
     }
 }
@@ -569,7 +571,7 @@ private fun IconChip(icon: androidx.compose.ui.graphics.vector.ImageVector, desc
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.paneItem("storechip:settings").size(44.dp).clip(CircleShape).background(colors.surface)
-            .glideBorder(hot, CircleShape, pal.signal, pal.line)
+            .glideBorder(hot, CircleShape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick),
     ) { Icon(icon, description, tint = if (hot) pal.signal else colors.onBackground, modifier = Modifier.size(20.dp)) }
@@ -579,7 +581,7 @@ private fun IconChip(icon: androidx.compose.ui.graphics.vector.ImageVector, desc
 internal fun CountPill(count: Int) {
     val pal = LocalPalette.current
     Text(
-        count.toString(), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = pal.onSignal, maxLines = 1,
+        count.toString(), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = pal.onSignal, maxLines = 1,
         modifier = Modifier.landingPop().clip(RoundedCornerShape(12.dp)).background(pal.signal).padding(horizontal = 6.dp, vertical = 1.dp),
     )
 }
@@ -802,7 +804,7 @@ private fun ProfileStrip(store: Store, owned: Int, loaded: Boolean, s: FrontEndS
                 Text(name.take(1).uppercase().ifEmpty { store.shortLabel.take(1) }, fontSize = 16.sp, fontWeight = FontWeight.Black, color = if (c.dot.luminance() > 0.5f) Color.Black else Color.White)
             }
             Column(Modifier.weight(1f)) {
-                Text(name.ifEmpty { store.label }, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(name.ifEmpty { store.label }, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (loaded) OwnedLink(store.shortLabel + " · " + androidx.compose.ui.res.pluralStringResource(R.plurals.mode_added_count, owned, owned)) {
                     LibraryView.showOwned(ctx, store)
                     show("games")
@@ -850,7 +852,7 @@ private fun BattleNetLauncherRow(s: FrontEndState, a: FrontEndActions) {
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
     val title = stringResource(R.string.bnet_name)
-    Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    RowGap()
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth().testTag("stores-battlenet-launcher")) {
         val icon by androidx.compose.runtime.produceState<java.io.File?>(null, s.battleNetInstalled) {
             value = if (!s.battleNetInstalled) null
@@ -883,7 +885,7 @@ private fun EpicLauncherRow(s: FrontEndState, a: FrontEndActions) {
     val pal = LocalPalette.current
     val epic = EpicClient.status
     val title = stringResource(R.string.epic_client_title)
-    Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    RowGap()
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth().testTag("stores-epic-launcher")) {
         val icon by androidx.compose.runtime.produceState<java.io.File?>(null, epic.version) {
             value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { EpicClient.icon(ctx, epic.version) }
@@ -926,7 +928,6 @@ internal fun SectionLabel(title: String) {
     val pal = LocalPalette.current
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().padding(top = 6.dp, start = 2.dp)) {
         Text(title, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-        Box(Modifier.weight(1f).height(1.dp).background(pal.line))
     }
 }
 
@@ -964,8 +965,8 @@ internal fun ModeHeader(
     val heading: @Composable () -> Unit = {
         if (lead != null) lead()
         else Text(
-            title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1,
-            modifier = Modifier.padding(start = 4.dp, end = 4.dp),
+            title, fontSize = if (LocalNarrowPane.current) 24.sp else 28.sp, fontWeight = FontWeight.ExtraBold, color = colors.onBackground, maxLines = 1,
+            modifier = Modifier.padding(start = 4.dp, end = 8.dp),
         )
     }
     val searchField: @Composable (Modifier) -> Unit = { modifier ->
@@ -1025,10 +1026,11 @@ internal fun ModeHeader(
             ) {
                 heading()
                 if (searching || open > 0.01f) searchField(Modifier.weight(1f))
-                else Box(Modifier.weight(1f)) { searchButton() }
+                else Box(Modifier.weight(1f).focusRequester(searchIcon)) {
+                    SearchIcon(stringResource(R.string.stores_search_open), placeholder) { focusTap = ScreenTaps.count; searching = true; focusOnOpen = true }
+                }
                 trailing()
             }
-            Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
         }
     }
 }
@@ -1089,7 +1091,7 @@ private fun SmallTextButton(text: String, key: String = text, danger: Boolean = 
         contentAlignment = Alignment.Center,
         modifier = Modifier.paneItem("btn:$key").heightIn(min = 40.dp).clip(shape)
             .background(if (hot) pal.signal.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.03f))
-            .glideBorder(hot, shape, pal.signal, pal.line2)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick).padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
@@ -1119,7 +1121,7 @@ private fun SignOutButton(store: Store, name: String) {
                 handle = { Text(label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.error, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             ) {
                 StepTitle(title)
-                Text(note, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
+                Text(note, fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), modifier = Modifier.stepItem(2)) {
                     StepChoice(stay, enabled = open, modifier = Modifier.focusRequester(first)) { StoresMotion.fold() }
                     StepChoice(go, danger = true, enabled = open) { StoresMotion.fold(); StoresState.signOut(ctx, store) }
@@ -1130,18 +1132,28 @@ private fun SignOutButton(store: Store, name: String) {
 }
 
 @Composable
-internal fun SearchIcon(description: String, onClick: () -> Unit) {
+internal fun SearchIcon(description: String, placeholder: String? = null, onClick: () -> Unit) = BoxWithConstraints {
+    val bar = placeholder != null && maxWidth >= 160.dp
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.paneItem("storesearch").size(40.dp).clip(CircleShape).background(if (hot) pal.signal.copy(alpha = 0.14f) else Color.Transparent)
+        modifier = Modifier.paneItem("storesearch").then(if (bar) Modifier.widthIn(max = 420.dp).fillMaxWidth().height(48.dp) else Modifier.size(44.dp))
+            .clip(CircleShape).background(if (hot) pal.selected else colors.surfaceVariant)
             .glideBorder(hot, CircleShape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick),
-    ) { Icon(Icons.Filled.Search, description, tint = if (hot) pal.signal else colors.onSurfaceVariant, modifier = Modifier.size(20.dp)) }
+    ) {
+        if (bar) Row(
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        ) {
+            Icon(Icons.Filled.Search, description, tint = colors.onBackground, modifier = Modifier.size(22.dp))
+            Text(placeholder.orEmpty(), fontSize = 16.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {})
+        } else Icon(Icons.Filled.Search, description, tint = colors.onBackground, modifier = Modifier.size(22.dp))
+    }
 }
 
 @Composable
@@ -1156,7 +1168,7 @@ private fun Shelf(title: String, items: List<CatalogItem>?, card: @Composable (C
 private fun LazyGridScope.storeGrid(games: List<CatalogItem>, empty: String, card: @Composable (CatalogItem) -> Unit) {
     if (games.isEmpty()) item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
         Box(Modifier.padding(vertical = 32.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            Text(empty, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(empty, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
     else items(games, key = { it.key }, contentType = { "game" }) { card(it) }
@@ -1196,7 +1208,7 @@ private fun GameCard(
                 }
             }
             .then(navigation).paneItem("card:${item.key}").then(if (first) Modifier.firstTile() else Modifier).graphicsLayer { scaleX = scale; scaleY = scale }
-            .clip(RoundedCornerShape(16.dp)).glideBorder(hot, RoundedCornerShape(16.dp), pal.signal, pal.line)
+            .clip(Shape14).background(MaterialTheme.colorScheme.surface).glideBorder(hot, Shape14, pal.signal)
             .hoverable(src).clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = src, indication = LocalIndication.current, onClick = open).controllerConfirm(onClick = open),
     ) {
         val chip = when {
@@ -1229,7 +1241,7 @@ internal fun SyncBar(line: String) {
     val total = count.second
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
         Box(Modifier.weight(1f)) { LinearProgressIndicator(progress = { (done.toFloat() / total).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth()) }
-        Text("$done/$total", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+        Text("$done/$total", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
     }
 }
 
@@ -1255,13 +1267,13 @@ private fun CardMarker(item: CatalogItem, installed: Boolean, download: com.droi
             val ctx = LocalContext.current
             val game = StoresState.installedGame(item.store, item.id)
             if (game != null && !compact) androidx.compose.runtime.LaunchedEffect(item.key) { com.droiddeck.launcher.stores.StoreSizes.requestDisk(ctx, item.key, game) }
-            if (!compact) com.droiddeck.launcher.stores.StoreSizes.onDisk[item.key]?.let { Text(formatBytes(it), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1) }
+            if (!compact) com.droiddeck.launcher.stores.StoreSizes.onDisk[item.key]?.let { Text(formatBytes(it), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1) }
             Icon(Icons.Filled.Check, stringResource(R.string.stores_installed_chip), tint = pal.good, modifier = Modifier.size(11.dp))
         }
         status && download != null -> Text("${download.percent}%", fontSize = small, fontWeight = FontWeight.Bold, color = pal.signal, maxLines = 1)
         status && item.accessible && StoresState.isUnfinished(item) -> Text(stringResource(R.string.stores_resume), fontSize = small, fontWeight = FontWeight.Bold, color = pal.signal, maxLines = 1)
         item.accessible && compact -> Unit
-        item.accessible -> com.droiddeck.launcher.stores.StoreSizes.size(item).takeIf { it > 0 }?.let { Text(formatBytes(it), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1) }
+        item.accessible -> com.droiddeck.launcher.stores.StoreSizes.size(item).takeIf { it > 0 }?.let { Text(formatBytes(it), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1) }
         item.isFree -> Text(stringResource(R.string.stores_free), fontSize = small, fontWeight = FontWeight.Bold, color = pal.good, maxLines = 1)
         item.isDiscounted -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             StateChip("-${item.discountPercent}%", ChipTone.DEAL, small = true)

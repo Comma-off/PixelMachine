@@ -404,17 +404,17 @@ fun BottomTelemetryPage(fps: () -> Float?, runningGame: () -> String? = { null }
                     }
                 }
                 for (game in menuGames) {
-                    Text(stringResource(R.string.bottom_telemetry_send_menu, game.name, game.setting, game.port), fontSize = 13.sp, color = colors.onSurfaceVariant)
+                    Text(stringResource(R.string.bottom_telemetry_send_menu, game.name, game.setting, game.port), fontSize = 14.sp, color = colors.onSurfaceVariant)
                 }
                 if (outputs.isNotEmpty()) Text(stringResource(R.string.bottom_telemetry_send_note), fontSize = 12.sp, color = colors.onSurfaceVariant)
                 outputFailed?.let { Text(stringResource(R.string.bottom_telemetry_send_failed, it), fontSize = 12.sp, color = colors.error) }
             }
             for (u in unknown) {
-                Text(stringResource(R.string.bottom_telemetry_unknown_format, u.port, u.packets, u.length), fontSize = 13.sp,
+                Text(stringResource(R.string.bottom_telemetry_unknown_format, u.port, u.packets, u.length), fontSize = 14.sp,
                     color = colors.error, modifier = Modifier.padding(horizontal = 4.dp))
             }
             if (busyPorts.isNotEmpty()) {
-                Text(stringResource(R.string.bottom_telemetry_port_busy, busyPorts.sorted().joinToString()), fontSize = 13.sp,
+                Text(stringResource(R.string.bottom_telemetry_port_busy, busyPorts.sorted().joinToString()), fontSize = 14.sp,
                     color = colors.error, modifier = Modifier.padding(horizontal = 4.dp))
             }
         }
@@ -466,7 +466,7 @@ private fun SwitchRow(title: String, hint: String?, checked: Boolean, enabled: B
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(title, fontSize = 15.sp, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, fontSize = 16.sp, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (hint != null) Text(hint, fontSize = 12.sp, color = colors.onSurfaceVariant)
         }
         val pal = LocalPalette.current
@@ -484,7 +484,7 @@ private fun TelemetryCard(title: String, content: @Composable () -> Unit) {
     val pal = LocalPalette.current
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(pal.surface).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = pal.signal)
+        Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = pal.signal)
         content()
     }
 }
@@ -496,7 +496,7 @@ private fun ValueGrid(rows: List<Pair<String, String>>) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             pair.forEach { (k, v) ->
                 Row(Modifier.weight(1f)) {
-                    Text(k, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                    Text(k, fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                     Text(v, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1)
                 }
             }

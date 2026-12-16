@@ -82,7 +82,7 @@ private fun MoreTile(s: FrontEndState, key: String, first: Boolean, modifier: Mo
             .testTag("more-$key")
             .height(112.dp).clip(shape)
             .background(colors.surface).then(if (hot) Modifier.background(pal.signal.copy(alpha = 0.12f)) else Modifier)
-            .glideBorder(hot, shape, pal.signal, pal.line)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src)
             .clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Tab, onClick = onClick)
             .controllerConfirm(onClick = onClick),

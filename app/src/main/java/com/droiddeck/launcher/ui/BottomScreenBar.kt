@@ -210,21 +210,22 @@ internal fun BarButton(
     }
     val fill = when {
         active -> pal.signal
-        hot -> accent.copy(alpha = 0.14f)
-        else -> Color.Transparent
+        danger -> colors.errorContainer
+        hot -> pal.selected
+        else -> colors.surfaceVariant
     }
     val sized = if (label != null) Modifier.height(44.dp).widthIn(min = 44.dp) else Modifier.size(44.dp)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier.then(sized).semantics { contentDescription = description }
             .clip(shape).background(fill)
-            .glideBorder(hot, shape, accent, if (active) pal.signal else if (danger) colors.error.copy(alpha = 0.6f) else pal.line)
+            .glideBorder(hot, shape, accent)
             .hoverable(interactionSource)
             .clickable(role = Role.Button, interactionSource = interactionSource, indication = LocalIndication.current, onClick = onClick)
             .controllerConfirm(onClick = onConfirm ?: onClick),
     ) {
         when {
-            label != null -> Text(label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = tint,
+            label != null -> Text(label, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = tint,
                 maxLines = 1, modifier = Modifier.padding(horizontal = 14.dp))
             icon != null -> Icon(painterResource(icon), contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
             vector != null -> Icon(vector, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
@@ -273,7 +274,7 @@ internal fun ScreenPickerChip(picker: ScreenPicker, modifier: Modifier = Modifie
             modifier = Modifier.height(44.dp).widthIn(max = PICKER_MAX_WIDTH)
                 .semantics { contentDescription = description }
                 .clip(shape).background(if (hot || open) pal.signal.copy(alpha = 0.14f) else colors.surfaceVariant)
-                .glideBorder(hot || open, shape, pal.signal, pal.line2)
+                .glideBorder(hot || open, shape, pal.signal)
                 .hoverable(source)
                 .clickable(role = Role.Button, interactionSource = source, indication = LocalIndication.current, onClick = toggle)
                 .controllerConfirm(onClick = toggle)

@@ -47,8 +47,8 @@ internal fun BoxScope.ChipGlide(
     tint: State<Color>,
     axis: GlideAxis = GlideAxis.Horizontal,
     corner: Dp? = null,
-    fill: Float = 0.16f,
-    outline: Float = 0.7f,
+    fill: Float = 0.36f,
+    outline: Float = 0f,
     visible: Boolean = true,
 ) {
     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -120,7 +120,7 @@ internal fun BoxScope.ChipGlide(
 internal fun Modifier.shownFill(on: Boolean, color: Color): Modifier {
     val shown = androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, Motion.tw(if (on) 180 else 120), label = "shownFill").value
     return drawWithContent {
-        if (shown > 0.01f) drawRect(color, alpha = 0.26f * shown)
+        if (shown > 0.01f) drawRect(color, alpha = 0.36f * shown)
         drawContent()
     }
 }

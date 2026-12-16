@@ -122,7 +122,7 @@ internal fun SteamHomePreviewPill(modifier: Modifier = Modifier) {
             .padding(start = 14.dp, end = 10.dp, top = 8.dp, bottom = 8.dp).testTag("dev-preview-steam-end"),
     ) {
         Icon(Icons.Outlined.Visibility, null, tint = pal.signal, modifier = Modifier.size(18.dp))
-        Text(stringResource(R.string.dev_preview_banner, label), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+        Text(stringResource(R.string.dev_preview_banner, label), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
         Icon(Icons.Filled.Close, end, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
     }
 }
@@ -149,7 +149,7 @@ internal fun LibraryPreviewPill(modifier: Modifier = Modifier) {
             .padding(start = 14.dp, end = 10.dp, top = 8.dp, bottom = 8.dp).testTag("dev-preview-end"),
     ) {
         Icon(Icons.Outlined.Visibility, null, tint = pal.signal, modifier = Modifier.size(18.dp))
-        Text(stringResource(R.string.dev_preview_banner, label), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+        Text(stringResource(R.string.dev_preview_banner, label), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
         Icon(Icons.Filled.Close, end, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
     }
 }
@@ -227,7 +227,7 @@ internal fun SessionDrawerPreview(secondScreens: List<SecondScreenDisplay>) {
             .background(Brush.linearGradient(listOf(Color(0xFF1B2A3A), Color(0xFF0B0F14), Color(0xFF2A1B2E)))),
     ) {
         Text(
-            stringResource(R.string.dev_preview_drawer_backdrop), fontSize = 13.sp, color = Color.White.copy(alpha = 0.5f),
+            stringResource(R.string.dev_preview_drawer_backdrop), fontSize = 14.sp, color = Color.White.copy(alpha = 0.5f),
             modifier = Modifier.align(Alignment.BottomStart).padding(24.dp),
         )
         SessionDrawer(

@@ -87,7 +87,7 @@ internal fun DrawerEntryHint(steam: Boolean, inverted: Boolean, onOpen: () -> Un
                 Text(
                     if (bound.isNotEmpty()) stringResource(R.string.drawer_hint_button, bound)
                     else stringResource(if (!steam) R.string.drawer_hint else if (inverted) R.string.drawer_hint_steam_inverted else R.string.drawer_hint_steam),
-                    fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.White,
+                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Color.White,
                 )
             }
         }

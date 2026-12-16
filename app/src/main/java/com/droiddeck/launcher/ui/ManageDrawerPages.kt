@@ -47,7 +47,7 @@ internal fun ManageDrawerPages(offeredNow: List<SessionDrawerPage>, modifier: Mo
     Column(modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                stringResource(R.string.drawer_manage_pages), fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                stringResource(R.string.drawer_manage_pages), fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
                 color = colors.onBackground, modifier = Modifier.weight(1f),
             )
             if (!DrawerPages.isDefault()) DrawerOutlineButton(stringResource(R.string.drawer_pages_reset)) { DrawerPages.reset(ctx) }
@@ -82,7 +82,7 @@ internal fun ManageDrawerPages(offeredNow: List<SessionDrawerPage>, modifier: Mo
                     modifier = Modifier.weight(1f).alpha(if (shown) 1f else 0.5f),
                 ) {
                     Icon(page.icon, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
-                    Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (hint != null) KeyHint("Y", hint)
                 ToggleSwitch(

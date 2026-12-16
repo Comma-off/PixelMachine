@@ -104,8 +104,8 @@ fun DriverPage(
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(40.dp).clip(RoundedCornerShape(16.dp))
-                    .background(if (refreshHot) pal.signal.copy(alpha = 0.16f) else Color.Transparent)
-                    .glideBorder(refreshHot, RoundedCornerShape(16.dp), pal.signal, pal.line)
+                    .background(if (refreshHot) pal.selected else MaterialTheme.colorScheme.surfaceVariant)
+                    .glideBorder(refreshHot, RoundedCornerShape(16.dp), pal.signal)
                     .focusRequester(refreshFocus)
                     .hoverable(refreshSrc)
                     .clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = refreshSrc, indication = null, enabled = !checking, onClick = onRefresh),
@@ -129,7 +129,7 @@ fun DriverPage(
         if (showAvailable) SettingsGroup(stringResource(R.string.driver_available)) {
             if (downloads.isEmpty()) Text(
                 stringResource(R.string.driver_nothing_new),
-                fontSize = 12.5.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
+                fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
             ) else for (d in downloads) {
                 SettingsRow(d.label, d.detail) {
                     val p = d.progress
@@ -156,7 +156,7 @@ fun DriverPage(
                     if (row.tag == DriverRow.BUNDLED) stringResource(R.string.driver_delete_builtin)
                     else if (row.tag == DriverRow.BUNDLE) stringResource(R.string.driver_delete_bundle)
                     else if (row.id == selected) stringResource(R.string.driver_delete_in_use) else stringResource(R.string.driver_delete_plain),
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                 )
             },
             confirmButton = { FocusText(stringResource(R.string.common_delete), colors.error) { confirm = null; onDelete(row.id) } },
@@ -199,16 +199,16 @@ private fun InstalledRow(row: DriverRow, selected: Boolean, onSelect: () -> Unit
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        row.name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        row.name, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         color = if (selected) pal.signal else colors.onBackground, modifier = Modifier.weight(1f, fill = false),
                     )
                     if (row.tag.isNotEmpty()) Text(
-                        driverTagLabel(row.tag), fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant,
+                        driverTagLabel(row.tag), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant,
                         modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(8.dp)).background(Color.White.copy(alpha = 0.07f))
                             .padding(horizontal = 6.dp, vertical = 2.dp),
                     )
                 }
-                if (row.detail.isNotEmpty()) Text(row.detail, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
+                if (row.detail.isNotEmpty()) Text(row.detail, fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
             }
         }
         if (row.removable) {
@@ -225,7 +225,7 @@ private fun InstalledRow(row: DriverRow, selected: Boolean, onSelect: () -> Unit
             ) { Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.common_delete_named, row.name), tint = if (delHot) colors.error else colors.onSurfaceVariant, modifier = Modifier.size(20.dp)) }
         }
     }
-    Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    RowGap()
 }
 
 @Composable

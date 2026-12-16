@@ -404,10 +404,10 @@ internal fun DualPanelContent(model: DualPanelModel) {
     val pal = LocalPalette.current
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.app_name), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = pal.signal)
+            Text(stringResource(R.string.app_name), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = pal.signal)
             Spacer(Modifier.size(12.dp))
             val (label, _) = railLabelIcon(model.title)
-            Text(stringResource(label), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
+            Text(stringResource(label), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
                 modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             PanelClock()
         }
@@ -450,14 +450,14 @@ private fun PanelTile(key: String, current: Boolean, badge: Boolean, count: Int,
     val shape = RoundedCornerShape(28.dp)
     Box(
         modifier.fillMaxSize().clip(shape)
-            .background(if (current) pal.signal.copy(alpha = 0.16f) else colors.surface)
-            .border(if (current) 2.dp else 1.dp, if (current) pal.signal else Color.White.copy(alpha = 0.06f), shape)
+            .background(if (current) pal.selected else colors.surface)
+            
             .clickable(role = Role.Tab, onClick = onClick).testTag("dual-rail-$key"),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             androidx.compose.animation.Crossfade(icon, animationSpec = Motion.tw(220), label = "panelIcon") { Icon(it, contentDescription = null, tint = if (current) pal.signal else colors.onSurfaceVariant, modifier = Modifier.size(34.dp)) }
-            Text(stringResource(label), fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+            Text(stringResource(label), fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
                 color = if (current) pal.signal else colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(horizontal = 6.dp))
         }
@@ -480,7 +480,7 @@ private fun PanelClock() {
             kotlinx.coroutines.delay(60_000L - now % 60_000L)
         }
     }
-    Text(android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(now)), fontSize = 15.sp,
+    Text(android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(now)), fontSize = 16.sp,
         fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 

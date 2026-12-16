@@ -114,8 +114,8 @@ fun BottomChatPage() {
             VoiceRow(context)
             Column(Modifier.weight(1f).fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
-                if (stopped) Text(stringResource(R.string.bottom_chat_stopped), fontSize = 13.sp, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
-                Text(stringResource(R.string.bottom_chat_why), fontSize = 15.sp, color = colors.onBackground, textAlign = TextAlign.Center)
+                if (stopped) Text(stringResource(R.string.bottom_chat_stopped), fontSize = 14.sp, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
+                Text(stringResource(R.string.bottom_chat_why), fontSize = 16.sp, color = colors.onBackground, textAlign = TextAlign.Center)
                 BottomPillButton(stringResource(R.string.bottom_chat_open), "bottom-chat-open") {
                     stopped = false
                     chatOpen = true

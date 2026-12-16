@@ -218,7 +218,7 @@ internal fun AgentPhotoTray(height: Dp, copies: SnapshotStateMap<Uri, String>, c
         val list = photos
         if (list != null && list.isEmpty() && access != AgentPhotos.Access.NONE) item(span = { GridItemSpan(maxLineSpan) }) {
             Text(
-                stringResource(R.string.agent_photos_empty), fontSize = 13.sp, color = pal.onSurfaceVariant, textAlign = TextAlign.Center,
+                stringResource(R.string.agent_photos_empty), fontSize = 14.sp, color = pal.onSurfaceVariant, textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
             )
         }

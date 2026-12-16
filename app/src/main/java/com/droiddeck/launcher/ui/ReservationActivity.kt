@@ -115,14 +115,14 @@ class ReservationActivity : ComponentActivity() {
                             if (s.claim.isNotEmpty()) Button(onClick = { change(if (s.pending) Action.CANCEL else Action.REQUEST) }) {
                                 Text(stringResource(if (s.pending) R.string.reservations_cancel else R.string.reservations_request))
                             }
-                            OutlinedButton(onClick = { change(Action.RESERVE) }) { Text(stringResource(R.string.reservations_take)) }
+                            FilledTonalButton(onClick = { change(Action.RESERVE) }) { Text(stringResource(R.string.reservations_take)) }
                         }
                         s.personal || s.lease != null -> {
                             if (s.deadline > s.now) {
                                 Button(onClick = { change(Action.EXTEND) }) { Text(stringResource(R.string.reservations_extend)) }
-                                OutlinedButton(onClick = { change(Action.RESERVE) }) { Text(stringResource(R.string.reservations_keep)) }
+                                FilledTonalButton(onClick = { change(Action.RESERVE) }) { Text(stringResource(R.string.reservations_keep)) }
                             }
-                            OutlinedButton(onClick = { change(Action.RELEASE) }) { Text(stringResource(R.string.reservations_release)) }
+                            FilledTonalButton(onClick = { change(Action.RELEASE) }) { Text(stringResource(R.string.reservations_release)) }
                         }
                         !s.blocked -> {
                             for (duration in listOf(15, 30, 60, 120)) {
@@ -130,7 +130,7 @@ class ReservationActivity : ComponentActivity() {
                                     Text(stringResource(R.string.reservations_minutes, duration))
                                 }
                             }
-                            OutlinedButton(onClick = { change(Action.RESERVE) }) { Text(stringResource(R.string.reservations_forever)) }
+                            FilledTonalButton(onClick = { change(Action.RESERVE) }) { Text(stringResource(R.string.reservations_forever)) }
                         }
                     }
                 }
@@ -139,7 +139,7 @@ class ReservationActivity : ComponentActivity() {
         Option(R.string.reservations_allow, !s.blocked) { change(Action.ALLOW) }
         Option(R.string.reservations_indicator, s.indicator) { change(Action.INDICATOR) }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedButton(onClick = { change(Action.HIDE) }) {
+            FilledTonalButton(onClick = { change(Action.HIDE) }) {
                 Text(stringResource(if (s.hidden > s.now) R.string.reservations_show else R.string.reservations_hide))
             }
             val notifications = getSystemService(NotificationManager::class.java)

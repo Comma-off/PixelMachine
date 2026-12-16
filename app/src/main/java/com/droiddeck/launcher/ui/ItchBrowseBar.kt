@@ -128,7 +128,7 @@ internal fun BrowseChip(label: String, selected: Boolean, onClick: () -> Unit) {
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
     Text(
-        label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+        label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
         color = if (selected) pal.onSignal else if (hot) colors.onBackground else colors.onSurfaceVariant,
         modifier = Modifier.clip(shape).background(if (selected) pal.signal else colors.surfaceVariant)
             .glideBorder(hot, shape, pal.signal)

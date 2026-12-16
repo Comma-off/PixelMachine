@@ -131,7 +131,7 @@ private fun OptionChip(label: String, selected: Boolean, onClick: () -> Unit) {
     val pal = LocalPalette.current
     val shape = RoundedCornerShape(99.dp)
     Text(
-        label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+        label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
         color = if (selected) pal.signal else colors.onSurface,
         modifier = Modifier.focusGlide(shape).clip(shape)
             .background(if (selected) pal.signal.copy(alpha = 0.18f) else colors.onSurface.copy(alpha = 0.08f))
@@ -156,7 +156,7 @@ private fun SleepSection() {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.soundtracks_sleep), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface, modifier = Modifier.weight(1f))
-            if (timed) Text(stringResource(R.string.soundtracks_sleep_left, Soundtrack.formatLength(left)), fontSize = 13.sp, color = colors.onSurfaceVariant)
+            if (timed) Text(stringResource(R.string.soundtracks_sleep_left, Soundtrack.formatLength(left)), fontSize = 14.sp, color = colors.onSurfaceVariant)
         }
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OptionChip(stringResource(R.string.perf_cap_off), !timed && !trackEnd) { SoundtrackController.setSleep(ctx, 0) }
@@ -183,7 +183,7 @@ private fun EqualizerSection() {
             if (ready != null) SoundtrackController.setEqualizer(ctx, it, levels, bass)
         }
         if (ready == null || ready.bands == 0) {
-            if (ready != null) Text(stringResource(R.string.soundtracks_eq_unavailable), fontSize = 13.sp, color = colors.onSurfaceVariant)
+            if (ready != null) Text(stringResource(R.string.soundtracks_eq_unavailable), fontSize = 14.sp, color = colors.onSurfaceVariant)
             return@Column
         }
         if (ready.presets.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -202,7 +202,7 @@ private fun EqualizerSection() {
             }
         }
         if (ready.bassSupported) Column {
-            Text(stringResource(R.string.soundtracks_bass), fontSize = 13.sp, color = colors.onSurfaceVariant)
+            Text(stringResource(R.string.soundtracks_bass), fontSize = 14.sp, color = colors.onSurfaceVariant)
             Slider(
                 value = bass.toFloat(), valueRange = 0f..1000f,
                 onValueChange = { v -> SoundtrackController.setEqualizer(ctx, true, levels, v.roundToInt()) },

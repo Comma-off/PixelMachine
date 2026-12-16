@@ -87,7 +87,7 @@ internal fun AgentModelPicker() {
             }
         }
         if (AgentHost.harness.efforts.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(R.string.agent_effort), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(horizontal = 2.dp))
+            Text(stringResource(R.string.agent_effort), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(horizontal = 2.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
                 for (level in listOf<String?>(null) + AgentHost.harness.efforts) {
                     val label = level ?: stringResource(R.string.agent_model_default)
@@ -98,7 +98,7 @@ internal fun AgentModelPicker() {
         }
         val modes = AgentHost.harness.permissions
         if (modes.size > 1) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(R.string.agent_permissions), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(horizontal = 2.dp))
+            Text(stringResource(R.string.agent_permissions), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(horizontal = 2.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
                 for (mode in modes) {
                     val label = stringResource(mode.label)
@@ -107,13 +107,13 @@ internal fun AgentModelPicker() {
                 }
             }
             modes.firstOrNull { it.id == AgentHost.permission }?.let {
-                Text(stringResource(it.hint), fontSize = 12.5.sp, color = pal.onSurfaceVariant, modifier = Modifier.padding(horizontal = 2.dp))
+                Text(stringResource(it.hint), fontSize = 13.sp, color = pal.onSurfaceVariant, modifier = Modifier.padding(horizontal = 2.dp))
             }
         }
         if (AgentHost.harness.plans) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp)) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.agent_plan), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
-                Text(stringResource(R.string.agent_plan_hint), fontSize = 12.5.sp, color = pal.onSurfaceVariant)
+                Text(stringResource(R.string.agent_plan), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+                Text(stringResource(R.string.agent_plan_hint), fontSize = 13.sp, color = pal.onSurfaceVariant)
             }
             ToggleSwitch(AgentHost.plan, label = stringResource(R.string.agent_plan)) { AgentHost.choosePlan(context, it) }
         }
@@ -131,7 +131,7 @@ internal fun AgentHistory(modifier: Modifier, onOpened: () -> Unit) {
     }
     if (chats.isEmpty()) {
         Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            Text(stringResource(R.string.agent_history_empty), fontSize = 15.sp, color = pal.onSurfaceVariant)
+            Text(stringResource(R.string.agent_history_empty), fontSize = 16.sp, color = pal.onSurfaceVariant)
         }
         return
     }
@@ -145,7 +145,7 @@ internal fun AgentHistory(modifier: Modifier, onOpened: () -> Unit) {
         AgentHistorySearch(query) { query = it }
         val shown = found ?: chats
         if (shown.isEmpty()) Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            Text(stringResource(R.string.agent_history_no_match), fontSize = 15.sp, color = pal.onSurfaceVariant)
+            Text(stringResource(R.string.agent_history_no_match), fontSize = 16.sp, color = pal.onSurfaceVariant)
         } else LazyColumn(Modifier.weight(1f).fillMaxWidth().clip(Shape14).background(colors.surface)) {
             items(shown, key = { it.id }) { chat -> AgentHistoryRow(chat, working, onOpened) { version++ } }
         }
@@ -163,9 +163,9 @@ private fun AgentHistorySearch(query: String, onQuery: (String) -> Unit) {
     ) {
         Icon(Icons.Outlined.Search, null, tint = pal.onSurfaceVariant, modifier = Modifier.size(18.dp))
         Box(Modifier.weight(1f).padding(start = 8.dp)) {
-            if (query.isEmpty()) Text(stringResource(R.string.agent_history_search), fontSize = 15.sp, color = pal.onSurfaceVariant, maxLines = 1)
+            if (query.isEmpty()) Text(stringResource(R.string.agent_history_search), fontSize = 16.sp, color = pal.onSurfaceVariant, maxLines = 1)
             BasicTextField(
-                query, onQuery, singleLine = true, textStyle = TextStyle(fontSize = 15.sp, color = colors.onSurface),
+                query, onQuery, singleLine = true, textStyle = TextStyle(fontSize = 16.sp, color = colors.onSurface),
                 cursorBrush = SolidColor(pal.primary), modifier = Modifier.fillMaxWidth().testTag("agent-history-search"),
             )
         }
@@ -193,14 +193,14 @@ private fun AgentHistoryRow(chat: AgentChats.Chat, working: Boolean, onOpened: (
                 .padding(horizontal = 14.dp, vertical = 10.dp).testTag("agent-chat"),
         ) {
             Column(Modifier.weight(1f)) {
-                Text(chat.title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(chat.title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
                     if (armed) stringResource(R.string.agent_history_delete_warning)
                     else AgentHarness.byId(chat.harness).name + " · " + when {
                         System.currentTimeMillis() - chat.updated < 60_000 -> stringResource(R.string.agent_just_now)
                         else -> DateUtils.getRelativeTimeSpanString(chat.updated, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString()
                     },
-                    fontSize = 12.5.sp, color = if (armed) AttentionAmber else pal.onSurfaceVariant,
+                    fontSize = 13.sp, color = if (armed) AttentionAmber else pal.onSurfaceVariant,
                 )
             }
             SecondaryButton(
@@ -213,7 +213,7 @@ private fun AgentHistoryRow(chat: AgentChats.Chat, working: Boolean, onOpened: (
                 } else armed = true
             }
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+        RowGap()
     }
 }
 
@@ -234,7 +234,7 @@ internal fun AgentProcessList(modifier: Modifier) {
     val list = procs ?: return
     if (list.isEmpty()) {
         Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            Text(stringResource(R.string.agent_processes_empty), fontSize = 15.sp, color = pal.onSurfaceVariant)
+            Text(stringResource(R.string.agent_processes_empty), fontSize = 16.sp, color = pal.onSurfaceVariant)
         }
         return
     }
@@ -245,13 +245,13 @@ internal fun AgentProcessList(modifier: Modifier) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(proc.name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
-                            if (proc.agent) Text(stringResource(R.string.agent_process_agent), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = pal.primary,
+                            Text(proc.name, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+                            if (proc.agent) Text(stringResource(R.string.agent_process_agent), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = pal.primary,
                                 modifier = Modifier.clip(Shape12).background(pal.primary.copy(alpha = 0.15f)).padding(horizontal = 6.dp, vertical = 1.dp))
                         }
                         Text(
                             listOf("pid ${proc.pid}", clock(proc.seconds), Formatter.formatShortFileSize(context, proc.rssKb * 1024), "${proc.cpuPercent}% CPU").joinToString(" · "),
-                            fontSize = 12.5.sp, color = pal.onSurfaceVariant,
+                            fontSize = 13.sp, color = pal.onSurfaceVariant,
                         )
                     }
                     SecondaryButton(stringResource(R.string.agent_process_stop), compact = true) {
@@ -264,7 +264,7 @@ internal fun AgentProcessList(modifier: Modifier) {
                         maxLines = if (open) 40 else 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))
                 }
             }
-            Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+            RowGap()
         }
     }
 }
@@ -300,7 +300,7 @@ internal fun AgentUsage() {
             }
             Text(
                 if (facts.isEmpty()) stringResource(R.string.agent_usage_unknown) else stringResource(R.string.agent_usage_conversation, facts.joinToString(" · ")),
-                fontSize = 12.5.sp, color = pal.onSurfaceVariant, modifier = Modifier.weight(1f),
+                fontSize = 13.sp, color = pal.onSurfaceVariant, modifier = Modifier.weight(1f),
             )
             if (AgentHost.harness.plans && AgentHost.entries.isNotEmpty() && AgentHost.state == AgentHost.State.IDLE) {
                 SecondaryButton("/compact", compact = true) { AgentHost.send(context, "/compact") }
@@ -316,7 +316,7 @@ private fun UsageRow(label: String, value: String, fraction: Float) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, fontSize = 14.sp, color = colors.onBackground, modifier = Modifier.weight(1f))
-            Text(value, fontSize = 12.5.sp, color = pal.onSurfaceVariant)
+            Text(value, fontSize = 13.sp, color = pal.onSurfaceVariant)
         }
         LinearProgressIndicator(
             progress = { fraction }, color = if (fraction >= 0.8f) AttentionAmber else pal.primary, trackColor = pal.surfaceVariant,
@@ -370,9 +370,9 @@ internal fun AgentToolsPanel(modifier: Modifier) {
         item { ToolsHeading(stringResource(R.string.agent_tools_servers)) }
         val list = servers
         when {
-            loading && list == null -> item { Text(stringResource(R.string.agent_tools_loading), fontSize = 13.sp, color = pal.onSurfaceVariant) }
-            list == null -> item { Text(stringResource(R.string.agent_tools_failed), fontSize = 13.sp, color = AttentionAmber) }
-            list.isEmpty() -> item { Text(stringResource(R.string.agent_tools_no_servers), fontSize = 13.sp, color = pal.onSurfaceVariant) }
+            loading && list == null -> item { Text(stringResource(R.string.agent_tools_loading), fontSize = 14.sp, color = pal.onSurfaceVariant) }
+            list == null -> item { Text(stringResource(R.string.agent_tools_failed), fontSize = 14.sp, color = AttentionAmber) }
+            list.isEmpty() -> item { Text(stringResource(R.string.agent_tools_no_servers), fontSize = 14.sp, color = pal.onSurfaceVariant) }
             else -> items(list, key = { "mcp:" + it.name }) { server ->
                 var armed by remember(server.name) { mutableStateOf(false) }
                 ToolsRow(server.name, server.target + " · " + server.status) {
@@ -399,7 +399,7 @@ internal fun AgentToolsPanel(modifier: Modifier) {
             }
         }
         item { ToolsHeading(stringResource(R.string.agent_tools_skills)) }
-        if (skills.isEmpty()) item { Text(stringResource(R.string.agent_tools_no_skills), fontSize = 13.sp, color = pal.onSurfaceVariant) }
+        if (skills.isEmpty()) item { Text(stringResource(R.string.agent_tools_no_skills), fontSize = 14.sp, color = pal.onSurfaceVariant) }
         items(skills, key = { "skill:" + it.name }) { skill ->
             var armed by remember(skill.name) { mutableStateOf(false) }
             ToolsRow(skill.name, skill.description) {
@@ -415,7 +415,7 @@ internal fun AgentToolsPanel(modifier: Modifier) {
 
 @Composable
 private fun ToolsHeading(text: String) {
-    Text(text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = LocalPalette.current.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+    Text(text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = LocalPalette.current.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
 }
 
 @Composable
@@ -427,8 +427,8 @@ private fun ToolsRow(title: String, detail: String, action: @Composable () -> Un
         modifier = Modifier.fillMaxWidth().clip(Shape14).background(colors.surface).padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (detail.isNotBlank()) Text(detail, fontSize = 12.5.sp, color = pal.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (detail.isNotBlank()) Text(detail, fontSize = 13.sp, color = pal.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         action()
     }

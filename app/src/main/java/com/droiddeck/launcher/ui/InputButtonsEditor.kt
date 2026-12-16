@@ -167,7 +167,7 @@ internal fun InputButtonsPane(bindingsId: String, scope: String, baseId: String?
                 capturing -> R.string.flow_press_now
                 unknownKey && onMore != null -> R.string.flow_press_other
                 else -> R.string.flow_buttons_hint
-            }), fontSize = 13.sp, color = if (capturing || unknownKey) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            }), fontSize = 14.sp, color = if (capturing || unknownKey) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.testTag("input-buttons-hint"))
             Text(stringResource(R.string.flow_steam_remap_hint), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -192,7 +192,7 @@ internal fun InputButtonsPane(bindingsId: String, scope: String, baseId: String?
             val summaries = mutableListOf<String>()
             for (c in changed) summaries += "${c.label} → ${actionLabel(preset.controls[c] ?: InputAction.Native())}"
             if (summaries.isNotEmpty()) Text(summaries.joinToString("  ·  "),
-                fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("input-buttons-changed"))
+                fontSize = 14.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("input-buttons-changed"))
         }
         val panel: @Composable (Modifier) -> Unit = { modifier ->
             Column(if (wide) modifier.verticalScroll(rememberScrollState()) else modifier) {

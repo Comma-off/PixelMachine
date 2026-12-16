@@ -180,7 +180,7 @@ private fun PairingProgress(stage: Stage, onCancel: () -> Unit) {
         val done = index < active
         val current = index == active
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(if (done) "✓" else "${index + 1}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+            Text(if (done) "✓" else "${index + 1}", fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                 color = if (done) LocalPalette.current.good else MaterialTheme.colorScheme.onSurfaceVariant)
             Text(step, style = MaterialTheme.typography.bodySmall,
                 color = if (current) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant)
@@ -263,7 +263,7 @@ private fun SideQuestGroup(compact: Boolean, onCopyCommand: () -> Unit) {
 private fun AdbCommand() {
     Text(
         PhantomProcessLimit.adbCommand(),
-        style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace, fontSize = 11.sp),
+        style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace, fontSize = 12.sp),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }

@@ -586,6 +586,7 @@ internal fun LiftHero(
             Box(Modifier.graphicsLayer { alpha = 1f - wallSink() }) { words() }
             Spacer(Modifier.height(18.dp))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ConnectedGap)) {
             Box(
                 Modifier
                     .onGloballyPositioned { rest = it.boundsInRoot() }
@@ -608,10 +609,26 @@ internal fun LiftHero(
                         }
                     },
             ) {
-                button {
-                    if (launching) return@button
-                    if (open || shown) { launching = true; open = false } else onPrimary()
+                CompositionLocalProvider(LocalSplitLead provides (lipShow.value * (1f - lipGone.value)).coerceIn(0f, 1f)) {
+                    button {
+                        if (launching) return@button
+                        if (open || shown) { launching = true; open = false } else onPrimary()
+                    }
                 }
+            }
+            Box(Modifier.width(56.dp)) {
+                val r0 = restRect
+                if (r0 != null && (lipShow.value > 0.01f || pull.value > 0.5f || (!downOpens && !open && !shown))) SplitTrail(
+                    settingsLabel, with(density) { r0.height.toDp() }, focused = lipFocused, pull = { pull.value.coerceIn(0f, 8f) * density.density },
+                    modifier = Modifier
+                        .graphicsLayer { alpha = lipShow.value * (1f - lipGone.value) * (1f - (drop?.sink?.value ?: 0f)) }
+                        .testTag("sheet-open")
+                        .then(
+                            if (downOpens) Modifier.focusProperties { canFocus = false }
+                            else Modifier.focusRequester(lipFocus).onFocusChanged { lipFocused = it.isFocused }.controllerConfirm { if (!open) open = true },
+                        ),
+                ) { if (!open) open = true }
+            }
             }
             val besideShown = !(open || shown)
             Row(
@@ -622,82 +639,9 @@ internal fun LiftHero(
             }
         }
 
-        val r0 = restRect
-        if (r0 != null && (lipShow.value > 0.01f || pull.value > 0.5f || (!downOpens && !open && !shown))) {
-            var handleW by remember { mutableStateOf(0f) }
-            val lipH = 32.dp + pull.value.dp
-            val lift = { if (!open) open = true }
-            Box(
-                Modifier
-                    .offset { IntOffset((r0.center.x - handleW / 2f).roundToInt(), (r0.bottom + raise * ride.value + (lipShow.value - 1f) * 8.dp.toPx()).roundToInt()) }
-                    .onSizeChanged { handleW = it.width.toFloat() }
-                    .graphicsLayer { alpha = lipShow.value * (1f - lipGone.value) * (1f - (drop?.sink?.value ?: 0f)) }
-                    .heightIn(min = 44.dp).testTag("sheet-open")
-                    .semantics { contentDescription = settingsLabel }
-                    .then(
-                        if (downOpens) Modifier.focusProperties { canFocus = false }
-                        else Modifier.focusRequester(lipFocus).onFocusChanged { lipFocused = it.isFocused }.controllerConfirm(onClick = lift),
-                    )
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = lift),
-            ) {
-                Box(Modifier.glideBorder(lipFocused, RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp), LocalPalette.current.signal)) {
-                    Handle(lipH)
-                }
-            }
-        }
         CompositionLocalProvider(LocalSheetChipWidth provides chipWidth, LocalPlayRect provides restRect) { overlay { sink.value } }
     }
 }
-
-@Composable
-internal fun Handle(height: Dp, above: Boolean = false) {
-    val colors = MaterialTheme.colorScheme
-    val pal = LocalPalette.current
-    val shape = if (above) RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp) else RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp)
-    val still = Motion.scale == 0f
-    val lift = remember { Animatable(0f) }
-    LaunchedEffect(still) {
-        lift.snapTo(0f)
-        if (!still) lift.animateTo(
-            0f,
-            androidx.compose.animation.core.keyframes {
-                durationMillis = 620
-                0f at 0
-                1f at 180 using androidx.compose.animation.core.FastOutSlowInEasing
-                -0.25f at 420
-                0f at 620
-            },
-        )
-    }
-    Row(
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
-        modifier = Modifier.height(height).clip(shape).background(colors.surface)
-            .drawBorderSidesAndFoot(pal.line, 12.dp, flip = above)
-            .padding(start = 14.dp, end = 10.dp),
-    ) {
-        Text(stringResource(R.string.sheet_lip), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, maxLines = 1)
-        Icon(
-            if (above) Icons.Filled.KeyboardArrowDown else Icons.Filled.KeyboardArrowUp, null, tint = colors.onSurfaceVariant,
-            modifier = Modifier.size(16.dp).graphicsLayer { translationY = if (still) 0f else (if (above) 3.dp else -3.dp).toPx() * lift.value },
-        )
-    }
-}
-
-private fun Modifier.drawBorderSidesAndFoot(color: Color, corner: Dp, flip: Boolean = false): Modifier =
-    this.drawWithContent {
-        drawContent()
-        val c = corner.toPx()
-        val sw = 1.dp.toPx()
-        val p = Path().apply {
-            moveTo(sw / 2, 0f)
-            lineTo(sw / 2, size.height - c)
-            arcTo(Rect(sw / 2, size.height - 2 * c + sw / 2, 2 * c, size.height - sw / 2), 180f, -90f, false)
-            lineTo(size.width - c, size.height - sw / 2)
-            arcTo(Rect(size.width - 2 * c, size.height - 2 * c + sw / 2, size.width - sw / 2, size.height - sw / 2), 90f, -90f, false)
-            lineTo(size.width - sw / 2, 0f)
-        }
-        if (flip) scale(1f, -1f) { drawPath(p, color, style = Stroke(sw)) } else drawPath(p, color, style = Stroke(sw))
-    }
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -765,14 +709,14 @@ private fun SheetChip(label: String, on: Boolean, modifier: Modifier, onClick: (
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier.heightIn(min = 44.dp).clip(shape)
-            .background(if (under) Color.Transparent else colors.surfaceVariant.copy(alpha = 0.5f))
+            .background(if (under) Color.Transparent else colors.surfaceVariant)
             .shownFill(on, pal.signal)
-            .glideBorder(hot, shape, pal.signal, if (under) Color.Transparent else pal.line)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src).selectable(selected = on, interactionSource = src, indication = LocalIndication.current, role = Role.Tab, onClick = onClick)
             .controllerConfirm(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),
     ) {
-        Text(label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (on || hot) colors.onBackground else colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = if (on || hot) colors.onBackground else colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -793,8 +737,8 @@ internal fun LinkRow(title: String, value: String, link: String, id: String, arr
             .padding(horizontal = 14.dp, vertical = 11.dp),
     ) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
-            Text(value, fontSize = 12.5.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+            Text(value, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Text("$link $arrow", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, maxLines = 1)
     }

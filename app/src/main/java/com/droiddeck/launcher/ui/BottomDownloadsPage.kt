@@ -73,7 +73,7 @@ fun BottomDownloadsPage() {
     val store = StoresState.downloads.filter { it.isActive }
     if (steam.isEmpty() && store.isEmpty()) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(stringResource(R.string.bottom_downloads_none), fontSize = 15.sp, color = colors.onSurfaceVariant)
+            Text(stringResource(R.string.bottom_downloads_none), fontSize = 16.sp, color = colors.onSurfaceVariant)
         }
         return
     }
@@ -113,12 +113,12 @@ private fun BottomDownloadRow(name: String, source: String, detail: String, frac
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
+            Text(name, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             Text(source, fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1, modifier = Modifier.padding(start = 8.dp))
         }
         if (fraction != null) LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth(), color = pal.signal)
         else LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = pal.signal)
-        if (detail.isNotEmpty()) Text(detail, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (detail.isNotEmpty()) Text(detail, fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

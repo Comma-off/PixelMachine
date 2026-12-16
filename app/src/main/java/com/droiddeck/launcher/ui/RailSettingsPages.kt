@@ -104,10 +104,10 @@ private fun ResetTabsRow() {
                 val from = at ?: run { NavTabs.reset(ctx); return@SecondaryButton }
                 Steps.ask(StepAsk(
                     anchor = from, side = StepSide.Left, accent = pal.signal, items = 3, pillCorner = 20.dp, maxWidth = 360.dp,
-                    handle = { androidx.compose.material3.Text(reset, fontSize = 13.sp, color = pal.signal) },
+                    handle = { androidx.compose.material3.Text(reset, fontSize = 14.sp, color = pal.signal) },
                 ) {
                     StepTitle(title)
-                    androidx.compose.material3.Text(body, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
+                    androidx.compose.material3.Text(body, fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
                     androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp, Alignment.End), modifier = Modifier.stepItem(2)) {
                         StepChoice(keep, enabled = open, modifier = Modifier.focusRequester(first)) { Steps.fold() }
                         StepChoice(reset, enabled = open) { Steps.fold(); NavTabs.reset(ctx) }

@@ -426,7 +426,7 @@ private fun ModelChip(panel: AgentPanel, onPanel: (AgentPanel) -> Unit, firstCon
             AgentHost.harness.name, model, AgentHost.effort, mode,
             stringResource(R.string.agent_plan_short).takeIf { AgentHost.plan && AgentHost.harness.plans },
         )
-        Text(parts.joinToString(" · "), fontSize = 13.sp, color = if (panel == AgentPanel.MODEL) pal.primary else pal.onSurfaceVariant,
+        Text(parts.joinToString(" · "), fontSize = 14.sp, color = if (panel == AgentPanel.MODEL) pal.primary else pal.onSurfaceVariant,
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
         Icon(Icons.Outlined.ExpandMore, null, tint = pal.onSurfaceVariant, modifier = Modifier.size(16.dp))
     }
@@ -474,7 +474,7 @@ private fun AgentMenu(open: Boolean, onOpen: (Boolean) -> Unit, onPanel: (AgentP
 @Composable
 private fun AgentPanelBar(title: String, onClose: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
-        Text(title, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
+        Text(title, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
         HeaderAction(Icons.Outlined.Close, stringResource(R.string.agent_close), size = 36.dp, tag = "agent-panel-close", onClick = onClose)
     }
 }
@@ -519,7 +519,7 @@ private fun AgentConversation(modifier: Modifier, list: LazyListState, following
     if (AgentHost.entries.isEmpty() && !working) {
         Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Icon(Icons.Outlined.Terminal, null, tint = pal.primary, modifier = Modifier.size(40.dp))
-            Text(stringResource(R.string.agent_empty), fontSize = 15.sp, color = pal.onSurfaceVariant,
+            Text(stringResource(R.string.agent_empty), fontSize = 16.sp, color = pal.onSurfaceVariant,
                 textAlign = TextAlign.Center, modifier = Modifier.widthIn(max = 460.dp).padding(top = 12.dp))
         }
         return
@@ -552,7 +552,7 @@ private fun AgentJumpPill(onClick: () -> Unit) {
             .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp).testTag("agent-latest"),
     ) {
         if (AgentHost.state == AgentHost.State.WORKING) CircularProgressIndicator(Modifier.size(13.dp), strokeWidth = 2.dp, color = pal.primary)
-        Text(stringResource(if (AgentHost.state == AgentHost.State.WORKING) R.string.agent_working_short else R.string.agent_latest), fontSize = 13.sp, color = pal.onSurfaceVariant)
+        Text(stringResource(if (AgentHost.state == AgentHost.State.WORKING) R.string.agent_working_short else R.string.agent_latest), fontSize = 14.sp, color = pal.onSurfaceVariant)
         Icon(Icons.Outlined.ArrowDownward, null, tint = pal.onSurfaceVariant, modifier = Modifier.size(16.dp))
     }
 }
@@ -570,7 +570,7 @@ private fun AgentLive() {
             val elapsed = clock((AgentHost.now - AgentHost.turnStarted) / 1000)
             Text(
                 if (running != null) stringResource(R.string.agent_running, running.tool, elapsed) else stringResource(R.string.agent_thinking_for, elapsed),
-                fontSize = 13.sp, color = pal.onSurfaceVariant,
+                fontSize = 14.sp, color = pal.onSurfaceVariant,
             )
         }
     }
@@ -593,13 +593,13 @@ private fun AgentApprovalCard(approval: AgentHost.Approval, more: Int) {
     val pal = LocalPalette.current
     var open by remember(approval.id) { mutableStateOf(false) }
     Column(
-        Modifier.fillMaxWidth().padding(top = 8.dp).clip(Shape14).background(colors.surface).border(1.dp, AttentionAmber, Shape14)
+        Modifier.fillMaxWidth().padding(top = 8.dp).clip(Shape14).background(colors.surface).background(AttentionAmber.copy(alpha = 0.14f))
             .padding(horizontal = 14.dp, vertical = 10.dp).testTag("agent-approval"),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.agent_approval_title, approval.tool), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
-                if (more > 0) Text(stringResource(R.string.agent_approval_more, more), fontSize = 12.5.sp, color = pal.onSurfaceVariant)
+                if (more > 0) Text(stringResource(R.string.agent_approval_more, more), fontSize = 13.sp, color = pal.onSurfaceVariant)
             }
             SecondaryButton(stringResource(R.string.agent_approval_deny), compact = true, modifier = Modifier.testTag("agent-approval-deny")) {
                 AgentHost.answer(context, approval, allow = false)
@@ -626,7 +626,7 @@ private fun AgentLabCard() {
     val lab = AgentHost.lab ?: return
     var armed by remember(lab.pid) { mutableStateOf(false) }
     Column(
-        Modifier.fillMaxWidth().padding(top = 8.dp).clip(Shape14).background(colors.surface).border(1.dp, if (lab.failed) AttentionAmber else pal.line, Shape14)
+        Modifier.fillMaxWidth().padding(top = 8.dp).clip(Shape14).background(colors.surface).then(if (lab.failed) Modifier.background(AttentionAmber.copy(alpha = 0.14f)) else Modifier)
             .padding(horizontal = 14.dp, vertical = 10.dp).testTag("agent-lab"),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -640,7 +640,7 @@ private fun AgentLabCard() {
                     add(clock(lab.elapsedSeconds.toLong()))
                     if (lab.running && lab.etaSeconds >= 0) add(stringResource(R.string.agent_lab_left, clock(lab.etaSeconds.toLong())))
                 }
-                Text(facts.joinToString(" · "), fontSize = 12.5.sp, color = pal.onSurfaceVariant)
+                Text(facts.joinToString(" · "), fontSize = 13.sp, color = pal.onSurfaceVariant)
             }
             if (lab.running) SecondaryButton(stringResource(if (armed) R.string.agent_lab_cancel_confirm else R.string.agent_lab_cancel), compact = true) {
                 if (armed) AgentHost.cancelLabBuild(context) else armed = true
@@ -686,25 +686,25 @@ private fun AgentActivity(labOpen: Boolean, onLab: () -> Unit) {
     AgentHost.lab?.let { lab ->
         AgentChip(selected = labOpen, warn = lab.failed, tag = "agent-lab-chip", onClick = onLab) {
             Icon(Icons.Outlined.Build, null, tint = if (lab.failed) AttentionAmber else pal.onSurfaceVariant, modifier = Modifier.size(14.dp))
-            Text(labStage(lab), fontSize = 12.5.sp, color = if (lab.failed) AttentionAmber else pal.onSurfaceVariant, maxLines = 1,
+            Text(labStage(lab), fontSize = 13.sp, color = if (lab.failed) AttentionAmber else pal.onSurfaceVariant, maxLines = 1,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 160.dp))
         }
     }
     currentTodo()?.let { todo ->
         AgentChip {
-            Text(todo, fontSize = 12.5.sp, color = pal.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 220.dp))
+            Text(todo, fontSize = 13.sp, color = pal.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 220.dp))
         }
     }
     val problems = com.droiddeck.launcher.agent.AgentSetup.problems
     if (problems.isNotEmpty()) AgentChip(warn = true, tag = "agent-tools-missing") {
-        Text(stringResource(R.string.agent_tools_missing, problems.joinToString(", ")), fontSize = 12.5.sp, color = AttentionAmber,
+        Text(stringResource(R.string.agent_tools_missing, problems.joinToString(", ")), fontSize = 13.sp, color = AttentionAmber,
             maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 260.dp))
     }
     for (queued in AgentHost.queue) AgentChip(warn = true) {
-        Text(stringResource(R.string.agent_queued, queued.text), fontSize = 12.5.sp, color = AttentionAmber, maxLines = 1,
+        Text(stringResource(R.string.agent_queued, queued.text), fontSize = 13.sp, color = AttentionAmber, maxLines = 1,
             overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 180.dp))
         Text(
-            stringResource(R.string.agent_send_now), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = pal.onPrimary,
+            stringResource(R.string.agent_send_now), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = pal.onPrimary,
             modifier = Modifier.clip(Shape12).background(pal.primary).clickable { AgentHost.sendNow(context, queued) }
                 .padding(horizontal = 8.dp, vertical = 3.dp).testTag("agent-send-now"),
         )
@@ -743,7 +743,7 @@ private fun ContextRing(tag: String, onClick: () -> Unit) {
             drawArc(track, 0f, 360f, false, style = stroke)
             drawArc(tint, -90f, 360f * percent / 100f, false, style = stroke)
         }
-        Text("$percent%", fontSize = 12.5.sp, color = if (warn) AttentionAmber else pal.onSurfaceVariant)
+        Text("$percent%", fontSize = 13.sp, color = if (warn) AttentionAmber else pal.onSurfaceVariant)
     }
 }
 
@@ -831,7 +831,7 @@ private fun AgentEditor(composer: ComposerState, draftState: MutableState<String
             modifier = Modifier.padding(top = 8.dp).fillMaxWidth().horizontalScroll(rememberScrollState()),
         ) {
             for (command in matches) Text(
-                command, fontSize = 13.sp, fontFamily = FontFamily.Monospace, color = pal.primary,
+                command, fontSize = 14.sp, fontFamily = FontFamily.Monospace, color = pal.primary,
                 modifier = Modifier.clip(Shape12).background(pal.surfaceVariant).clickable { draft = "$command " }.padding(horizontal = 12.dp, vertical = 8.dp),
             )
         }
@@ -876,7 +876,7 @@ private fun AgentEditor(composer: ComposerState, draftState: MutableState<String
     }
     BoxWithConstraints(
         Modifier.fillMaxWidth().padding(top = 8.dp).clip(Shape16).background(colors.surface)
-            .border(if (focused) 2.dp else 1.dp, if (focused) pal.primary else pal.line, Shape16).padding(6.dp),
+            .then(if (focused) Modifier.border(2.dp, pal.primary, Shape16) else Modifier).padding(6.dp),
     ) {
         // A narrow editor gives the buttons a row of their own so the text keeps room to be tapped.
         val stacked = maxWidth < (if (controls != null) 560.dp else 320.dp)

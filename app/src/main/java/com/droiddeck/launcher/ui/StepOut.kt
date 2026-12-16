@@ -318,7 +318,6 @@ private fun StepOutPanel(
             } ?: 0f
             if (a <= 0.01f) return@Canvas
             drawPath(path, lerp(hotFill, restFill, tint.value), alpha = a)
-            drawPath(path, accent.copy(alpha = lerpF(0.9f, 0.55f, tint.value) * a), style = Stroke(rim))
         }
         if (grown) Box(
             contentAlignment = Alignment.Center,
@@ -362,8 +361,8 @@ internal fun StepChoice(
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         modifier = modifier.heightIn(min = 40.dp).clip(shape)
-            .background(if (hot || selected) accent.copy(alpha = if (danger) 0.18f else 0.14f) else Color.Transparent)
-            .glideBorder(hot, shape, accent, if (selected) accent.copy(alpha = 0.5f) else Color.Transparent)
+            .background(if (danger) colors.errorContainer else if (hot || selected) pal.selected else colors.surfaceVariant)
+            .glideBorder(hot, shape, accent)
             .hoverable(src)
             .clickable(interactionSource = src, indication = LocalIndication.current, enabled = enabled, role = Role.Button, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick)
@@ -371,7 +370,7 @@ internal fun StepChoice(
     ) {
         if (icon != null) Icon(icon, null, tint = if (hot) accent else colors.onBackground, modifier = Modifier.size(20.dp))
         Text(
-            label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (danger) colors.error else colors.onBackground,
+            label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = if (trailing != null) Modifier.weight(1f) else Modifier,
         )
         if (trailing != null) Text(trailing, fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1)
@@ -396,8 +395,8 @@ internal fun StepTile(
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         modifier = modifier.width(184.dp).height(IntrinsicSize.Min).clip(shape)
-            .background(if (hot) pal.signal.copy(alpha = 0.14f) else colors.surface.copy(alpha = 0.5f))
-            .glideBorder(hot, shape, pal.signal, pal.line)
+            .background(if (hot) pal.selected else colors.surfaceVariant)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src)
             .clickable(interactionSource = src, indication = LocalIndication.current, enabled = enabled, role = Role.Button, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick)
@@ -414,7 +413,7 @@ internal fun StepTile(
 @Composable
 internal fun StepOutScope.StepTitle(text: String) {
     Text(
-        text, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        text, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis,
         modifier = Modifier.stepItem(0).padding(start = 4.dp, bottom = 10.dp),
     )
 }

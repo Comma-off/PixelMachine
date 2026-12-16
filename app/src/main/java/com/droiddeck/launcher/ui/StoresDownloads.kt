@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.ui
 
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -126,9 +127,7 @@ private fun DownloadList(s: FrontEndState, a: FrontEndActions) {
     }.filter { "${it.store.id}:${it.id}" !in queued }.distinctBy { "${it.store.id}:${it.id}" }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         AnimatedVisibility(entries.isEmpty() && interrupted.isEmpty(), enter = fadeIn(Motion.tw(300, 300)), exit = fadeOut(Motion.tw(120))) {
-            Box(Modifier.fillMaxWidth().padding(vertical = 40.dp), contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.stores_downloads_empty), fontSize = 13.sp, color = colors.onSurfaceVariant)
-            }
+            EmptyState(Icons.Filled.Download, stringResource(R.string.stores_downloads_empty))
         }
         AnimatedRows(
             active, key = { it.key },
@@ -154,7 +153,6 @@ private fun DownloadList(s: FrontEndState, a: FrontEndActions) {
             exit = fadeOut(Motion.tw(200, 60 * finished.size.coerceAtMost(8) + 160)) + shrinkVertically(Motion.tw(220, 60 * finished.size.coerceAtMost(8) + 200)),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(top = if (active.isEmpty()) 0.dp else 4.dp)) {
-                Box(Modifier.weight(1f).height(1.dp).background(pal.line))
                 RoundAction(Icons.Outlined.Close, stringResource(R.string.stores_dl_clear_all), size = 30.dp) {
                     if (!clearing) {
                         val n = finished.size.coerceAtMost(8)
@@ -212,7 +210,7 @@ private fun ArtStrip(cover: String?, name: String, content: @Composable androidx
 @Composable
 private fun androidx.compose.foundation.layout.RowScope.StripLabel(title: String, store: String, status: String, statusColor: Color, label: String? = null) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.weight(1f)) {
-        Text(title, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+        Text(title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
         SourceChip(store, small = true, label = label)
         Text(status, fontSize = 12.sp, color = statusColor, maxLines = 1)
     }
@@ -258,7 +256,7 @@ internal fun RoundAction(
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.size(size).clip(androidx.compose.foundation.shape.CircleShape).background(fill)
-            .glideBorder(hot, androidx.compose.foundation.shape.CircleShape, if (primary || danger) colors.onBackground else pal.signal, pal.line)
+            .glideBorder(hot, androidx.compose.foundation.shape.CircleShape, if (primary || danger) colors.onBackground else pal.signal)
             .alpha(if (enabled) 1f else 0.4f)
             .hoverable(src).clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick),
@@ -334,7 +332,7 @@ private fun DownloadCard(d: DownloadEntry, s: FrontEndState, a: FrontEndActions)
                     Text(d.name, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                     if (d.origin != null) SourceChip(d.origin.substringBefore(':'), small = true, label = stringResource(R.string.rail_ports)) else SourceChip(d.store.id, small = true)
                     val where = listOfNotNull(d.location.takeIf { it.isNotBlank() }, d.diskBytes.takeIf { it > 0 }?.let { formatBytes(it) }).joinToString(" · ")
-                    if (where.isNotEmpty()) Text(where, fontSize = 11.sp, color = dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (where.isNotEmpty()) Text(where, fontSize = 12.sp, color = dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 StageBar(d)
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {

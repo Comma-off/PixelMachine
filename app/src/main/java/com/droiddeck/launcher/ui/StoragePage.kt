@@ -179,7 +179,7 @@ private fun Measuring() {
         BusyShape()
         Column {
             Text(stringResource(R.string.storage_measuring), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
-            Text(stringResource(R.string.storage_measuring_hint), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.storage_measuring_hint), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -341,15 +341,15 @@ private fun OverviewContent(report: StorageSummary, sessionRunning: Boolean, wid
         .padding(horizontal = 18.dp, vertical = 14.dp)
     val usage: @Composable (Modifier) -> Unit = { m -> Column(m) {
             FlowRow(verticalArrangement = Arrangement.spacedBy(4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.storage_internal), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
-                Text(stringResource(R.string.storage_used_of, gb(used), gb(report.total)), fontSize = 15.sp, color = colors.onSurfaceVariant)
+                Text(stringResource(R.string.storage_internal), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
+                Text(stringResource(R.string.storage_used_of, gb(used), gb(report.total)), fontSize = 16.sp, color = colors.onSurfaceVariant)
                 Pill(stringResource(R.string.storage_free, gb(report.free)), if (low) AttentionAmber else pal.good)
             }
             val time = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(report.at))
             Text(
                 stringResource(R.string.storage_droiddeck_uses, gb(report.droiddeck), time) +
                     if (StorageState.scanning) " · " + stringResource(R.string.storage_rescanning) else "",
-                fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp),
+                fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp),
             )
             UsageBar(report, Modifier.padding(top = 12.dp, bottom = 10.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -358,7 +358,7 @@ private fun OverviewContent(report: StorageSummary, sessionRunning: Boolean, wid
             }
         } }
     val freeable: @Composable (Modifier) -> Unit = { m -> Column(m) {
-        Text(stringResource(R.string.storage_safe_now), fontSize = 13.sp, color = colors.onSurfaceVariant)
+        Text(stringResource(R.string.storage_safe_now), fontSize = 14.sp, color = colors.onSurfaceVariant)
         Text(gb(safe), fontSize = 26.sp, fontWeight = FontWeight.Bold, color = if (safe > 0) pal.good else colors.onBackground)
         Text(stringResource(R.string.storage_safe_hint), fontSize = 12.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(bottom = 10.dp))
         PrimaryButton(stringResource(R.string.storage_clean_up), enabled = !sessionRunning && !StorageState.busy && StorageState.report != null, compact = true, onClick = onCleanUp)
@@ -474,7 +474,7 @@ private fun Legend(color: Color, label: String) {
 @Composable
 private fun Pill(text: String, color: Color) {
     Text(
-        text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = color, maxLines = 1,
+        text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = color, maxLines = 1,
         modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(color.copy(alpha = 0.16f)).padding(horizontal = 7.dp, vertical = 2.dp),
     )
 }
@@ -497,7 +497,7 @@ private fun BucketCard(
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .clip(Shape14)
             .background(colors.surface).then(if (hot) Modifier.background(pal.signal.copy(alpha = 0.10f)) else Modifier)
-            .glideBorder(hot, Shape14, pal.signal, pal.line)
+            .glideBorder(hot, Shape14, pal.signal)
             .then(if (onClick != null) Modifier.hoverable(src)
                 .clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
                 .controllerConfirm(onClick = onClick) else Modifier.hoverable(src))
@@ -508,8 +508,8 @@ private fun BucketCard(
             Icon(icon, contentDescription = null, tint = Color(0xFF0B0D10), modifier = Modifier.size(20.dp))
         }
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(detail, fontSize = 12.5.sp, color = if (attention) AttentionAmber else colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(detail, fontSize = 13.sp, color = if (attention) AttentionAmber else colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Text(gb(bytes), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
         when {
@@ -543,7 +543,7 @@ private fun CleanUpDialog(report: StorageReport, sessionRunning: Boolean, onDism
         title = { Text(stringResource(R.string.storage_clean_up_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.storage_clean_up_lede), fontSize = 13.sp, color = colors.onSurfaceVariant)
+                Text(stringResource(R.string.storage_clean_up_lede), fontSize = 14.sp, color = colors.onSurfaceVariant)
                 if (available.isEmpty()) Text(stringResource(R.string.storage_nothing_to_clean), fontSize = 14.sp, color = colors.onBackground)
                 available.forEachIndexed { i, item ->
                     val on = item in picked
@@ -553,11 +553,11 @@ private fun CleanUpDialog(report: StorageReport, sessionRunning: Boolean, onDism
                 }
                 Text(
                     stringResource(R.string.storage_selected, gb(total), gb(report.free), gb(report.free + total)),
-                    fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp),
+                    fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp),
                 )
                 if (StorageState.cleaning) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(16.dp), color = pal.signal)
-                    Text(stringResource(R.string.storage_cleaning), fontSize = 13.sp, color = colors.onBackground)
+                    Text(stringResource(R.string.storage_cleaning), fontSize = 14.sp, color = colors.onBackground)
                 }
             }
         },
@@ -615,7 +615,7 @@ private fun ToggleRow(title: String, detail: String, bytes: Long, on: Boolean, m
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = modifier.fillMaxWidth().clip(shape)
             .background(if (hot) pal.signal.copy(alpha = 0.10f) else colors.surfaceVariant.copy(alpha = 0.5f))
-            .glideBorder(hot, shape, pal.signal, pal.line)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Checkbox, onClick = onToggle)
             .controllerConfirm(onClick = onToggle)
             .padding(horizontal = 12.dp, vertical = 9.dp),
@@ -646,7 +646,7 @@ private fun SubHeader(title: String, detail: String?, onBack: () -> Unit, traili
         BackLink(stringResource(R.string.storage_back), compact = true, onClick = onBack)
         Column(Modifier.weight(1f)) {
             Text(title, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (detail != null) Text(detail, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (detail != null) Text(detail, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         trailing()
     }
@@ -683,7 +683,7 @@ private fun GamesView(report: StorageReport, sessionRunning: Boolean, a: FrontEn
                     if (g.art != null) AsyncImage(model = g.art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(42.dp))
                 }
                 Column(Modifier.weight(1.3f)) {
-                    Text(gameName(g), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(gameName(g), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
                         listOfNotNull(
                             stringResource(R.string.storage_game_parts, gameSize(g), gb(g.data)).takeIf { narrow },
@@ -702,14 +702,14 @@ private fun GamesView(report: StorageReport, sessionRunning: Boolean, a: FrontEn
                     }
                     Text(
                         stringResource(R.string.storage_game_parts, gameSize(g), gb(g.data)),
-                        fontSize = 11.5.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp), maxLines = 1,
+                        fontSize = 12.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp), maxLines = 1,
                     )
                 }
                 Text(if (g.sized) gb(g.total) else "…", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, modifier = Modifier.widthIn(min = 72.dp))
                 SecondaryButton(stringResource(R.string.storage_uninstall), compact = true, enabled = !sessionRunning) { confirm = g }
             }
             }
-            if (i < games.lastIndex) Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+            if (i < games.lastIndex) RowGap()
         }
     }
     Spacer(Modifier.height(8.dp))
@@ -798,7 +798,7 @@ private fun ToolsView(report: StorageReport, sessionRunning: Boolean, onBack: ()
     )
     if (StorageState.cleaning) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 10.dp)) {
         CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(16.dp), color = pal.signal)
-        Text(stringResource(R.string.storage_cleaning), fontSize = 13.sp, color = colors.onBackground)
+        Text(stringResource(R.string.storage_cleaning), fontSize = 14.sp, color = colors.onBackground)
     }
 }
 
@@ -861,7 +861,7 @@ internal fun LowSpaceDialog(free: Long, warn: Boolean, onWarnChange: (Boolean) -
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.storage_low_body), fontSize = 14.sp)
                 if (report != null && StorageState.safeBytes(report) > 0) Text(
-                    stringResource(R.string.storage_low_safe, gb(StorageState.safeBytes(report))), fontSize = 13.sp, color = pal.good,
+                    stringResource(R.string.storage_low_safe, gb(StorageState.safeBytes(report))), fontSize = 14.sp, color = pal.good,
                 )
                 DialogToggleRow(stringResource(R.string.storage_low_never), !warn) { onWarnChange(!it) }
             }
@@ -881,7 +881,7 @@ private fun ActionStatus() {
             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(Shape14).background(colors.surface).padding(12.dp),
         ) {
             CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(16.dp), color = pal.signal)
-            Text(StorageState.progress ?: stringResource(R.string.storage_cleaning), fontSize = 13.sp, color = colors.onBackground)
+            Text(StorageState.progress ?: stringResource(R.string.storage_cleaning), fontSize = 14.sp, color = colors.onBackground)
         }
         StorageState.lastError != null -> { Note(stringResource(R.string.storage_failed, StorageState.lastError ?: "")); Spacer(Modifier.height(8.dp)) }
         StorageState.lastFreed != null -> { Note(stringResource(R.string.storage_freed, gb(StorageState.lastFreed ?: 0))); Spacer(Modifier.height(8.dp)) }
@@ -914,15 +914,15 @@ private fun ItemRow(
         val tight = maxWidth < NARROW_ROW
         val narrow = tight && stack
         val size = @Composable {
-            Text(if (bytes < 0) "…" else gb(bytes), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
+            Text(if (bytes < 0) "…" else gb(bytes), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
                 modifier = if (narrow) Modifier else Modifier.widthIn(min = 70.dp))
         }
         Column(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 14.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (selected != null) SelectBox(selected, selectable, onSelect) else if (slot) Spacer(Modifier.size(40.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = if (narrow) 2 else 1, overflow = TextOverflow.Ellipsis)
-                    if (detail != null) Text(detail, fontSize = 12.5.sp, color = colors.onSurfaceVariant, maxLines = if (tight) 2 else 1, overflow = TextOverflow.Ellipsis)
+                    Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = if (narrow) 2 else 1, overflow = TextOverflow.Ellipsis)
+                    if (detail != null) Text(detail, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = if (tight) 2 else 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (narrow) size() else {
                     pill?.invoke()
@@ -939,7 +939,7 @@ private fun ItemRow(
             }
         }
     }
-    if (!last) Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    if (!last) RowGap()
 }
 
 @Composable
@@ -987,7 +987,7 @@ private fun ConfirmDialog(title: String, body: String, confirm: String, danger: 
             handle = { Icon(if (danger) Icons.Outlined.Delete else Icons.Filled.Check, null, tint = accent, modifier = Modifier.size(18.dp)) },
         ) {
             StepTitle(title)
-            Text(body, fontSize = 13.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
+            Text(body, fontSize = 14.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), modifier = Modifier.fillMaxWidth().stepItem(2)) {
                 StepChoice(cancel, enabled = open, modifier = Modifier.focusRequester(first)) { Steps.fold() }
                 StepChoice(confirm, danger = danger, enabled = open) { confirmed = true; Steps.fold() }

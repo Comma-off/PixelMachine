@@ -139,12 +139,12 @@ internal fun CheckRow(state: CheckState, title: String, detail: String?, divider
             )
         }
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
-            if (detail != null) Text(detail, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = detailLines, overflow = TextOverflow.Ellipsis)
+            Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+            if (detail != null) Text(detail, fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = detailLines, overflow = TextOverflow.Ellipsis)
         }
         if (action != null) action()
     }
-    if (divider) Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    if (divider) RowGap()
 }
 
 @Composable
@@ -365,12 +365,12 @@ internal fun SetupPanel(
                                 Column(modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 10.dp)) {
                                     Text(
                                         if (s.percent >= 0) stringResource(R.string.setup_runtime_progress, s.stage, s.percent) else s.stage,
-                                        fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(bottom = 5.dp),
+                                        fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(bottom = 5.dp),
                                     )
                                     if (s.percent >= 0) LinearProgressIndicator(progress = { s.percent / 100f }, modifier = Modifier.fillMaxWidth())
                                     else LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                                 }
-                                if (divider) Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+                                if (divider) RowGap()
                             }
                         }
                         val limitCheck: @Composable (Boolean) -> Unit = { divider ->
@@ -406,7 +406,7 @@ internal fun SetupPanel(
                                     processLimitMessage?.let { Text(it, fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(vertical = 4.dp)) }
                                 }
                             }
-                            if (divider && showLimitDetails) Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+                            if (divider && showLimitDetails) RowGap()
                         }
                         val accountCheck: @Composable (Boolean) -> Unit = { divider ->
                             CheckRow(
@@ -442,7 +442,7 @@ internal fun SetupPanel(
                             SectionTitle(stringResource(R.string.setup_needs_you), null)
                             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                 needsAttention.forEach { check ->
-                                    Column(Modifier.fillMaxWidth().clip(Shape14).background(colors.surface).border(1.dp, AttentionAmber.copy(alpha = 0.5f), Shape14)) { check(false) }
+                                    Column(Modifier.fillMaxWidth().clip(Shape14).background(colors.surface).background(AttentionAmber.copy(alpha = 0.12f))) { check(false) }
                                 }
                             }
                         }
@@ -786,13 +786,13 @@ internal fun SetupPanel(
                                 onClick = { manageLogs = !manageLogs }, sideBySide = true,
                             )
                             if (manageLogs) {
-                                Text(stringResource(R.string.setup_log_sessions), fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                                Text(stringResource(R.string.setup_log_sessions), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
                                 Text(stringResource(R.string.setup_log_export_hint), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 8.dp))
                                 val sessionLogs = remember(ctx, logsRefresh) { com.droiddeck.launcher.session.SessionLogShare.sessions(ctx).asReversed() }
                                 if (sessionLogs.isEmpty()) {
-                                    Text(stringResource(R.string.setup_log_empty), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    Text(stringResource(R.string.setup_log_empty), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
                                 }
                                 sessionLogs.forEach { folder ->
@@ -908,20 +908,20 @@ internal fun ReadinessCard(
                     progress = { passing / total.toFloat().coerceAtLeast(1f) }, strokeWidth = 4.dp,
                     color = tint, trackColor = tint.copy(alpha = 0.18f), modifier = Modifier.size(52.dp),
                 )
-                Text("$passing/$total", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
+                Text("$passing/$total", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
             }
             Column(Modifier.weight(1f)) {
                 Text(
                     title ?: stringResource(if (ready) R.string.setup_ready else R.string.setup_not_ready),
-                    fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.onBackground,
+                    fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onBackground,
                 )
-                if (line.isNotEmpty()) Text(line, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (line.isNotEmpty()) Text(line, fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             if (passing > 0) SecondaryButton(stringResource(if (open) R.string.common_hide else R.string.setup_details), compact = true, onClick = onDetails)
         }
         AnimatedVisibility(open, enter = expandVertically(Motion.sp(1f)) + fadeIn(Motion.sp(1f)), exit = shrinkVertically(Motion.sp(1f)) + fadeOut(Motion.sp(1f))) {
             Column(Modifier.fillMaxWidth()) {
-                Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+                RowGap()
                 checks()
             }
         }
@@ -1602,12 +1602,12 @@ private fun SettingCard(label: String, value: String, id: String, modifier: Modi
         modifier = modifier.paneItem(id)
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .then(if (LocalGlass.current != null) Modifier.glass(Shape14, if (hot) 0.04f else 0f) else Modifier.clip(Shape14).background(colors.surface).then(if (hot) Modifier.background(pal.signal.copy(alpha = 0.10f)) else Modifier))
-            .glideBorder(hot, Shape14, pal.signal, if (LocalGlass.current != null) Color.Transparent else pal.line2)
+            .glideBorder(hot, Shape14, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
     ) {
-        Text(label, fontSize = 13.sp, color = if (hot) pal.signal else colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, fontSize = 14.sp, color = if (hot) pal.signal else colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(value, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -1743,12 +1743,12 @@ internal fun OnboardingCard(limitBlocks: Boolean = false, onSetUpLimit: () -> Un
     val overall = com.droiddeck.launcher.session.Onboarding.overall(rows)
     Column(Modifier.fillMaxWidth().padding(top = 8.dp).clip(Shape14).background(colors.surface)) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp)) {
-            Text(stringResource(R.string.onboarding_title), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
-            Text(stringResource(R.string.onboarding_summary, overall), fontSize = 13.sp, color = colors.onSurfaceVariant)
+            Text(stringResource(R.string.onboarding_title), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
+            Text(stringResource(R.string.onboarding_summary, overall), fontSize = 14.sp, color = colors.onSurfaceVariant)
             LinearProgressIndicator(progress = { overall / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
         }
         rows.forEach { row ->
-            Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+            RowGap()
             Row(
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
@@ -1760,7 +1760,7 @@ internal fun OnboardingCard(limitBlocks: Boolean = false, onSetUpLimit: () -> Un
                             com.droiddeck.launcher.session.Onboarding.Step.PROTON -> R.string.onboarding_step_proton
                             com.droiddeck.launcher.session.Onboarding.Step.STEAM -> R.string.onboarding_step_steam
                         }),
-                        fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
+                        fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
                     )
                     val detail = when (row.state) {
                         com.droiddeck.launcher.session.Onboarding.State.ACTIVE -> row.label.orEmpty()
@@ -1768,7 +1768,7 @@ internal fun OnboardingCard(limitBlocks: Boolean = false, onSetUpLimit: () -> Un
                         com.droiddeck.launcher.session.Onboarding.State.WAITING -> stringResource(R.string.onboarding_waiting)
                         com.droiddeck.launcher.session.Onboarding.State.DONE -> stringResource(R.string.onboarding_done)
                     }
-                    Text(detail, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(detail, fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (row.state == com.droiddeck.launcher.session.Onboarding.State.ACTIVE) {
                         if (row.percent >= 0) LinearProgressIndicator(progress = { row.percent / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
                         else LinearProgressIndicator(modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
@@ -1777,14 +1777,14 @@ internal fun OnboardingCard(limitBlocks: Boolean = false, onSetUpLimit: () -> Un
             }
         }
         if (limitBlocks) {
-            Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+            RowGap()
             Row(
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.setup_limit), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
-                    Text(stringResource(R.string.onboarding_limit_reason), fontSize = 13.sp, color = colors.onSurfaceVariant)
+                    Text(stringResource(R.string.setup_limit), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+                    Text(stringResource(R.string.onboarding_limit_reason), fontSize = 14.sp, color = colors.onSurfaceVariant)
                 }
                 PrimaryButton(stringResource(R.string.onboarding_limit_action), compact = true, onClick = onSetUpLimit)
             }

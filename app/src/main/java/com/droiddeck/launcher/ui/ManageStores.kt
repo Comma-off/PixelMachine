@@ -213,7 +213,7 @@ internal fun SideSheet(open: Boolean, onClose: () -> Unit, returnFocus: FocusReq
                         .focusProperties { exit = { if (open && !Steps.open) FocusRequester.Cancel else FocusRequester.Default } }
                         .focusGroup()
                         .background(MaterialTheme.colorScheme.background)
-                        .border(1.dp, pal.line).padding(horizontal = 18.dp, vertical = 16.dp).testTag(tag),
+                        .padding(horizontal = 18.dp, vertical = 16.dp).testTag(tag),
                     content = content,
                 )
             }
@@ -286,7 +286,7 @@ private fun StoreSortRow(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.weight(1f).alpha(if (tab.shown) 1f else 0.5f)) {
             Box(Modifier.size(10.dp).background(sourceColours(store.id).dot.copy(alpha = if (account == StoreAccount.SIGNED_IN) 1f else 0.4f), CircleShape))
             Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                Text(store.label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(store.label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (note.isNotEmpty()) Text(
                     note, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     color = if (account == StoreAccount.EXPIRED) colors.error else colors.onSurfaceVariant,
@@ -353,7 +353,7 @@ private fun LibraryTabSortRow(id: String, held: Boolean, offset: Float, hint: St
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.weight(1f).alpha(if (shown) 1f else 0.5f)) {
             Box(Modifier.size(10.dp).background(dot, CircleShape))
-            Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (hint != null) KeyHint("Y", hint)
         if (hideable) ToggleSwitch(

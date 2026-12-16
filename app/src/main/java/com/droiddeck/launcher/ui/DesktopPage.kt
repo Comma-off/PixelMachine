@@ -188,7 +188,7 @@ private fun DesktopDock(
     if (keys.isEmpty() && available.isEmpty() && UserAppsState.working == null && UserAppsState.lastError == null) return
     Column(Modifier.fillMaxWidth().padding(top = if (compactDesktop()) 14.dp else 22.dp)) {
         Text(
-            stringResource(R.string.user_apps_section), fontSize = 11.sp, fontWeight = FontWeight.Bold,
+            stringResource(R.string.user_apps_section), fontSize = 12.sp, fontWeight = FontWeight.Bold,
             color = colors.onSurfaceVariant, modifier = Modifier.padding(start = if (narrow) 20.dp else 44.dp, bottom = 8.dp),
         )
         Row(
@@ -272,7 +272,7 @@ private fun HeroIconButton(icon: androidx.compose.ui.graphics.vector.ImageVector
         modifier = Modifier.size(56.dp).paneItem("btn:$id").onGloballyPositioned { at = it.boundsInRoot() }
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .clip(shape).background(if (hot) accent.copy(alpha = 0.18f) else colors.surface.copy(alpha = 0.92f))
-            .glideBorder(hot, shape, accent, pal.line2)
+            .glideBorder(hot, shape, accent)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button) { onClick(at) }
             .controllerConfirm { onClick(at) }
             .semantics { contentDescription = description },
@@ -310,7 +310,7 @@ private fun DesktopCard(
         Modifier.width(width).paneItem("tile:desktop:$key").then(if (first) Modifier.firstTile() else Modifier)
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .clip(shape).background(colors.surface).then(if (hot) Modifier.background(pal.signal.copy(alpha = 0.10f)) else Modifier)
-            .glideBorder(hot, shape, pal.signal, pal.line)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button) { onClick(artAt) }
             .controllerConfirm { onClick(artAt) }
             .semantics { contentDescription = name },
@@ -347,13 +347,13 @@ private fun DesktopCard(
                     else CircularProgressIndicator(strokeWidth = 2.dp, color = pal.signal, modifier = Modifier.size(16.dp))
                 }
                 else if (badge != null) Text(
-                    badge, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = pal.onSignal, maxLines = 1,
+                    badge, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = pal.onSignal, maxLines = 1,
                     modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(pal.signal).padding(horizontal = 8.dp, vertical = 2.dp),
                 )
             }
         }
         Column(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 10.dp)) {
-            Text(name, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold, lineHeight = 17.sp, color = colors.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(name, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, lineHeight = 17.sp, color = colors.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(detail, fontSize = 12.sp, lineHeight = 15.sp, color = colors.onSurfaceVariant, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 3.dp))
         }
     }
@@ -396,7 +396,7 @@ private fun UninstallDesktop(enabled: Boolean, onUninstall: () -> Unit) {
                 handle = { Text(label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.error, maxLines = 1) },
             ) {
                 StepTitle(title)
-                Text(note, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
+                Text(note, fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), modifier = Modifier.fillMaxWidth().stepItem(2)) {
                     StepChoice(keep, enabled = open, modifier = Modifier.focusRequester(first)) { Steps.fold() }
                     StepChoice(label, danger = true, enabled = open && canUninstall) { Steps.fold(); onUninstall() }

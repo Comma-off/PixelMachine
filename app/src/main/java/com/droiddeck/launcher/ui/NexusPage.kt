@@ -321,7 +321,7 @@ private fun NexusTile(mod: NexusMods.Mod, installed: Boolean, first: Boolean, on
     val hot = rememberHot(src)
     Column(
         Modifier.fillMaxWidth().testTag("nexus-mod-${mod.modId}").paneItem("nexus:${mod.modId}").then(if (first) Modifier.paneEntry() else Modifier)
-            .clip(RoundedCornerShape(16.dp)).glideBorder(hot, RoundedCornerShape(16.dp), pal.signal, pal.line)
+            .clip(Shape14).background(MaterialTheme.colorScheme.surface).glideBorder(hot, Shape14, pal.signal)
             .hoverable(src).clickable(role = Role.Button, interactionSource = src, indication = LocalIndication.current, onClick = onOpen)
             .controllerConfirm(onClick = onOpen),
     ) {
@@ -334,9 +334,9 @@ private fun NexusTile(mod: NexusMods.Mod, installed: Boolean, first: Boolean, on
             }),
         ) {
             // Mod pictures carry no title, so the name shows even when the library hides titles on art.
-            if (!LibraryDisplay.title && !hot) Text(mod.name, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1,
+            if (!LibraryDisplay.title && !hot) Text(mod.name, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1,
                 overflow = TextOverflow.Ellipsis)
-            Text("${mod.author} · ♥ ${count(mod.endorsements)}", fontSize = 10.sp, color = Color.White.copy(alpha = 0.75f), maxLines = 1,
+            Text("${mod.author} · ♥ ${count(mod.endorsements)}", fontSize = 11.sp, color = Color.White.copy(alpha = 0.75f), maxLines = 1,
                 overflow = TextOverflow.Ellipsis)
         }
     }
@@ -492,7 +492,7 @@ private fun NexusModDetail(summary: NexusMods.Mod, current: NexusTarget, install
                 }
                 val text = detail?.description.orEmpty().takeUnless { veiled }.orEmpty()
                 if (text.isNotBlank()) {
-                    Text(if (fullText || text.length <= 1200) text else text.take(1200).substringBeforeLast(' ') + " …", fontSize = 13.sp, lineHeight = 19.sp,
+                    Text(if (fullText || text.length <= 1200) text else text.take(1200).substringBeforeLast(' ') + " …", fontSize = 14.sp, lineHeight = 19.sp,
                         color = colors.onBackground, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp))
                     if (text.length > 1200) SettingsRow(stringResource(R.string.nexus_description), null) {
                         SecondaryButton(stringResource(if (fullText) R.string.nexus_hide else R.string.nexus_show), compact = true) { fullText = !fullText }

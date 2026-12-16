@@ -273,7 +273,7 @@ private fun BoxScope.FrostCaption(text: String, alpha: Float, action: String? = 
         modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 9.dp).height(46.dp).graphicsLayer { this.alpha = alpha },
     ) {
         Icon(Icons.Outlined.Save, contentDescription = null, tint = Ice, modifier = Modifier.size(18.dp))
-        Text(text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+        Text(text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
         // the caption's own way out: it slides in beside the words, so the line stays one centred piece
         AnimatedVisibility(action != null, enter = fadeIn(Motion.tw(320)) + expandHorizontally(Motion.sp(0.8f, 300f))) {
             Box(Modifier.testTag("cancel-thaw").clip(CircleShape).clickable(onClick = onAction).padding(vertical = 10.dp)) {

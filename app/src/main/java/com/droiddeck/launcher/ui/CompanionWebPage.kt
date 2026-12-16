@@ -67,7 +67,7 @@ internal fun CompanionWebPage(pkg: CompanionStore.Installed, appId: Long) {
     if (stopped) {
         Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
-            Text(stringResource(R.string.companion_page_stopped), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Text(stringResource(R.string.companion_page_stopped), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center)
             BottomPillButton(stringResource(R.string.store_try_again), "companion-page-reload") {
                 generation++

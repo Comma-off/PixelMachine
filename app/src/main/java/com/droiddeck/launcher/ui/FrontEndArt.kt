@@ -138,7 +138,7 @@ private fun GameTile(t: Tile, wide: Boolean, square: Boolean, src: MutableIntera
         }
         if (t.showFooter) {
             Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
-                Text(t.title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(t.title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (t.sub != null) Text(t.sub, fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }

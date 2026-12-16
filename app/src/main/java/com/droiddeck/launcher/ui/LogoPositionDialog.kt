@@ -111,8 +111,8 @@ private fun PinChip(label: String, selected: Boolean, focus: FocusRequester?, on
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.then(if (focus != null) Modifier.focusRequester(focus) else Modifier).clip(shape)
-            .background(if (selected) pal.signal.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.03f))
-            .border(if (selected) 2.dp else 1.dp, if (selected) pal.signal else pal.line, shape)
+            .background(if (selected) pal.selected else MaterialTheme.colorScheme.surfaceVariant)
+            
             .glideBorder(hot, shape, pal.signal)
             .hoverable(src)
             .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, role = Role.RadioButton, onClick = onClick)
@@ -120,7 +120,7 @@ private fun PinChip(label: String, selected: Boolean, focus: FocusRequester?, on
             .semantics { contentDescription = label; this.selected = selected }
             .padding(horizontal = 12.dp, vertical = 9.dp),
     ) {
-        Text(label, fontSize = 13.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, color = colors.onBackground, maxLines = 1)
+        Text(label, fontSize = 14.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, color = colors.onBackground, maxLines = 1)
     }
 }
 

@@ -419,7 +419,7 @@ object SessionPrefs {
         prefs(context).edit().putStringSet("libraryHidden", keys.toSet()).apply()
     }
 
-    fun railLabels(context: Context): Boolean = prefs(context).getBoolean("railLabels", false)
+    fun railLabels(context: Context): Boolean = prefs(context).getBoolean("railLabels", true)
 
     fun setRailLabels(context: Context, show: Boolean) {
         prefs(context).edit().putBoolean("railLabels", show).apply()

@@ -121,7 +121,7 @@ internal fun CompanionsPage(modifier: Modifier) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(end = 4.dp)) {
                     Text(stringResource(R.string.rail_companions), fontSize = if (LocalNarrowPane.current) 20.sp else 24.sp, fontWeight = FontWeight.Bold,
                         color = colors.onBackground, maxLines = 1)
-                    Text(shown.size.toString(), fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, modifier = Modifier.testTag("companions-count"))
+                    Text(shown.size.toString(), fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1, modifier = Modifier.testTag("companions-count"))
                 }
             },
         ) { DisplayButton() }
@@ -176,7 +176,7 @@ private fun CompanionTile(card: CompanionCard, names: Map<Long, String>, first: 
     val offer = card.offer
     Column(
         Modifier.fillMaxWidth().testTag("companion-card-${offer.id}").paneItem("companion:${offer.id}").then(if (first) Modifier.paneEntry() else Modifier)
-            .clip(RoundedCornerShape(16.dp)).glideBorder(hot, RoundedCornerShape(16.dp), pal.signal, pal.line)
+            .clip(Shape14).background(MaterialTheme.colorScheme.surface).glideBorder(hot, Shape14, pal.signal)
             .hoverable(src).clickable(role = Role.Button, interactionSource = src, indication = LocalIndication.current, onClick = onOpen)
             .controllerConfirm(onClick = onOpen),
     ) {
@@ -196,10 +196,10 @@ private fun CompanionTile(card: CompanionCard, names: Map<Long, String>, first: 
             },
         ) {
             // Package screenshots carry no title, so the name shows even when the library hides titles on art.
-            if (!LibraryDisplay.title && !hot) Text(offer.name, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1,
+            if (!LibraryDisplay.title && !hot) Text(offer.name, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1,
                 overflow = TextOverflow.Ellipsis)
             val line = offer.games.firstNotNullOfOrNull { names[it] } ?: card.author
-            Text(line, fontSize = 10.sp, color = Color.White.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(line, fontSize = 11.sp, color = Color.White.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

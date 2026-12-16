@@ -35,7 +35,7 @@ internal fun SteamImportDialog(games: List<String>, onAnswer: (Boolean) -> Unit)
         }
         Text(
             stringResource(R.string.steam_import_body, names),
-            fontSize = 13.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 14.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp, androidx.compose.ui.Alignment.End), modifier = Modifier.fillMaxWidth()) {
             SecondaryButton(stringResource(R.string.steam_import_later)) { now[0] = false; close() }

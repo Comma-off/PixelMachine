@@ -262,15 +262,15 @@ private fun InstalledCard(s: FrontEndState, u: UpdatesState, me: AppUpdates.Inst
         Column(Modifier.weight(1f).padding(top = 2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (kind != null) Text(
-                    kind, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = tint, maxLines = 1,
+                    kind, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = tint, maxLines = 1,
                     modifier = Modifier.clip(CircleShape).background(tint.copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 3.dp),
                 )
                 Text(title, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             if (subtitle != null) Text(subtitle, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.onBackground, maxLines = 2,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp))
-            if (publishedLine != null) Text(publishedLine, fontSize = 12.5.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
-            Text(meta, fontSize = 12.5.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = if (publishedLine != null) 0.dp else 4.dp))
+            if (publishedLine != null) Text(publishedLine, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+            Text(meta, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = if (publishedLine != null) 0.dp else 4.dp))
         }
         ToolIcon(Icons.Outlined.ContentCopy, stringResource(R.string.upd_copy_build)) {
             clipboard.setText(AnnotatedString(details))
@@ -310,7 +310,7 @@ private fun CheckRow(u: UpdatesState, ua: UpdatesActions) {
         Box(Modifier.weight(1f))
         Text(
             if (checked != null) stringResource(R.string.upd_checked, ago(checked).replaceFirstChar { it.lowercase() }) else stringResource(R.string.upd_not_checked),
-            fontSize = 12.5.sp, color = colors.onSurfaceVariant, maxLines = 1,
+            fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1,
         )
     }
 }
@@ -347,14 +347,14 @@ private fun StatusPanel(s: FrontEndState, u: UpdatesState, ua: UpdatesActions, m
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             Box(Modifier.size(7.dp).clip(CircleShape).background(look.tint))
-            Text(look.status, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = look.tint)
+            Text(look.status, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = look.tint)
         }
         if (!embedded) Text(look.headline, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, modifier = Modifier.padding(top = 4.dp))
         if (offered) {
             val size = release!!.apk?.size?.takeIf { it > 0 }?.let { megabytes(it) }
             Text(
                 listOfNotNull(stringResource(R.string.upd_released_ago, ago(release.publishedAt)), size).joinToString(" · "),
-                fontSize = 12.5.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp),
+                fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp),
             )
             val older = (release.committedAt.takeIf { it > 0 } ?: release.publishedAt).let { it > 0 && me.committedAt > 0 && it < me.committedAt }
             if (offer == Offer.SWITCH && older) OlderNote(me.committedAt)
@@ -368,9 +368,9 @@ private fun StatusPanel(s: FrontEndState, u: UpdatesState, ua: UpdatesActions, m
         }
         if (look.detail != null) Text(look.detail, fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp))
         if (installBlock != null && offered) {
-            Text(installBlock.message(androidx.compose.ui.platform.LocalContext.current), fontSize = 13.sp, color = AttentionAmber, modifier = Modifier.padding(top = 10.dp))
+            Text(installBlock.message(androidx.compose.ui.platform.LocalContext.current), fontSize = 14.sp, color = AttentionAmber, modifier = Modifier.padding(top = 10.dp))
         }
-        if (u.error != null) Text(u.error, fontSize = 13.sp, color = pal.error, modifier = Modifier.padding(top = 12.dp))
+        if (u.error != null) Text(u.error, fontSize = 14.sp, color = pal.error, modifier = Modifier.padding(top = 12.dp))
         val installable = release?.apk != null && installBlock == null && !s.sessionRunning
         val button = release?.apk?.size?.takeIf { it > 0 }?.let { " · ${megabytes(it)}" }.orEmpty()
         Box(Modifier.padding(top = 14.dp)) {
@@ -391,7 +391,7 @@ private fun StatusPanel(s: FrontEndState, u: UpdatesState, ua: UpdatesActions, m
             }
         }
         if (s.sessionRunning && (offered || offer == Offer.AHEAD)) {
-            Text(stringResource(R.string.upd_stop_session), fontSize = 12.5.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+            Text(stringResource(R.string.upd_stop_session), fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
         }
         if (offered) ReleaseFacts(release!!)
         if (u.follow.channel == Channel.NIGHTLY) {
@@ -413,8 +413,8 @@ private fun OlderNote(installedAt: Long) {
     ) {
         Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = AttentionAmber, modifier = Modifier.size(20.dp))
         Column {
-            Text(stringResource(R.string.upd_older_than_installed, date), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = AttentionAmber)
-            Text(stringResource(R.string.upd_data_stays), fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.upd_older_than_installed, date), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = AttentionAmber)
+            Text(stringResource(R.string.upd_data_stays), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -433,11 +433,11 @@ private fun ReleaseNotes(title: String?, notes: String, key: String) {
     var open by rememberSaveable(key) { mutableStateOf(false) }
     var cut by remember(key) { mutableStateOf(false) }
     if (title != null) Text(
-        title, fontSize = 15.sp, color = colors.onBackground, maxLines = if (open) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis,
+        title, fontSize = 16.sp, color = colors.onBackground, maxLines = if (open) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis,
         onTextLayout = { if (it.hasVisualOverflow) cut = true }, modifier = Modifier.padding(top = 10.dp),
     )
     if (notes.isNotBlank()) Text(
-        notes, fontSize = 13.5.sp, color = colors.onSurfaceVariant, maxLines = if (open) Int.MAX_VALUE else if (title == null) 3 else 1,
+        notes, fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = if (open) Int.MAX_VALUE else if (title == null) 3 else 1,
         overflow = TextOverflow.Ellipsis, onTextLayout = { if (it.hasVisualOverflow) cut = true },
         modifier = Modifier.padding(top = if (title == null) 10.dp else 4.dp),
     )
@@ -446,7 +446,7 @@ private fun ReleaseNotes(title: String?, notes: String, key: String) {
         val hot = rememberHot(src)
         val toggle = { open = !open }
         Text(
-            if (open) stringResource(R.string.upd_less) else stringResource(R.string.upd_more), fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold, color = pal.signal,
+            if (open) stringResource(R.string.upd_less) else stringResource(R.string.upd_more), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = pal.signal,
             modifier = Modifier.padding(top = 2.dp).offset(x = (-6).dp).paneItem("notes:more")
                 .clip(Shape12).glideBorder(hot, Shape12, pal.signal)
                 .hoverable(src).clickable(interactionSource = src, indication = null, role = Role.Button, onClick = toggle)
@@ -504,8 +504,8 @@ private fun ChannelPicker(u: UpdatesState, ua: UpdatesActions, status: @Composab
             else -> stringResource(R.string.upd_stable_hint) +
                 (catalog?.stable?.let { " · " + stringResource(R.string.upd_version_ago, it.version ?: it.tag, ago(it.publishedAt)) } ?: "")
         }
-        Text(hint, fontSize = 12.5.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(horizontal = 4.dp))
-        if (tests.isEmpty() && catalog != null && showTests) Text(stringResource(R.string.upd_tests_none), fontSize = 12.5.sp, color = colors.onSurfaceVariant)
+        Text(hint, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(horizontal = 4.dp))
+        if (tests.isEmpty() && catalog != null && showTests) Text(stringResource(R.string.upd_tests_none), fontSize = 13.sp, color = colors.onSurfaceVariant)
         if (!listing) status(false)
         AnimatedVisibility(listing, enter = expandVertically(Motion.sp(1f)) + fadeIn(Motion.sp(1f)), exit = shrinkVertically(Motion.sp(1f)) + fadeOut(Motion.sp(1f))) {
             TestList(tests, me, u, ua, status)
@@ -526,19 +526,19 @@ private fun RowScope.ChannelSegment(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
         modifier = Modifier.weight(1f).heightIn(min = 44.dp).paneItem("channel:$title")
             .clip(CircleShape)
-            .background(if (selected) pal.signal.copy(alpha = 0.16f) else if (hot) pal.signal.copy(alpha = 0.10f) else Color.Transparent)
-            .glideBorder(hot, CircleShape, pal.signal, if (selected) pal.signal else Color.Transparent)
+            .background(if (selected) pal.signal else if (hot) pal.selected else colors.surfaceVariant)
+            .glideBorder(hot, CircleShape, if (selected) colors.onBackground else pal.signal)
             .alpha(if (enabled) 1f else 0.5f)
             .hoverable(src)
             .selectable(selected = selected, interactionSource = src, indication = null, enabled = enabled, role = Role.RadioButton, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick)
             .padding(horizontal = 6.dp),
     ) {
-        Icon(icon, contentDescription = null, tint = if (selected) pal.signal else colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
-        Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (selected) colors.onBackground else colors.onSurfaceVariant,
+        Icon(icon, contentDescription = null, tint = if (selected) pal.onSignal else colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
+        Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = if (selected) pal.onSignal else colors.onSurfaceVariant,
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
         if (badge != null) Text(
-            badge, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant,
+            badge, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant,
             modifier = Modifier.clip(CircleShape).background(colors.surfaceVariant).padding(horizontal = 6.dp, vertical = 1.dp),
         )
     }
@@ -558,9 +558,9 @@ private fun PreviewHistory(catalog: AppUpdates.Catalog?, me: AppUpdates.Installe
         )
     }
     Column(Modifier.fillMaxWidth().padding(top = 18.dp)) {
-        Text(heading, fontSize = 11.5.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
+        Text(heading, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
         if (history.builds.isNotEmpty()) {
-            Text(stringResource(R.string.upd_preview_pick), fontSize = 11.5.sp, color = colors.onSurfaceVariant)
+            Text(stringResource(R.string.upd_preview_pick), fontSize = 12.sp, color = colors.onSurfaceVariant)
             PreviewBuilds(history, me, s, u, ua)
         } else if (history.changes.isNotEmpty()) {
             LegacyChanges(history.changes)
@@ -615,24 +615,24 @@ private fun PreviewBuildRow(
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    changeTitle(build.title.ifBlank { build.shortCommit }), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold,
+                    changeTitle(build.title.ifBlank { build.shortCommit }), fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
                     color = colors.onBackground, maxLines = if (expanded) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     listOfNotNull(ago(build.committedAt.takeIf { it > 0 } ?: build.publishedAt), build.author.takeIf { it.isNotEmpty() }?.let { "@$it" }, build.shortCommit)
                         .joinToString(" · "),
-                    fontSize = 11.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }
             if (installed) Chip(stringResource(R.string.upd_installed_tag), ok = true)
         }
         if (expanded) Column(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 10.dp)) {
-            if (build.summary.isNotBlank()) Text(build.summary, fontSize = 12.5.sp, color = colors.onSurfaceVariant)
+            if (build.summary.isNotBlank()) Text(build.summary, fontSize = 13.sp, color = colors.onSurfaceVariant)
             ReleaseFacts(build)
             Box(Modifier.padding(top = 10.dp)) {
                 when {
                     installed -> Unit
-                    block != null -> Text(block.message(LocalContext.current), fontSize = 12.5.sp, color = AttentionAmber)
+                    block != null -> Text(block.message(LocalContext.current), fontSize = 13.sp, color = AttentionAmber)
                     me.updatable -> {
                         val size = build.apk?.size?.takeIf { it > 0 }?.let { " · ${megabytes(it)}" }.orEmpty()
                         val label = if (installedIndex in 0 until index) stringResource(R.string.upd_rollback_this, size)
@@ -653,10 +653,10 @@ private fun LegacyChanges(changes: List<AppUpdates.PreviewChange>) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     changeTitle(change.title.ifBlank { change.commit.take(7) }),
-                    fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
+                    fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                 )
-                Text(ago(change.publishedAt), fontSize = 11.sp, color = colors.onSurfaceVariant)
+                Text(ago(change.publishedAt), fontSize = 12.sp, color = colors.onSurfaceVariant)
             }
         }
     }
@@ -697,11 +697,11 @@ private fun ReleaseFacts(r: Release) {
 private fun TestFreshness(catalog: AppUpdates.Catalog, r: Release) {
     val colors = MaterialTheme.colorScheme
     if (r.newerCommitPushed) Text(
-        stringResource(R.string.upd_newer_commit, r.headCommit.take(7)), fontSize = 12.5.sp, color = AttentionAmber, modifier = Modifier.padding(top = 8.dp),
+        stringResource(R.string.upd_newer_commit, r.headCommit.take(7)), fontSize = 13.sp, color = AttentionAmber, modifier = Modifier.padding(top = 8.dp),
     )
     val behind = AppUpdates.previewsSince(catalog, r)
     if (behind > 0) Text(
-        stringResource(R.string.upd_main_moved, behind), fontSize = 12.5.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp),
+        stringResource(R.string.upd_main_moved, behind), fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp),
     )
 }
 
@@ -750,7 +750,7 @@ private fun TestList(tests: List<Release>, me: AppUpdates.Installed, u: UpdatesS
                 keyboardType = KeyboardType.Text, imeAction = ImeAction.Search, compact = true, showLabel = false,
                 placeholder = stringResource(R.string.upd_tests_find), modifier = Modifier.fillMaxWidth(),
             )
-            if (matches.isEmpty()) Text(stringResource(R.string.upd_tests_no_match), fontSize = 12.5.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(4.dp))
+            if (matches.isEmpty()) Text(stringResource(R.string.upd_tests_no_match), fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(4.dp))
             ready.forEach { t -> TestRow(t, followed == t.pr, status = status) { ua.onFollow(Follow(Channel.TEST, t.pr)) } }
             if (old.isNotEmpty()) {
                 MoreLink(stringResource(R.string.upd_tests_old, old.size, me.versionCode), "tests:old") { showOld = !showOld }
@@ -777,8 +777,8 @@ private fun TestRow(t: Release, selected: Boolean, tooOld: Boolean = false, stat
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
     Column(
-        Modifier.fillMaxWidth().clip(Shape12).background(colors.surface)
-            .glideBorder(hot, Shape12, pal.signal, if (selected) pal.signal.copy(alpha = 0.5f) else pal.line),
+        Modifier.fillMaxWidth().clip(Shape12).background(if (selected) pal.selected else colors.surface)
+            .glideBorder(hot, Shape12, pal.signal),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -792,9 +792,9 @@ private fun TestRow(t: Release, selected: Boolean, tooOld: Boolean = false, stat
                 .controllerConfirm(onClick = onClick)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
         ) {
-            Text("#${t.pr}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (selected) pal.signal else colors.onSurfaceVariant)
+            Text("#${t.pr}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = if (selected) pal.signal else colors.onSurfaceVariant)
             Column(Modifier.weight(1f)) {
-                Text(changeTitle(t.title.ifBlank { stringResource(R.string.upd_pr, t.pr) }), fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(changeTitle(t.title.ifBlank { stringResource(R.string.upd_pr, t.pr) }), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 val detail = when {
                     t.apk == null -> stringResource(R.string.upd_not_built)
                     tooOld -> stringResource(R.string.upd_tests_old_row, t.versionCode)

@@ -224,7 +224,7 @@ private fun MirrorEditor(
     PanelColumn {
         Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             onCancel?.let { BackLink(stringResource(R.string.common_cancel), compact = true, onClick = it) }
-            Text(stringResource(R.string.bottom_mirror_pick), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Text(stringResource(R.string.bottom_mirror_pick), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             SecondaryButton(stringResource(R.string.bottom_mirror_save), enabled = picked != null, compact = true,
                 modifier = Modifier.testTag("bottom-mirror-save")) { picked?.let(onSave) }
@@ -233,7 +233,7 @@ private fun MirrorEditor(
             val image = still
             if (image == null) {
                 if (failed) Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(stringResource(R.string.bottom_mirror_no_frame), fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Text(stringResource(R.string.bottom_mirror_no_frame), fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center, modifier = Modifier.padding(24.dp))
                     SecondaryButton(stringResource(R.string.agent_retry), compact = true) { failed = false; attempt++ }
                 }
@@ -276,7 +276,7 @@ private fun MirrorEditor(
 @Composable
 private fun MirrorNote(text: String) {
     Box(Modifier.fillMaxSize()) {
-        Text(text, fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+        Text(text, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
             modifier = Modifier.align(Alignment.Center).padding(24.dp))
     }
 }

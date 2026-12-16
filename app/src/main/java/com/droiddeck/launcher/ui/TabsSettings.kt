@@ -227,9 +227,8 @@ internal fun MoreLine(height: androidx.compose.ui.unit.Dp = TAB_ROW) {
                 stringResource(R.string.rail_more).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
                 color = colors.onSurfaceVariant,
             )
-            Box(Modifier.weight(1f).height(1.dp).background(pal.line2))
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+        RowGap()
     }
 }
 
@@ -268,7 +267,7 @@ private fun TabRow(
             ) {
                 Icon(icon, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(12.dp))
-                Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             if (hint != null) KeyHint("Y", hint)
             ToggleSwitch(

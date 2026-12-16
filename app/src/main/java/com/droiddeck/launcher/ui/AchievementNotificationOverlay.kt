@@ -79,9 +79,9 @@ private fun AchievementNotificationCard(unlock: AchievementNotifications.Unlock)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Trophy(13.dp, description = null)
-                Text(stringResource(R.string.achievement_unlocked), fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = pal.signal)
+                Text(stringResource(R.string.achievement_unlocked), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = pal.signal)
             }
-            Text(unlock.name, color = pal.onBackground, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(unlock.name, color = pal.onBackground, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (unlock.game.isNotBlank()) Text(unlock.game, color = pal.onSurfaceVariant, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }

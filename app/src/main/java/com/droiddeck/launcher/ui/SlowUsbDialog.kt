@@ -35,7 +35,7 @@ internal fun SlowUsbDialog(drive: UsbLink.SlowDrive, never: Boolean, onNever: (B
         }
         Text(
             stringResource(message, drive.name, UsbLink.generation(drive.mbps), speed, UsbLink.megabytesPerSecond(drive.mbps)),
-            fontSize = 13.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 14.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         DialogToggleRow(stringResource(R.string.slow_usb_never), never, onNever)
         Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {

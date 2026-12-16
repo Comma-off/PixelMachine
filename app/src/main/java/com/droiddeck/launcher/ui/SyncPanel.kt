@@ -203,10 +203,10 @@ private fun StatusCard(snap: SyncSnapshot) {
         if (snap.syncing && !paused) LinearProgressIndicator(
             progress = { snap.percent / 100f }, color = pal.signal, trackColor = pal.line, modifier = Modifier.fillMaxWidth(),
         )
-        Text(detail, fontSize = 12.5.sp, color = colors.onSurfaceVariant)
+        Text(detail, fontSize = 13.sp, color = colors.onSurfaceVariant)
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text("↓ ${rate(ctx, snap.inBytesPerSecond)}", fontSize = 13.sp, color = colors.onSurfaceVariant)
-            Text("↑ ${rate(ctx, snap.outBytesPerSecond)}", fontSize = 13.sp, color = colors.onSurfaceVariant)
+            Text("↓ ${rate(ctx, snap.inBytesPerSecond)}", fontSize = 14.sp, color = colors.onSurfaceVariant)
+            Text("↑ ${rate(ctx, snap.outBytesPerSecond)}", fontSize = 14.sp, color = colors.onSurfaceVariant)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             PrimaryButton(stringResource(R.string.sync_open_web_ui), compact = true, modifier = Modifier.weight(1f)) { openWebUi(ctx) }
@@ -215,7 +215,7 @@ private fun StatusCard(snap: SyncSnapshot) {
             }
         }
     }
-    Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    RowGap()
 }
 
 @Composable
@@ -270,9 +270,9 @@ private fun ShareFolderDialog(folder: File, devices: List<SyncDevice>, onDismiss
     val chosen = remember { mutableStateListOf<String>() }
     AppDialog(shown, close, "syncShareFolder", wide = false, maxWidth = 520.dp) {
         DialogTitleRow(folder.name, onClose = close)
-        Text(folder.path, fontSize = 12.5.sp, fontFamily = FontFamily.Monospace, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(folder.path, fontSize = 13.sp, fontFamily = FontFamily.Monospace, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (devices.isEmpty()) {
-            Text(stringResource(R.string.sync_share_none), fontSize = 13.5.sp, color = colors.onSurfaceVariant)
+            Text(stringResource(R.string.sync_share_none), fontSize = 14.sp, color = colors.onSurfaceVariant)
         } else {
             Text(stringResource(R.string.sync_share_with), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
             devices.forEach { d ->
@@ -305,18 +305,18 @@ private fun FolderRow(f: SyncFolder) {
         Column(Modifier.fillMaxWidth().background(colors.error.copy(alpha = 0.06f)).padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Icon(Icons.Outlined.Block, null, tint = colors.error, modifier = Modifier.size(18.dp))
-                Text(f.label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, modifier = Modifier.weight(1f))
-                Text(stringResource(R.string.sync_folder_blocked), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.error)
+                Text(f.label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.sync_folder_blocked), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.error)
             }
-            Text(f.path, fontSize = 12.5.sp, fontFamily = FontFamily.Monospace, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(stringResource(R.string.sync_folder_blocked_hint), fontSize = 12.5.sp, color = colors.onSurfaceVariant)
+            Text(f.path, fontSize = 13.sp, fontFamily = FontFamily.Monospace, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.sync_folder_blocked_hint), fontSize = 13.sp, color = colors.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
                 SecondaryButton(stringResource(R.string.sync_remove_folder), compact = true) { Syncthing.removeFolder(f.id) }
                 SecondaryButton(stringResource(R.string.sync_open_web_ui), compact = true) { openWebUi(ctx) }
             }
             Text(stringResource(R.string.sync_remove_folder_hint), fontSize = 12.sp, color = colors.onSurfaceVariant)
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+        RowGap()
         return
     }
     val (state, tint) = when {
@@ -353,7 +353,7 @@ private fun DeviceRow(d: SyncDevice) {
 private fun StateLabel(text: String, tint: Color) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         Box(Modifier.size(9.dp).clip(CircleShape).background(tint))
-        Text(text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = tint, maxLines = 1)
+        Text(text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = tint, maxLines = 1)
     }
 }
 
@@ -372,7 +372,7 @@ private fun DeviceIdDialog(id: String, onDismiss: () -> Unit) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.weight(1f)) {
                 Text(id.chunked(32).joinToString("\n"), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace,
                     color = colors.onBackground, lineHeight = 26.sp)
-                Text(stringResource(R.string.sync_device_id_hint), fontSize = 13.sp, color = colors.onSurfaceVariant)
+                Text(stringResource(R.string.sync_device_id_hint), fontSize = 14.sp, color = colors.onSurfaceVariant)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End), modifier = Modifier.fillMaxWidth()) {
@@ -396,7 +396,7 @@ private fun TurnOffDialog(onDismiss: () -> Unit, onTurnOff: (Boolean) -> Unit) {
     var forget by remember { mutableStateOf(false) }
     AppDialog(shown, close, "syncTurnOff", wide = false, maxWidth = 520.dp) {
         DialogTitleRow(stringResource(R.string.sync_off_title), onClose = close)
-        Text(stringResource(R.string.sync_off_body), fontSize = 13.5.sp, color = colors.onSurfaceVariant)
+        Text(stringResource(R.string.sync_off_body), fontSize = 14.sp, color = colors.onSurfaceVariant)
         Row(
             verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth().clip(Shape12).background(colors.background).padding(end = 12.dp, top = 2.dp, bottom = 8.dp),
@@ -404,7 +404,7 @@ private fun TurnOffDialog(onDismiss: () -> Unit, onTurnOff: (Boolean) -> Unit) {
             Checkbox(forget, { forget = it })
             Column(Modifier.padding(top = 12.dp)) {
                 Text(stringResource(R.string.sync_off_forget), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
-                Text(stringResource(R.string.sync_off_forget_hint), fontSize = 12.5.sp, color = colors.onSurfaceVariant)
+                Text(stringResource(R.string.sync_off_forget_hint), fontSize = 13.sp, color = colors.onSurfaceVariant)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End), modifier = Modifier.fillMaxWidth()) {

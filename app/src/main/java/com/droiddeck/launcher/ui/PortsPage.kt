@@ -217,7 +217,7 @@ internal fun PortsPage(s: FrontEndState, a: FrontEndActions, modifier: Modifier)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(end = 4.dp)) {
                     Text(stringResource(R.string.rail_ports), fontSize = if (LocalNarrowPane.current) 20.sp else 24.sp, fontWeight = FontWeight.Bold,
                         color = colors.onBackground, maxLines = 1)
-                    Text(shown.size.toString(), fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, modifier = Modifier.testTag("ports-count"))
+                    Text(shown.size.toString(), fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1, modifier = Modifier.testTag("ports-count"))
                 }
             },
         ) {
@@ -264,7 +264,7 @@ internal fun PortsPage(s: FrontEndState, a: FrontEndActions, modifier: Modifier)
                 ) {
                     items(shown, key = { it.port.id }) { row -> PortTile(row, first = row === shown.first()) { PortsView.open = row.port.id } }
                     item(key = "credits", span = { GridItemSpan(maxLineSpan) }) {
-                        Text(stringResource(R.string.ports_credits_short), fontSize = 11.sp, color = colors.onSurfaceVariant,
+                        Text(stringResource(R.string.ports_credits_short), fontSize = 12.sp, color = colors.onSurfaceVariant,
                             modifier = Modifier.padding(top = 12.dp).testTag("ports-credits"))
                     }
                 }
@@ -331,7 +331,7 @@ private fun PortTile(row: PortRow, first: Boolean, onOpen: () -> Unit) {
     val update = PortsState.update(p)
     Column(
         Modifier.fillMaxWidth().testTag("port-${p.id}").paneItem("port:${p.id}").then(if (first) Modifier.paneEntry() else Modifier)
-            .clip(RoundedCornerShape(16.dp)).glideBorder(hot, RoundedCornerShape(16.dp), pal.signal, pal.line)
+            .clip(Shape14).background(MaterialTheme.colorScheme.surface).glideBorder(hot, Shape14, pal.signal)
             .hoverable(src).clickable(role = Role.Button, interactionSource = src, indication = LocalIndication.current, onClick = onOpen)
             .controllerConfirm(onClick = onOpen),
     ) {
@@ -353,7 +353,7 @@ private fun PortTile(row: PortRow, first: Boolean, onOpen: () -> Unit) {
                 update != null && row.installed != null -> "${row.installed.tag ?: row.installed.version.orEmpty()} → ${update.tag}"
                 else -> p.game.takeIf { !it.equals(p.name, ignoreCase = true) } ?: originLabel(p.origin)
             }
-            Text(line, fontSize = 10.sp, color = Color.White.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(line, fontSize = 11.sp, color = Color.White.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -1011,7 +1011,7 @@ private fun SubHeading(text: String) = Text(text, fontSize = 12.sp, fontWeight =
 
 @Composable
 private fun DetailText(text: String, strong: Boolean = false) =
-    Text(text, fontSize = 13.sp, color = if (strong) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant,
+    Text(text, fontSize = 14.sp, color = if (strong) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant,
         fontWeight = if (strong) FontWeight.SemiBold else FontWeight.Normal)
 
 @Composable
@@ -1025,8 +1025,8 @@ private fun Choice(label: String, status: String?, selected: Boolean, modifier: 
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = modifier.fillMaxWidth().clip(shape)
-            .background(if (selected) pal.signal.copy(alpha = 0.12f) else Color.Transparent)
-            .glideBorder(hot, shape, pal.signal, if (selected) pal.signal.copy(alpha = 0.5f) else pal.line)
+            .background(if (selected) pal.selected else colors.surfaceVariant)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(enabled = enabled, interactionSource = src, indication = LocalIndication.current, role = Role.RadioButton, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 9.dp),
@@ -1038,7 +1038,7 @@ private fun Choice(label: String, status: String?, selected: Boolean, modifier: 
         Column(Modifier.weight(1f)) {
             Text(label, fontSize = 14.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, color = colors.onBackground.copy(alpha = alpha),
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (!status.isNullOrEmpty()) Text(status, fontSize = 11.sp, color = colors.onSurfaceVariant.copy(alpha = alpha), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (!status.isNullOrEmpty()) Text(status, fontSize = 12.sp, color = colors.onSurfaceVariant.copy(alpha = alpha), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         if (!copyPath.isNullOrEmpty()) CopyPathButton(copyPath)
     }

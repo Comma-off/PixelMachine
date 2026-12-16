@@ -87,6 +87,6 @@ internal fun NpuPrepPill(text: String, fill: Float?) {
             .drawBehind { if (fill != null) drawRect(pal.signal.copy(alpha = 0.42f), size = Size(size.width * shown, size.height)) }
             .padding(horizontal = 12.dp, vertical = 6.dp),
     ) {
-        Text(text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
+        Text(text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
     }
 }

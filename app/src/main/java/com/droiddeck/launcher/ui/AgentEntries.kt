@@ -71,7 +71,7 @@ internal fun AgentEntry(
         is Entry.Asked -> Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             if (entry.files.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { entry.files.forEach { AttachmentChip(it, null) } }
             if (entry.text.isNotEmpty()) SelectionContainer {
-                Text(entry.text, fontSize = 15.sp, color = pal.onPrimary,
+                Text(entry.text, fontSize = 16.sp, color = pal.onPrimary,
                     modifier = Modifier.widthIn(max = 560.dp).clip(Shape16).background(pal.primary).padding(horizontal = 14.dp, vertical = 10.dp))
             }
         }
@@ -198,7 +198,7 @@ private fun AgentTurnEnd(entry: Entry.Finished, changes: Changes?, turn: List<En
     }
     if (open && changes != null) Column(Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         for (diff in turnEdits(turn)) {
-            Text(diff.path, fontSize = 11.5.sp, fontFamily = FontFamily.Monospace, color = pal.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(diff.path, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = pal.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             DiffBox(diff)
         }
     }
@@ -218,7 +218,7 @@ private fun CopyButton(text: String, label: String) {
 private fun AgentNoReply() {
     val context = LocalContext.current
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(horizontal = 4.dp)) {
-        Text(stringResource(R.string.agent_no_reply), fontSize = 13.sp, color = AttentionAmber)
+        Text(stringResource(R.string.agent_no_reply), fontSize = 14.sp, color = AttentionAmber)
         SecondaryButton(stringResource(R.string.agent_retry), compact = true) { AgentHost.retry(context) }
     }
 }
@@ -236,12 +236,12 @@ internal fun AgentThought(text: String, live: Boolean) {
     Column(Modifier.padding(horizontal = 4.dp).animateContentSize()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clip(Shape12).clickable { open = !open }.padding(vertical = 4.dp)) {
             Icon(Icons.Outlined.Psychology, null, tint = pal.onSurfaceVariant, modifier = Modifier.size(16.dp))
-            Text(stringResource(if (live) R.string.agent_thinking else R.string.agent_thought), fontSize = 13.sp, color = pal.onSurfaceVariant,
+            Text(stringResource(if (live) R.string.agent_thinking else R.string.agent_thought), fontSize = 14.sp, color = pal.onSurfaceVariant,
                 modifier = Modifier.padding(start = 6.dp))
             Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null, tint = pal.onSurfaceVariant, modifier = Modifier.size(16.dp))
         }
         if (open || live) Text(
-            if (open) text else text.takeLast(240), fontSize = 13.sp, fontStyle = FontStyle.Italic, color = pal.onSurfaceVariant, lineHeight = 19.sp,
+            if (open) text else text.takeLast(240), fontSize = 14.sp, fontStyle = FontStyle.Italic, color = pal.onSurfaceVariant, lineHeight = 19.sp,
             maxLines = if (open) Int.MAX_VALUE else 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 760.dp).padding(start = 22.dp),
         )
     }
@@ -264,7 +264,7 @@ private fun AgentTodos(list: String) {
                     doing -> pal.primary
                     else -> pal.line
                 }))
-                Text(line.drop(4), fontSize = 13.sp, color = if (done) pal.onSurfaceVariant else colors.onSurface,
+                Text(line.drop(4), fontSize = 14.sp, color = if (done) pal.onSurfaceVariant else colors.onSurface,
                     fontWeight = if (doing) FontWeight.SemiBold else null, modifier = Modifier.padding(start = 8.dp))
             }
         }
@@ -293,8 +293,8 @@ private fun AgentToolCall(entry: Entry.Used, running: Boolean, children: List<En
                     else -> Icon(Icons.Outlined.Close, null, tint = pal.onSurfaceVariant, modifier = Modifier.size(16.dp))
                 }
             }
-            Text(entry.tool, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = pal.primary, modifier = Modifier.padding(start = 8.dp))
-            Text(diff?.path?.substringAfterLast('/') ?: entry.detail, fontSize = 12.5.sp, fontFamily = FontFamily.Monospace, color = pal.onSurfaceVariant,
+            Text(entry.tool, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = pal.primary, modifier = Modifier.padding(start = 8.dp))
+            Text(diff?.path?.substringAfterLast('/') ?: entry.detail, fontSize = 13.sp, fontFamily = FontFamily.Monospace, color = pal.onSurfaceVariant,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 8.dp))
             if (diff != null) {
                 Text("+${diff.added}", fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = pal.good, modifier = Modifier.padding(start = 8.dp))
@@ -314,7 +314,7 @@ private fun AgentToolCall(entry: Entry.Used, running: Boolean, children: List<En
             for (child in children) AgentToolCall(child, running && child.output == null)
         }
         if (open && diff != null) Column(Modifier.padding(start = 10.dp, end = 10.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (diff.path.contains('/')) Text(diff.path, fontSize = 11.5.sp, fontFamily = FontFamily.Monospace, color = pal.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (diff.path.contains('/')) Text(diff.path, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = pal.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             DiffBox(diff)
             if (entry.failed && !entry.output.isNullOrBlank()) CodeBox(stringResource(R.string.agent_tool_output), entry.output, colors.error)
         } else if (open) Column(Modifier.padding(start = 10.dp, end = 10.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -358,7 +358,7 @@ private fun CodeBox(label: String, text: String, color: Color) {
     val pal = LocalPalette.current
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = pal.onSurfaceVariant,
+            Text(label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = pal.onSurfaceVariant,
                 modifier = Modifier.weight(1f).padding(bottom = 3.dp))
             CopyButton(text, stringResource(R.string.agent_copy))
         }
@@ -387,7 +387,7 @@ internal fun AttachmentChip(path: String, onRemove: (() -> Unit)?) {
             modifier = Modifier.heightIn(min = 40.dp).clip(Shape12).background(pal.surfaceVariant).padding(horizontal = 10.dp, vertical = 8.dp),
         ) {
             Icon(Icons.Outlined.Description, null, tint = pal.onSurfaceVariant, modifier = Modifier.size(18.dp))
-            Text(path.substringAfterLast('/'), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface, maxLines = 1,
+            Text(path.substringAfterLast('/'), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface, maxLines = 1,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 200.dp).padding(start = 6.dp, end = if (onRemove != null) 18.dp else 0.dp))
         }
         if (onRemove != null) Box(

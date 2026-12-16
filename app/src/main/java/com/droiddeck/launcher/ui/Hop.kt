@@ -125,7 +125,7 @@ internal fun HopBackChip(onBack: () -> Unit) {
         color = if (hot) colors.onBackground else colors.onSurfaceVariant,
         modifier = Modifier.heightIn(min = 44.dp).padding(vertical = 6.dp).clip(shape)
             .background(pal.signal.copy(alpha = if (hot) 0.16f else 0.08f))
-            .glideBorder(hot, shape, pal.signal, pal.line2)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onBack)
             .controllerConfirm(onClick = onBack)
             .padding(horizontal = 12.dp, vertical = 6.dp),

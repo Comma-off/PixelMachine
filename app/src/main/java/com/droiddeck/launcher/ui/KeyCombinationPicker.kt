@@ -165,7 +165,7 @@ private fun KeyCell(key: PcKey, selected: Boolean, modifier: Modifier, onClick: 
             Text(
                 label, style = MaterialTheme.typography.labelMedium, maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                fontSize = if (label.length > 4) 10.sp else 12.sp,
+                fontSize = if (label.length > 4) 11.sp else 12.sp,
             )
         }
     }

@@ -83,18 +83,18 @@ internal fun InstallWhereDialog(item: CatalogItem, onDismiss: () -> Unit) {
         Rise(0) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(R.string.stores_install_title, item.title), fontSize = 15.sp, color = colors.onBackground,
+                    stringResource(R.string.stores_install_title, item.title), fontSize = 16.sp, color = colors.onBackground,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                 )
                 Text(
-                    stringResource(R.string.common_cancel), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant,
+                    stringResource(R.string.common_cancel), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant,
                     modifier = Modifier.clip(Shape12).focusGlide().clickable(role = Role.Button, onClick = close).controllerConfirm(onClick = close).padding(horizontal = 10.dp, vertical = 6.dp),
                 )
             }
         }
         if (askLanguage) Rise(1) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.stores_install_language), fontSize = 13.sp, color = colors.onSurfaceVariant)
+                Text(stringResource(R.string.stores_install_language), fontSize = 14.sp, color = colors.onSurfaceVariant)
                 Box(Modifier.weight(1f)) {
                     ValueChip(StoreLanguage.displayName(chosen).ifEmpty { chosen }, menuOpen, modifier = Modifier.fillMaxWidth()) { menuOpen = !menuOpen }
                     AnchoredMenu(menuOpen, { menuOpen = false }, title = stringResource(R.string.stores_install_language), compact = true) { first ->
@@ -159,11 +159,11 @@ internal fun SteamInstallWhereDialog(item: CatalogItem, onDismiss: () -> Unit) {
         Rise(0) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(R.string.stores_install_title, item.title), fontSize = 15.sp, color = colors.onBackground,
+                    stringResource(R.string.stores_install_title, item.title), fontSize = 16.sp, color = colors.onBackground,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                 )
                 Text(
-                    stringResource(R.string.common_cancel), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant,
+                    stringResource(R.string.common_cancel), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant,
                     modifier = Modifier.clip(Shape12).focusGlide().clickable(role = Role.Button, onClick = close).controllerConfirm(onClick = close).padding(horizontal = 10.dp, vertical = 6.dp),
                 )
             }
@@ -196,7 +196,7 @@ internal fun SteamInstallWhereDialog(item: CatalogItem, onDismiss: () -> Unit) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     awaiting.joinToString { it.label.ifBlank { it.host.name } },
-                    fontSize = 13.sp, color = colors.onSurfaceVariant,
+                    fontSize = 14.sp, color = colors.onSurfaceVariant,
                 )
                 Note(stringResource(R.string.steam_install_library_needs_registration))
             }
@@ -213,8 +213,8 @@ private fun TargetRow(label: String, free: String, removable: Boolean, folder: B
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         modifier = modifier.height(IntrinsicSize.Min).focusRequester(focus).clip(Shape12)
-            .background(if (hot) pal.signal.copy(alpha = 0.14f) else colors.surface.copy(alpha = 0.6f))
-            .glideBorder(hot, Shape12, pal.signal, pal.line)
+            .background(if (hot) pal.selected else colors.surfaceVariant)
+            .glideBorder(hot, Shape12, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onPick)
             .controllerConfirm(onClick = onPick)
             .padding(horizontal = 12.dp, vertical = 10.dp),

@@ -82,25 +82,25 @@ internal fun PanelRow(
     ) {
         leading?.invoke()
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold,
+            Text(title, fontSize = 14.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold,
                 color = if (selected) pal.signal else colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (!hint.isNullOrEmpty()) Text(hint, fontSize = 11.sp, lineHeight = 14.sp, color = colors.onSurfaceVariant,
+            if (!hint.isNullOrEmpty()) Text(hint, fontSize = 12.sp, lineHeight = 14.sp, color = colors.onSurfaceVariant,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
         }
         trailing?.invoke()
     }
-    Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    RowGap()
 }
 
 @Composable
 internal fun PanelValue(text: String, color: Color = MaterialTheme.colorScheme.onBackground) {
-    Text(text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = color, maxLines = 1)
+    Text(text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = color, maxLines = 1)
 }
 
 @Composable
 internal fun PanelNote(text: String, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(text, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+        Text(text, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
             modifier = Modifier.padding(24.dp))
     }
 }

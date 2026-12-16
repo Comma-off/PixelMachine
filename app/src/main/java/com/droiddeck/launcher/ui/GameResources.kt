@@ -243,7 +243,7 @@ private fun ResourceLink(link: GameResource) {
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp),
         modifier = Modifier.paneItem("resource:${link.label}").heightIn(min = 34.dp).clip(shape)
             .background(if (hot) pal.signal.copy(alpha = 0.14f) else if (glass) Color.White.copy(alpha = 0.07f) else Color.Transparent)
-            .glideBorder(hot, shape, pal.signal, restColor = if (glass) Color.White.copy(alpha = 0.12f) else Color.Transparent)
+            .glideBorder(hot, shape, pal.signal)
             .semantics { contentDescription = description }
             .hoverable(source).clickable(interactionSource = source, indication = LocalIndication.current, role = Role.Button, onClick = open)
             .controllerConfirm(onClick = open).padding(horizontal = if (glass) 11.dp else 8.dp),

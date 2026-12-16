@@ -489,14 +489,14 @@ internal fun AddonBrowserDialog(targets: List<WowAddons.Target>, initial: WowAdd
                     when {
                         results.loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
                         results.failed != null && notice != null -> {
-                            Text(stringResource(notice!!), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(notice!!), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             BrowseChip(stringResource(R.string.stores_dl_retry), false) { load(0) }
                         }
                         results.failed != null -> {
-                            Text(stringResource(R.string.addons_unreachable, sourceName), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(R.string.addons_unreachable, sourceName), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             BrowseChip(stringResource(R.string.stores_dl_retry), false) { load(if (results.items.isEmpty()) 0 else results.page + 1) }
                         }
-                        results.items.isEmpty() -> Text(stringResource(R.string.addons_none_found), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        results.items.isEmpty() -> Text(stringResource(R.string.addons_none_found), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }

@@ -85,7 +85,7 @@ internal fun TabMenu(
                 .testTag("tab-menu")
                 .semantics { contentDescription = description }
                 .clip(shape).background(if (hot || open) pal.signal.copy(alpha = 0.14f) else colors.surfaceVariant)
-                .glideBorder(hot || open, shape, pal.signal, pal.line2)
+                .glideBorder(hot || open, shape, pal.signal)
                 .hoverable(source)
                 .clickable(role = Role.Button, interactionSource = source, indication = LocalIndication.current, onClick = toggle)
                 .controllerConfirm(onClick = toggle)

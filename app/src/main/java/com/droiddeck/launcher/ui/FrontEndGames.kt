@@ -193,7 +193,7 @@ internal fun PageHeader(title: String, trailing: @Composable RowScope.() -> Unit
         modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
     ) {
         Text(
-            title, fontSize = if (LocalNarrowPane.current) 22.sp else 26.sp, fontWeight = FontWeight.Bold,
+            title, fontSize = if (LocalNarrowPane.current) 28.sp else 32.sp, lineHeight = 40.sp, fontWeight = FontWeight.ExtraBold,
             color = MaterialTheme.colorScheme.onBackground, maxLines = 1,
         )
         trailing()

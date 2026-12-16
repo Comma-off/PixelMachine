@@ -117,7 +117,7 @@ private fun HeroStat(label: String, link: String?, value: @Composable () -> Unit
             Box(contentAlignment = Alignment.Center, modifier = Modifier.height(BadgeHeight)) { value() }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 val tint = Color.White.copy(alpha = if (hot) 1f else 0.78f)
-                Text(label, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = tint, maxLines = 1)
+                Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = tint, maxLines = 1)
                 if (link != null) Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, tint = tint, modifier = Modifier.size(10.dp))
             }
         }
@@ -151,11 +151,11 @@ internal fun StoreGameFacts(developer: String, publisher: String, releaseDate: S
                 if (found != null) LineLink(stringResource(R.string.stores_fact_hltb), found.url) {
                     for ((secs, what) in hltbRuns(found).drop(if (scoresInHero) 1 else 0)) Text(
                         buildAnnotatedString {
-                            withStyle(SpanStyle(color = colors.onBackground, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)) { append(hltbTime(secs)) }
+                            withStyle(SpanStyle(color = colors.onBackground, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)) { append(hltbTime(secs)) }
                             append(" ")
                             append(what)
                         },
-                        fontSize = 13.sp, color = pal.onSurfaceVariant, maxLines = 1,
+                        fontSize = 14.sp, color = pal.onSurfaceVariant, maxLines = 1,
                     )
                 }
                 else Placeholder(160.dp)
@@ -190,7 +190,7 @@ internal fun CapsuleScores(scores: GameScores, modifier: Modifier = Modifier) {
             val found = (lookup as? Lookup.Found)?.value
             val lead = found?.let { hltbRuns(it).firstOrNull() }
             CapsuleStat(lead?.second ?: stringResource(R.string.stores_hltb_main), found?.url) {
-                if (lead != null) Text(hltbTime(lead.first), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
+                if (lead != null) Text(hltbTime(lead.first), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
                 else Placeholder(40.dp)
             }
         }
@@ -209,7 +209,7 @@ private fun CapsuleStat(label: String, link: String?, showLabel: Boolean = true,
         value()
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             val tint = colors.onSurfaceVariant.copy(alpha = if (hot) 1f else 0.85f)
-            if (showLabel) Text(label, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = tint, maxLines = 1)
+            if (showLabel) Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = tint, maxLines = 1)
             if (link != null) Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = if (showLabel) null else label, tint = tint, modifier = Modifier.size(10.dp))
         }
     }
@@ -240,7 +240,7 @@ private fun LineLink(label: String, link: String, content: @Composable () -> Uni
     ) {
         content()
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, maxLines = 1)
+            Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, maxLines = 1)
             Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, tint = pal.signal, modifier = Modifier.size(12.dp))
         }
     }
@@ -292,7 +292,7 @@ internal fun metacriticColour(score: Int): Color = when {
 private fun MetacriticBadge(score: Int, small: Boolean = false) {
     val height = if (small) 24.dp else BadgeHeight
     Box(contentAlignment = Alignment.Center, modifier = Modifier.height(height).widthIn(min = height + 6.dp).clip(RoundedCornerShape(if (small) 6.dp else 8.dp)).background(metacriticColour(score)).padding(horizontal = 6.dp)) {
-        Text("$score", fontSize = if (small) 13.sp else 17.sp, fontWeight = FontWeight.Black, color = Color(0xFF0A0B0D), maxLines = 1)
+        Text("$score", fontSize = if (small) 14.sp else 18.sp, fontWeight = FontWeight.Black, color = Color(0xFF0A0B0D), maxLines = 1)
     }
 }
 
@@ -324,7 +324,7 @@ private fun FactsPreview(theme: String = Themes.GRAPHITE, narrow: Boolean = fals
 }
 
 @Composable
-private fun PreviewCaption(text: String) = Text(text, fontSize = 11.sp, color = LocalPalette.current.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+private fun PreviewCaption(text: String) = Text(text, fontSize = 12.sp, color = LocalPalette.current.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
 
 @Composable
 private fun PreviewHero(title: String, scores: GameScores) {

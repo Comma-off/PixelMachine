@@ -48,7 +48,7 @@ private fun GameJoltReplacedDialog(installed: InstalledStoreGame, update: GameJo
         DialogTitleRow(installed.sidecar.title, close)
         Text(
             stringResource(R.string.stores_itch_update_replaced, update.filename.ifBlank { update.buildId }),
-            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PrimaryButton(stringResource(R.string.common_update)) {

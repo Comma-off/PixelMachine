@@ -111,19 +111,20 @@ internal fun BottomBar(
     val shown = Hops.railPreview ?: selected
     val keys = navigationKeys(s)
     val bounds = remember { androidx.compose.runtime.mutableStateMapOf<String, androidx.compose.ui.geometry.Rect>() }
-    val tint = androidx.compose.runtime.rememberUpdatedState(LocalPalette.current.signal)
+    val tint = androidx.compose.runtime.rememberUpdatedState(LocalPalette.current.selected)
     val content = remember { arrayOfNulls<LayoutCoordinates>(1) }
     val barContext = LocalContext.current
     remember { RailLabels.load(barContext) }
     val iconOnly = !RailLabels.shown
-    Row(modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface), verticalAlignment = Alignment.CenterVertically) {
         BoxWithConstraints(Modifier.weight(1f)) {
             val itemWidth = (maxWidth / keys.size).coerceIn(56.dp, 88.dp)
             Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).onPlaced { content[0] = it }) {
-                if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Horizontal, fill = 0.26f, outline = 0f)
+                if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Horizontal, fill = 1f)
                 Row(Modifier.selectableGroup().padding(vertical = 4.dp), horizontalArrangement = Arrangement.Center) {
-                    NavigationItems(s, shown, compact = true, iconOnly = iconOnly, height = if (iconOnly) 48.dp else 56.dp, width = itemWidth,
-                        place = { key -> Modifier.onGloballyPositioned { item -> content[0]?.let { bounds[key] = it.localBoundingBoxOf(item) }; Hops.railBounds[key] = item.boundsInRoot() } },
+                    NavigationItems(s, shown, compact = true, iconOnly = iconOnly, height = 56.dp, width = itemWidth,
+                        place = { key -> Modifier.onGloballyPositioned { item -> Hops.railBounds[key] = item.boundsInRoot() } },
+                        indicator = { key -> Modifier.onGloballyPositioned { item -> content[0]?.let { bounds[key] = it.localBoundingBoxOf(item) } } },
                         onSelect = onSelect, onFocusSelect = onFocusSelect)
                 }
             }
@@ -148,6 +149,8 @@ internal object RailLabels {
     }
 }
 
+private val RailLabelled = 54.dp
+
 @Composable
 internal fun SideRail(
     s: FrontEndState, selected: String,
@@ -157,33 +160,35 @@ internal fun SideRail(
     val compact = LocalConfiguration.current.screenHeightDp < 420
     val railContext = LocalContext.current
     remember { RailLabels.load(railContext) }
-    val iconOnly = isNarrowScreen() || !RailLabels.shown
+    val labelled = !isNarrowScreen() && RailLabels.shown
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier.width(if (iconOnly) 64.dp else 92.dp).background(colors.background).padding(vertical = if (compact) 8.dp else 12.dp),
+        modifier = modifier.width(if (labelled) 88.dp else 72.dp).background(colors.background).padding(vertical = if (compact) 8.dp else 12.dp),
     ) {
         val count = navigationKeys(s).size
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-        val fit = (maxHeight / count - 4.dp).coerceIn(44.dp, if (iconOnly) 48.dp else if (compact) 52.dp else 60.dp)
+        val each = maxHeight / count - 4.dp
+        val iconOnly = !labelled || each < RailLabelled
+        val fit = each.coerceIn(if (iconOnly) 44.dp else RailLabelled, if (iconOnly) 48.dp else 64.dp)
         val shown = Hops.railPreview ?: selected
         val keys = navigationKeys(s)
         val bounds = remember { androidx.compose.runtime.mutableStateMapOf<String, androidx.compose.ui.geometry.Rect>() }
-        val tint = androidx.compose.runtime.rememberUpdatedState(LocalPalette.current.signal)
+        val tint = androidx.compose.runtime.rememberUpdatedState(LocalPalette.current.selected)
         val content = remember { arrayOfNulls<LayoutCoordinates>(1) }
         Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).onPlaced { content[0] = it }) {
-        if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Vertical, fill = 0.26f, outline = 0f)
+        if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Vertical, fill = 1f)
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp),
             modifier = Modifier.fillMaxWidth().selectableGroup(),
         ) {
             val place: (String) -> Modifier = { key ->
-                Modifier.onGloballyPositioned { item ->
-                    content[0]?.let { bounds[key] = it.localBoundingBoxOf(item) }
-                    Hops.railBounds[key] = item.boundsInRoot()
-                }
+                Modifier.onGloballyPositioned { item -> Hops.railBounds[key] = item.boundsInRoot() }
             }
-            NavigationItems(s, shown, compact, iconOnly, fit, if (iconOnly) 52.dp else 80.dp, place, onSelect, onFocusSelect)
+            val indicator: (String) -> Modifier = { key ->
+                Modifier.onGloballyPositioned { item -> content[0]?.let { bounds[key] = it.localBoundingBoxOf(item) } }
+            }
+            NavigationItems(s, shown, compact, iconOnly, fit, if (labelled) 80.dp else 60.dp, place, indicator, onSelect, onFocusSelect)
         }
         }
         }
@@ -193,7 +198,7 @@ internal fun SideRail(
             s.running != null,
             enter = expandVertically(Motion.sp(0.75f)) + fadeIn(Motion.tw(300)),
             exit = shrinkVertically(Motion.tw(220)) + fadeOut(Motion.tw(180)),
-        ) { ResumeRailItem(lastRunning, compact, iconOnly, onResume = a.onResume) }
+        ) { ResumeRailItem(lastRunning, compact, !labelled, onResume = a.onResume) }
     }
 }
 
@@ -243,7 +248,7 @@ internal fun railCount(s: FrontEndState, key: String): Int = when (key) {
 @Composable
 private fun NavigationItems(
     s: FrontEndState, shown: String, compact: Boolean, iconOnly: Boolean, height: Dp, width: Dp,
-    place: (String) -> Modifier, onSelect: (String) -> Unit, onFocusSelect: (String) -> Unit,
+    place: (String) -> Modifier, indicator: (String) -> Modifier, onSelect: (String) -> Unit, onFocusSelect: (String) -> Unit,
 ) {
     val setupNeedsAttention = setupNeedsAttention(s)
     val downloadsAt = if ("downloads" in NavTabs.more(s)) NavTabs.MORE else "downloads"
@@ -255,6 +260,7 @@ private fun NavigationItems(
                 badge = railBadge(s, key, setupNeedsAttention),
                 count = railCount(s, key),
                 place = { k -> if (k == downloadsAt) place(k).onGloballyPositioned { StoresMotion.downloadsChip = it.boundsInRoot() } else place(k) },
+                indicator = indicator(key),
                 onFocus = { onFocusSelect(key) }) { onSelect(key) }
         }
     }
@@ -267,6 +273,7 @@ private fun RailItem(
     badge: Boolean = false,
     count: Int = 0,
     place: (String) -> Modifier = { Modifier },
+    indicator: Modifier = Modifier,
     onFocus: () -> Unit = {}, onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -284,14 +291,15 @@ private fun RailItem(
         else if (frontFocus.focusedRail == key) frontFocus.focusedRail = null
     }
     val fg by animateColorAsState(
-        if (current) pal.signal else if (focused || hovered) colors.onBackground else colors.onSurfaceVariant,
+        if (current || focused || hovered) colors.onBackground else colors.onSurfaceVariant,
         Motion.tw(220), label = "railFg",
     )
     val fill by animateColorAsState(
-        if (current) Color.Transparent else if (focused || hovered) Color.White.copy(alpha = 0.05f) else Color.Transparent,
+        if (current) Color.Transparent else if (focused || hovered) colors.onBackground.copy(alpha = 0.08f) else Color.Transparent,
         Motion.tw(220), label = "railFill",
     )
     val scale by animateFloatAsState(if (pressed) 0.95f else 1f, Motion.sp(0.5f, Spring.StiffnessMedium), label = "railScale")
+    val itemShape = if (iconOnly) CircleShape else Shape14
     val bringIntoView = remember { BringIntoViewRequester() }
     LaunchedEffect(current) { if (current) bringIntoView.bringIntoView() }
     Box(
@@ -304,28 +312,25 @@ private fun RailItem(
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .size(width = width, height = height)
             .bringIntoViewRequester(bringIntoView)
-            .clip(CircleShape)
-            .background(fill)
-            .glideBorder(focused, CircleShape, pal.signal)
+            .clip(itemShape)
+            .glideBorder(focused, itemShape, pal.signal)
             .hoverable(src)
             .selectable(selected = current, interactionSource = src, indication = LocalIndication.current, role = Role.Tab, onClick = onClick)
             .then(if (iconOnly) Modifier.semantics { contentDescription = label } else Modifier),
     ) {
-        if (iconOnly) androidx.compose.animation.Crossfade(icon, animationSpec = Motion.tw(220), label = "railIcon") { Icon(it, contentDescription = null, tint = fg, modifier = Modifier.size(22.dp)) }
-        else Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            androidx.compose.animation.Crossfade(icon, animationSpec = Motion.tw(220), label = "railIcon") { Icon(it, contentDescription = null, tint = fg, modifier = Modifier.size(if (height < 56.dp) 20.dp else 22.dp)) }
-            FitText(label, maxSize = 12.sp, modifier = Modifier.padding(horizontal = 4.dp), fontWeight = FontWeight.SemiBold, color = fg)
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Box(indicator.size(width = 56.dp, height = if (iconOnly) 40.dp else 32.dp).clip(CircleShape).background(fill), contentAlignment = Alignment.Center) {
+                androidx.compose.animation.Crossfade(icon, animationSpec = Motion.tw(220), label = "railIcon") { Icon(it, contentDescription = null, tint = fg, modifier = Modifier.size(24.dp)) }
+                if (badge) Box(Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 12.dp).size(8.dp).clip(CircleShape).background(pal.warning))
+                if (count > 0) Text(
+                    if (count > 9) "9+" else count.toString(),
+                    fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold, color = pal.onSignal, maxLines = 1,
+                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 1.dp, end = 5.dp)
+                        .landingPop().clip(CircleShape).background(pal.signal).padding(horizontal = 5.dp, vertical = 1.dp),
+                )
+            }
+            if (!iconOnly) FitText(label, maxSize = 12.sp, modifier = Modifier.padding(horizontal = 2.dp), fontWeight = if (current) FontWeight.Bold else FontWeight.Medium, color = fg)
         }
-        if (badge) Box(
-            modifier = Modifier.align(Alignment.TopEnd).padding(top = if (iconOnly) 7.dp else 8.dp, end = if (iconOnly) 9.dp else 18.dp)
-                .size(8.dp).clip(CircleShape).background(pal.warning),
-        )
-        if (count > 0) Text(
-            if (count > 9) "9+" else count.toString(),
-            fontSize = 10.sp, fontWeight = FontWeight.Bold, color = pal.onSignal, maxLines = 1,
-            modifier = Modifier.align(Alignment.TopEnd).padding(top = if (iconOnly) 4.dp else 6.dp, end = if (iconOnly) 5.dp else 12.dp)
-                .landingPop().clip(RoundedCornerShape(12.dp)).background(pal.signal).padding(horizontal = 5.dp, vertical = 1.dp),
-        )
     }
 }
 

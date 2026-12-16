@@ -126,7 +126,7 @@ internal fun DrawerSection(
                         color = if (open) colors.onBackground else colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false))
                     if (tag != null) Text(
-                        tag, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, maxLines = 1,
+                        tag, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, maxLines = 1,
                         modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(pal.signal.copy(alpha = 0.14f))
                             .padding(horizontal = 6.dp, vertical = 2.dp),
                     )

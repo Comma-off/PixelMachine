@@ -193,7 +193,7 @@ private fun FlathubHero(s: FrontEndState, ring: Int) {
                             fontWeight = FontWeight.Black, color = colors.onBackground,
                         )
                     }
-                    Rise(3) { Text(stringResource(R.string.flathub_line), fontSize = 15.sp, color = colors.onSurfaceVariant) }
+                    Rise(3) { Text(stringResource(R.string.flathub_line), fontSize = 16.sp, color = colors.onSurfaceVariant) }
                     Spacer(Modifier.height(8.dp))
                     Rise(4) { SetupButton(s, busy, full, ring) { StoreState.setup(ctx) } }
                 }
@@ -390,18 +390,18 @@ private fun FlathubChips(mode: String, modes: List<String>, installed: Int, upda
                             .heightIn(min = 44.dp).clip(shape)
                             .background(if (under) Color.Transparent else colors.surface)
                             .shownFill(on, pal.signal)
-                            .glideBorder(hot, shape, pal.signal, if (under) Color.Transparent else pal.line)
+                            .glideBorder(hot, shape, pal.signal)
                             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Tab) { onPick(m) }
                             .controllerConfirm { onPick(m) }
                             .padding(horizontal = 12.dp, vertical = 8.dp),
                     ) {
                         Text(
                             stringResource(when (m) { MODE_DISCOVER -> R.string.store_tab_discover; MODE_INSTALLED -> R.string.store_tab_installed; else -> R.string.store_updates }),
-                            fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (on || hot) colors.onBackground else colors.onSurfaceVariant, maxLines = 1,
+                            fontSize = 14.sp, fontWeight = FontWeight.Bold, color = if (on || hot) colors.onBackground else colors.onSurfaceVariant, maxLines = 1,
                         )
                         val count = when (m) { MODE_INSTALLED -> installed; MODE_UPDATES -> updates; else -> -1 }
                         if (count >= 0) Text(
-                            count.toString(), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = pal.onSignal, maxLines = 1,
+                            count.toString(), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = pal.onSignal, maxLines = 1,
                             modifier = Modifier.then(if (m == MODE_INSTALLED) Modifier.landingPop(FlathubMotion.landed) else Modifier)
                                 .clip(RoundedCornerShape(12.dp)).background(pal.signal).padding(horizontal = 6.dp, vertical = 1.dp),
                         )
@@ -491,7 +491,7 @@ private fun Shelf(title: String, apps: List<CardApp>?, first: Boolean, cards: Ha
     val colors = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth()) {
         Text(title, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, modifier = Modifier.padding(top = 14.dp, bottom = 6.dp))
-        if (apps == null) Text(stringResource(R.string.store_section_loading), fontSize = 13.sp, color = colors.onSurfaceVariant)
+        if (apps == null) Text(stringResource(R.string.store_section_loading), fontSize = 14.sp, color = colors.onSurfaceVariant)
         else if (apps.isNotEmpty()) BoxWithConstraints(Modifier.fillMaxWidth()) {
             val size = cardSize(maxWidth)
             val shelf = rememberScrollState()
@@ -534,7 +534,7 @@ private fun AppCard(app: CardApp, size: Dp, first: Boolean, cards: HashMap<Strin
         Modifier.width(size).paneItem("tile:store:${app.id}").then(if (first) Modifier.firstTile() else Modifier)
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .clip(shape).background(colors.surface).then(if (hot) Modifier.background(pal.signal.copy(alpha = 0.10f)) else Modifier)
-            .glideBorder(hot, shape, pal.signal, pal.line)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick)
             .semantics { contentDescription = app.name },
@@ -565,7 +565,7 @@ private fun AppCard(app: CardApp, size: Dp, first: Boolean, cards: HashMap<Strin
                             installed -> "✓"
                             else -> stringResource(R.string.comp_get)
                         },
-                        fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1,
+                        fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1,
                         color = if (installed && !update) FlathubInk else pal.onSignal,
                         modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(if (installed && !update) pal.good else pal.signal)
                             .padding(horizontal = 8.dp, vertical = 2.dp),
@@ -576,7 +576,7 @@ private fun AppCard(app: CardApp, size: Dp, first: Boolean, cards: HashMap<Strin
         Column(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 10.dp)) {
             Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    app.name, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold, lineHeight = 17.sp, color = colors.onBackground,
+                    app.name, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, lineHeight = 17.sp, color = colors.onBackground,
                     maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
                 )
                 if (app.verified) Icon(Icons.Outlined.Verified, stringResource(R.string.store_verified), tint = pal.signal, modifier = Modifier.padding(top = 2.dp).size(13.dp))
@@ -682,8 +682,8 @@ private fun AppDetail(s: FrontEndState, a: FrontEndActions, id: String, onBack: 
                 d.homepage?.let { stringResource(R.string.store_website) to it },
             ).forEach { (k, v) ->
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(k, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.width(110.dp))
-                    Text(v, fontSize = 13.sp, color = colors.onBackground, modifier = Modifier.weight(1f))
+                    Text(k, fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.width(110.dp))
+                    Text(v, fontSize = 14.sp, color = colors.onBackground, modifier = Modifier.weight(1f))
                 }
             }
         }
@@ -701,10 +701,10 @@ private fun RemoveButton(id: String, name: String, enabled: Boolean) {
             val from = at ?: return@SecondaryButton
             Steps.ask(StepAsk(
                 anchor = from, side = StepSide.Right, accent = colors.error, pillCorner = 12.dp, items = 3,
-                handle = { Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.error, maxLines = 1) },
+                handle = { Text(label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.error, maxLines = 1) },
             ) {
                 StepTitle(ctx.getString(R.string.flathub_remove_title, name))
-                Text(ctx.getString(R.string.flathub_remove_note), fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
+                Text(ctx.getString(R.string.flathub_remove_note), fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.stepItem(2)) {
                     StepChoice(ctx.getString(R.string.flathub_keep), enabled = open, modifier = Modifier.focusRequester(first)) { Steps.fold() }
                     StepChoice(label, danger = true, enabled = open) { Steps.fold(); StoreState.uninstall(ctx, id, name) }
@@ -750,7 +750,7 @@ private fun PillButton(label: String, selected: Boolean, onClick: () -> Unit) {
         color = if (selected) pal.onSignal else if (hot) colors.onBackground else colors.onSurfaceVariant,
         modifier = Modifier.paneItem("pill:$label").heightIn(min = 44.dp).padding(vertical = 6.dp).clip(shape)
             .background(if (selected) pal.signal else if (hot) pal.signal.copy(alpha = 0.16f) else colors.surfaceVariant)
-            .glideBorder(hot, shape, pal.signal, pal.line)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 7.dp),

@@ -95,7 +95,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -1131,7 +1131,7 @@ internal fun GameZoomRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+            Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
             Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
                 color = colors.onSurface, modifier = Modifier.testTag("game-zoom-value"))
         }
@@ -1158,7 +1158,7 @@ internal fun GameZoomRow(
                 },
         )
     }
-    Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    RowGap()
 }
 
 @Composable
@@ -1328,7 +1328,7 @@ private fun DrawerActionButton(text: String, icon: androidx.compose.ui.graphics.
             .controllerConfirm(onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp),
     ) {
         Icon(icon, contentDescription = null, tint = colors.onBackground, modifier = Modifier.size(22.dp))
-        Text(text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+        Text(text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
     }
 }
 
@@ -1338,15 +1338,14 @@ internal fun DrawerOutlineButton(text: String, modifier: Modifier = Modifier, pr
     val pal = LocalPalette.current
     val source = remember { MutableInteractionSource() }
     val hot = source.collectIsFocusedAsState().value || source.collectIsHoveredAsState().value
-    OutlinedButton(
+    FilledTonalButton(
         onClick = onClick,
         interactionSource = source,
         modifier = modifier.controllerConfirm(onClick = onClick).focusGlide(RoundedCornerShape(20.dp)),
         shape = RoundedCornerShape(20.dp),
         contentPadding = PaddingValues(horizontal = 12.dp),
-        border = BorderStroke(1.dp, colors.outline),
-        colors = ButtonDefaults.outlinedButtonColors(containerColor = if (hot) pal.signal.copy(alpha = 0.16f) else Color.Transparent),
-    ) { ProgressLabel({ m -> Text(text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = m) }, progress, fontSize = 13.sp) }
+        colors = ButtonDefaults.filledTonalButtonColors(containerColor = if (hot) pal.selected else colors.surfaceVariant, contentColor = colors.onSurface),
+    ) { ProgressLabel({ m -> Text(text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = m) }, progress, fontSize = 14.sp) }
 }
 
 @Composable
@@ -1354,13 +1353,13 @@ private fun StopSessionButton(modifier: Modifier = Modifier, onClick: () -> Unit
     val colors = MaterialTheme.colorScheme
     val src = remember { MutableInteractionSource() }
     val hot = src.collectIsFocusedAsState().value || src.collectIsHoveredAsState().value
-    val fill by animateColorAsState(if (hot) colors.error.copy(alpha = 0.18f) else Color.Transparent, Motion.tw(220), label = "dangerFill")
+    val fill by animateColorAsState(if (hot) colors.error.copy(alpha = 0.4f) else colors.errorContainer, Motion.tw(220), label = "dangerFill")
     val shape = androidx.compose.foundation.shape.CircleShape
     val stopDescription = stringResource(R.string.stop_session)
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
         modifier = modifier.size(44.dp).semantics { contentDescription = stopDescription }.testTag("drawer-stop")
-            .clip(shape).background(fill).glideBorder(hot, shape, colors.error.copy(alpha = 0.9f), colors.error.copy(alpha = 0.55f))
+            .clip(shape).background(fill).glideBorder(hot, shape, colors.error)
             .hoverable(src).clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = src, indication = LocalIndication.current, onClick = onClick)
             .controllerConfirm(onClick = onClick),
     ) {
@@ -1395,7 +1394,7 @@ private fun DrawerBumper(label: String, description: String, modifier: Modifier 
     ) {
         Text(
             label, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = if (hot) colors.onBackground else colors.onSurfaceVariant,
-            modifier = Modifier.clip(cap).background(colors.surfaceVariant).border(1.dp, pal.line2, cap).padding(horizontal = 6.dp, vertical = 3.dp),
+            modifier = Modifier.clip(cap).background(colors.surfaceVariant).padding(horizontal = 6.dp, vertical = 3.dp),
         )
     }
 }
@@ -1410,9 +1409,9 @@ private fun DrawerPageTabs(page: SessionDrawerPage, pages: List<SessionDrawerPag
     val motion = Motion.tw<Float>(340, easing = FastOutSlowInEasing)
     androidx.compose.foundation.layout.BoxWithConstraints(
         contentAlignment = Alignment.Center,
-        modifier = modifier.height(if (compact) 44.dp else 64.dp).clipToBounds().selectableGroup(),
+        modifier = modifier.height(if (compact) 48.dp else 64.dp).clip(androidx.compose.foundation.shape.CircleShape).background(colors.surface).padding(horizontal = 6.dp).selectableGroup(),
     ) {
-        val tab = if (compact) 36f else 44f
+        val tab = if (compact) 40f else 44f
         val scrolling = maxWidth < (tab + (count - 1) * 24f).dp
         val scroll = rememberScrollState()
         val density = LocalDensity.current.density
@@ -1431,7 +1430,7 @@ private fun DrawerPageTabs(page: SessionDrawerPage, pages: List<SessionDrawerPag
                 val alpha by animateFloatAsState(if (selected || scrolling) 1f else DRAWER_TAB_SIDE_ALPHA, motion, label = "tabAlpha")
                 val glow by animateFloatAsState(if (selected) 1f else 0f, motion, label = "tabGlow")
                 val pageDescription = stringResource(R.string.drawer_page_desc, stringResource(item.title))
-                val tint by animateColorAsState(if (selected) colors.onBackground else colors.onSurfaceVariant, Motion.tw(340, easing = FastOutSlowInEasing), label = "tabTint")
+                val tint by animateColorAsState(if (selected) pal.onSignal else colors.onSurfaceVariant, Motion.tw(340, easing = FastOutSlowInEasing), label = "tabTint")
                 val select = { onSelect(item) }
                 Box(
                     contentAlignment = Alignment.Center,
@@ -1440,11 +1439,7 @@ private fun DrawerPageTabs(page: SessionDrawerPage, pages: List<SessionDrawerPag
                         .size(tab.dp)
                         .graphicsLayer { scaleX = scale; scaleY = scale; this.alpha = alpha }
                         .clip(RoundedCornerShape(24.dp))
-                        .background(
-                            Brush.radialGradient(
-                                listOf(pal.signal.copy(alpha = 0.34f * glow), pal.signal.copy(alpha = 0.10f * glow), Color.Transparent),
-                            ),
-                        )
+                        .background(pal.signal.copy(alpha = glow))
                         .glideBorder(focused, RoundedCornerShape(24.dp), colors.onBackground)
                         .semantics { contentDescription = pageDescription }
                         .testTag("drawer-tab-${item.name.lowercase()}")
@@ -1495,9 +1490,9 @@ private fun DrawerMoreBack(title: String, modifier: Modifier, parent: String = s
             .padding(horizontal = 8.dp),
     ) {
         Icon(Icons.AutoMirrored.Outlined.ArrowBack, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(22.dp))
-        Text(parent, fontSize = 13.sp, color = colors.onSurfaceVariant)
-        Text("·", fontSize = 13.sp, color = colors.onSurfaceVariant)
-        Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1)
+        Text(parent, fontSize = 14.sp, color = colors.onSurfaceVariant)
+        Text("·", fontSize = 14.sp, color = colors.onSurfaceVariant)
+        Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1)
     }
 }
 
@@ -1602,7 +1597,7 @@ private fun DrawerMorePage(host: MenuHost, pages: List<SessionDrawerPage>, a: Dr
     // The list of pages is the page itself, so it never folds.
     CompositionLocalProvider(LocalDrawerSections provides null) { SettingsGroup(stringResource(R.string.drawer_page_more)) {
         if (pages.isEmpty()) Text(
-            stringResource(R.string.drawer_more_empty), fontSize = 13.sp, color = colors.onSurfaceVariant,
+            stringResource(R.string.drawer_more_empty), fontSize = 14.sp, color = colors.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
         )
         for (item in pages) {
@@ -1623,9 +1618,9 @@ private fun DrawerMorePage(host: MenuHost, pages: List<SessionDrawerPage>, a: Dr
                     .padding(horizontal = 14.dp),
             ) {
                 Icon(item.icon, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(22.dp))
-                Text(stringResource(item.title), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, modifier = Modifier.weight(1f))
+                Text(stringResource(item.title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, modifier = Modifier.weight(1f))
                 if (item == SessionDrawerPage.ACHIEVEMENTS) a.achievementsProgress?.takeIf { it.second > 0 }?.let { (done, total) ->
-                    Text(stringResource(R.string.achievements_count_short, done, total), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = pal.signal)
+                    Text(stringResource(R.string.achievements_count_short, done, total), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = pal.signal)
                 }
             }
         }
@@ -2214,7 +2209,7 @@ private fun SelectedGameProfileGroup(host: MenuHost, a: DrawerActions, track: (S
                         R.string.drawer_profile_refresh_failed_initial
                     },
                 ),
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 color = colors.error,
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
             )
@@ -2223,7 +2218,7 @@ private fun SelectedGameProfileGroup(host: MenuHost, a: DrawerActions, track: (S
         if (profile == null) {
             if (!a.gameProfileRefreshFailed) Text(
                 stringResource(R.string.drawer_selected_profile_none),
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 color = colors.onSurfaceVariant,
                 modifier = Modifier.padding(14.dp),
             )
@@ -2333,7 +2328,7 @@ private fun ComponentsDrawerPage(host: MenuHost, a: DrawerActions, track: (Strin
     val snap = a.components
     if (snap == null) {
         SettingsGroup(stringResource(R.string.drawer_page_components), key = "game-components") {
-            Text(stringResource(R.string.comp_reading), fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(14.dp))
+            Text(stringResource(R.string.comp_reading), fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(14.dp))
         }
         return
     }
@@ -2345,7 +2340,7 @@ private fun ComponentsDrawerPage(host: MenuHost, a: DrawerActions, track: (Strin
             SettingsGroup(stringResource(R.string.drawer_page_components), key = "game-components") {
                 Text(
                     stringResource(R.string.comp_reading),
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     color = colors.onSurfaceVariant,
                     modifier = Modifier.padding(14.dp),
                 )
@@ -2411,10 +2406,10 @@ private fun ComponentsDrawerPage(host: MenuHost, a: DrawerActions, track: (Strin
                 .padding(horizontal = 14.dp, vertical = 11.dp),
         ) {
             if (running.isEmpty()) {
-                Text(stringResource(R.string.drawer_no_game), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+                Text(stringResource(R.string.drawer_no_game), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
                 Text(stringResource(R.string.comp_applies_long), fontSize = 12.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
             } else for (r in running) {
-                Text(r.proton.name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(r.proton.name, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 for (comp in ComponentsManager.COMPONENTS) {
                     Row(modifier = Modifier.fillMaxWidth().padding(top = 3.dp)) {
                         Text(ComponentsManager.LABEL.getValue(comp), fontSize = 12.sp, color = colors.onSurfaceVariant, modifier = Modifier.width(96.dp))
@@ -2430,7 +2425,7 @@ private fun ComponentsDrawerPage(host: MenuHost, a: DrawerActions, track: (Strin
     }
     if (view == null) {
         SettingsGroup(stringResource(R.string.drawer_page_components), key = "game-components") {
-            Text(stringResource(R.string.drawer_no_proton), fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(14.dp))
+            Text(stringResource(R.string.drawer_no_proton), fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(14.dp))
         }
         return
     }
@@ -2513,7 +2508,7 @@ internal fun ComponentDownloadsDrawerGroup(
             val items = catalog.filter { it.comp == comp }
             val open = host.open == key
             Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)) {
-                Text(ComponentsManager.LABEL.getValue(comp), fontSize = 15.sp,
+                Text(ComponentsManager.LABEL.getValue(comp), fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold, color = colors.onBackground)
                 Box(Modifier.fillMaxWidth().padding(top = 6.dp)) {
                     ValueChip(stringResource(R.string.drawer_component_choose_download), open,
@@ -2594,7 +2589,7 @@ private fun <T> DrawerStackedChoice(
             .background(if (open) pal.signal.copy(alpha = 0.10f) else Color.Transparent)
             .padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
-        Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+        Text(label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
         Box(modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
             ValueChip(valueLabel ?: options.firstOrNull { it.first == selected }?.second ?: "-", open, enabled = enabled, modifier = chipModifier.fillMaxWidth()) {
                 host.open = if (open) null else key
@@ -2610,16 +2605,16 @@ private fun <T> DrawerStackedChoice(
         }
         if (hint != null) Text(hint, fontSize = 12.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 5.dp))
     }
-    Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    RowGap()
 }
 
 private const val DRAWER_TAB_SPACING_DP = 48f
 
-private const val DRAWER_TAB_LEAN_DP = 8f
+private const val DRAWER_TAB_LEAN_DP = 0f
 
-private const val DRAWER_TAB_SIDE_SCALE = 0.8f
+private const val DRAWER_TAB_SIDE_SCALE = 1f
 
-private const val DRAWER_TAB_SIDE_ALPHA = 0.8f
+private const val DRAWER_TAB_SIDE_ALPHA = 1f
 
 private val StepPull = 6.dp
 private val StepBoxCorner = 16.dp

@@ -154,14 +154,14 @@ internal fun AgentSetupView(modifier: Modifier, firstControl: Modifier = Modifie
                 }
                 if (showKey) {
                     KeyPanel(harness) { keyOpen = false }
-                    if (index < steps.lastIndex) Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+                    if (index < steps.lastIndex) RowGap()
                 }
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp)) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.agent_drawer_inline), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
-                Text(stringResource(R.string.agent_drawer_inline_hint), fontSize = 12.5.sp, color = pal.onSurfaceVariant)
+                Text(stringResource(R.string.agent_drawer_inline), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+                Text(stringResource(R.string.agent_drawer_inline_hint), fontSize = 13.sp, color = pal.onSurfaceVariant)
             }
             ToggleSwitch(AgentDrawerLayout.inline, label = stringResource(R.string.agent_drawer_inline), modifier = Modifier.testTag("setting-agent-drawer-inline")) {
                 AgentDrawerLayout.set(context, it)
@@ -237,13 +237,13 @@ private fun StorageCard() {
     Column(Modifier.fillMaxWidth().clip(Shape14).background(colors.surface)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 14.dp, vertical = 10.dp)) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.agent_storage_title), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
-                Text(Formatter.formatShortFileSize(context, total), fontSize = 13.sp, color = pal.onSurfaceVariant)
+                Text(stringResource(R.string.agent_storage_title), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+                Text(Formatter.formatShortFileSize(context, total), fontSize = 14.sp, color = pal.onSurfaceVariant)
             }
             SecondaryButton(stringResource(if (open) R.string.common_hide else R.string.setup_details), compact = true) { open = !open }
         }
         if (open) items.forEachIndexed { index, item ->
-            if (index == 0) Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+            if (index == 0) RowGap()
             var armed by remember(item) { mutableStateOf(false) }
             val busy = AgentStorage.removing[item] == true
             Row(
@@ -251,10 +251,10 @@ private fun StorageCard() {
                 modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 14.dp, vertical = 10.dp),
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(agentStorageTitle(item)), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
+                    Text(stringResource(agentStorageTitle(item)), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
                     Text(
                         if (armed) stringResource(agentStorageWarning(item)) else Formatter.formatShortFileSize(context, AgentStorage.sizes[item] ?: 0L),
-                        fontSize = 13.sp, color = if (armed) AttentionAmber else pal.onSurfaceVariant,
+                        fontSize = 14.sp, color = if (armed) AttentionAmber else pal.onSurfaceVariant,
                     )
                 }
                 SecondaryButton(
@@ -267,7 +267,7 @@ private fun StorageCard() {
                     } else armed = true
                 }
             }
-            if (index < items.lastIndex) Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+            if (index < items.lastIndex) RowGap()
         }
     }
 }

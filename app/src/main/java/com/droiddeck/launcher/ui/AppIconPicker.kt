@@ -127,7 +127,7 @@ internal fun AppIconPicker(app: HomeApp.LaunchableApp, padH: androidx.compose.ui
                 lead = {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         BackLink(stringResource(R.string.rail_apps), compact = true, onClick = close)
-                        Text(title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(title, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 },
                 inlineWhenStacked = true,

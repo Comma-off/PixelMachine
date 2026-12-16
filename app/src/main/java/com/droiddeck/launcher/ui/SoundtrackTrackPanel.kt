@@ -203,7 +203,7 @@ internal fun TrackPanel(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(R.string.soundtracks_selected, picked.size), fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(horizontal = 6.dp))
+            Text(stringResource(R.string.soundtracks_selected, picked.size), fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(horizontal = 6.dp))
             TextButton(onClick = { picked = rowIds.toSet() }, modifier = Modifier.focusGlide(CircleShape).testTag("tracks-select-all")) {
                 Text(stringResource(R.string.soundtracks_select_all))
             }
@@ -233,7 +233,7 @@ internal fun TrackPanel(
         }
         if (display.isEmpty()) Text(
             stringResource(if (album.tracks.isEmpty()) R.string.soundtracks_no_tracks else R.string.stores_nothing_matches),
-            fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp),
+            fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp),
         )
         else LazyColumn(
             state = state,
@@ -242,7 +242,7 @@ internal fun TrackPanel(
             items(display, key = { if (it is SoundRow.Item) it.track.id else "disc-${(it as SoundRow.Disc).number}" }) { row ->
                 when (row) {
                     is SoundRow.Disc -> Text(
-                        stringResource(R.string.soundtracks_disc, row.label), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colors.onBackground,
+                        stringResource(R.string.soundtracks_disc, row.label), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.onBackground,
                         modifier = Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.12f)).padding(horizontal = 12.dp, vertical = 8.dp),
                     )
                     is SoundRow.Item -> {
@@ -366,14 +366,14 @@ private fun TrackRow(
                     tint = if (selected) pal.signal else colors.onSurfaceVariant, modifier = Modifier.size(20.dp),
                 )
                 current && SoundtrackController.playing -> Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
-                else -> Text("$number.", fontSize = 13.sp, color = if (current) pal.signal else colors.onSurfaceVariant, maxLines = 1)
+                else -> Text("$number.", fontSize = 14.sp, color = if (current) pal.signal else colors.onSurfaceVariant, maxLines = 1)
             }
         }
         Text(
             track.title, fontSize = 14.sp, color = tint, fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
         )
-        if (track.durationMs > 0) Text(Soundtrack.formatLength(track.durationMs), fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1)
+        if (track.durationMs > 0) Text(Soundtrack.formatLength(track.durationMs), fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1)
     }
 }
 

@@ -170,12 +170,12 @@ private fun SoundtrackPlayer(
                 if (artist.isNotBlank()) Text(artist, fontSize = 14.sp, color = colors.onBackground.copy(alpha = 0.8f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (album != null && album.tracks.isNotEmpty()) {
                     Text(
-                        stringResource(R.string.soundtracks_total_length), fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                        stringResource(R.string.soundtracks_total_length), fontSize = 12.sp, fontWeight = FontWeight.Bold,
                         color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp),
                     )
                     Text(
                         stringResource(R.string.soundtracks_length_value, album.tracks.size, Soundtrack.formatLength(album.totalMs)),
-                        fontSize = 13.sp, color = colors.onBackground,
+                        fontSize = 14.sp, color = colors.onBackground,
                     )
                 }
             }
@@ -264,9 +264,9 @@ private fun Seek(target: PlayTarget, album: Soundtrack.Album?) {
             modifier = Modifier.fillMaxWidth().testTag("soundtrack-seek"),
         )
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
-            Text(Soundtrack.formatLength(position.toLong()), fontSize = 11.sp, color = colors.onSurfaceVariant)
+            Text(Soundtrack.formatLength(position.toLong()), fontSize = 12.sp, color = colors.onSurfaceVariant)
             Spacer(Modifier.weight(1f))
-            Text(Soundtrack.formatLength(duration), fontSize = 11.sp, color = colors.onSurfaceVariant)
+            Text(Soundtrack.formatLength(duration), fontSize = 12.sp, color = colors.onSurfaceVariant)
         }
     }
 }
@@ -306,7 +306,7 @@ private fun TransportButton(
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier.paneItem(id).testTag(id).size(size).clip(CircleShape).background(fill)
-            .glideBorder(hot, CircleShape, pal.signal, if (big) Color.Transparent else Color.Transparent)
+            .glideBorder(hot, CircleShape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, enabled = enabled, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick)
             .semantics { contentDescription = label },
@@ -336,7 +336,7 @@ private fun SeeMoreButton(label: String, id: String, danger: Boolean = false, mo
         contentAlignment = Alignment.Center,
         modifier = modifier.fillMaxWidth().paneItem(id).testTag(id).heightIn(min = 44.dp).clip(shape)
             .background(if (hot) accent.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.09f))
-            .glideBorder(hot, shape, accent, Color.White.copy(alpha = 0.10f))
+            .glideBorder(hot, shape, accent)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 10.dp),

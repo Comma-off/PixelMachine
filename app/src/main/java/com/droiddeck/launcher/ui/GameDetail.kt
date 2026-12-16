@@ -291,7 +291,7 @@ internal fun GameDetail(
                     GameTitle(title, game?.logo ?: item?.logoUrl, if (narrow) 30.sp else 40.sp)
                     GameStatusLine(source, game, item, installed, download?.location ?: failed?.location)
                     if (!failed?.error.isNullOrBlank()) Text(
-                        failed!!.error!!, fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium,
+                        failed!!.error!!, fontSize = 14.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.error, maxLines = 3, overflow = TextOverflow.Ellipsis,
                     )
                     Spacer(Modifier.height(2.dp))
@@ -361,7 +361,7 @@ internal fun SourceBadge(source: String) {
         modifier = Modifier.glass(CircleShape, 0.06f).padding(horizontal = 10.dp, vertical = 4.dp),
     ) {
         Box(Modifier.size(8.dp).clip(CircleShape).background(c.dot))
-        Text(sourceLabel(source), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
+        Text(sourceLabel(source), fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
     }
 }
 
@@ -403,7 +403,7 @@ private fun StatusChip(text: String, icon: androidx.compose.ui.graphics.vector.I
         modifier = Modifier.glass(CircleShape, 0.06f).padding(horizontal = 10.dp, vertical = 4.dp),
     ) {
         if (icon != null) Icon(icon, contentDescription = null, tint = tint ?: colors.onBackground.copy(alpha = 0.85f), modifier = Modifier.size(13.dp))
-        Text(text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground.copy(alpha = 0.9f), maxLines = 1)
+        Text(text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground.copy(alpha = 0.9f), maxLines = 1)
     }
 }
 
@@ -471,7 +471,7 @@ internal fun GameTabBar(
                                 .padding(horizontal = 12.dp, vertical = if (compact) 8.dp else 10.dp),
                         ) {
                             Text(
-                                label, fontSize = if (compact) 13.sp else 14.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                label, fontSize = if (compact) 14.sp else 14.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 color = if (on || hot) colors.onBackground else colors.onSurfaceVariant,
                             )
                         }
@@ -528,7 +528,7 @@ private fun TabBarBumper(label: String, description: String, leading: Boolean, o
         contentAlignment = Alignment.Center,
         modifier = Modifier.padding(start = if (leading) 0.dp else 3.dp, end = if (leading) 3.dp else 0.dp)
             .size(width = 46.dp, height = 44.dp)
-            .clip(cap).background(colors.surfaceVariant).border(1.dp, pal.line2, cap)
+            .clip(cap).background(colors.surfaceVariant)
             .focusProperties { canFocus = false }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = description },
@@ -894,7 +894,7 @@ internal fun IconAction(icon: androidx.compose.ui.graphics.vector.ImageVector, l
             contentAlignment = Alignment.Center,
             modifier = Modifier.paneItem(id).downToFirstTile().size(if (pill) 40.dp else 44.dp).clip(shape)
                 .background(fill)
-                .glideBorder(hot, shape, accent, if (pill) Color.White.copy(alpha = 0.14f) else pal.line2)
+                .glideBorder(hot, shape, accent)
                 .alpha(if (enabled) 1f else 0.45f)
                 .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = androidx.compose.ui.semantics.Role.Button, enabled = enabled, onClick = onClick)
                 .controllerConfirm(enabled = enabled, onClick = onClick)
@@ -949,7 +949,7 @@ internal fun RemoveButton(title: String, game: Library.SteamGame?, installed: In
                     onDismiss = { if (confirmed) StoresState.uninstall(ctx, installed) { StoresState.refresh(ctx); a.onLibraryChanged() } },
                     handle = { Icon(Icons.Outlined.Delete, null, tint = colors.error, modifier = Modifier.size(18.dp)) }) {
                     StepTitle(heading)
-                    Text(body, fontSize = 13.sp, lineHeight = 18.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
+                    Text(body, fontSize = 14.sp, lineHeight = 18.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), modifier = Modifier.fillMaxWidth().stepItem(2)) {
                         StepChoice(keep, enabled = open, modifier = Modifier.focusRequester(first)) { Steps.fold() }
                         StepChoice(remove, danger = true, enabled = open) { confirmed = true; Steps.fold() }
@@ -1008,7 +1008,7 @@ private fun AboutTab(developer: String, publisher: String, releaseDate: String, 
         if (credits.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.readable()) {
             credits.forEachIndexed { i, part ->
                 Text(
-                    part, fontSize = 13.sp, fontWeight = if (i == 0 && part == developer) FontWeight.SemiBold else FontWeight.Normal,
+                    part, fontSize = 14.sp, fontWeight = if (i == 0 && part == developer) FontWeight.SemiBold else FontWeight.Normal,
                     color = if (i == 0 && part == developer) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
                     modifier = Modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.07f)).border(1.dp, Color.White.copy(alpha = 0.12f), CircleShape).padding(horizontal = 12.dp, vertical = 6.dp),
                 )
@@ -1139,7 +1139,7 @@ private fun SavesTab(g: Library.SteamGame, prefix: File, a: FrontEndActions) {
         }
     }
     Column(Modifier.fillMaxWidth().tabPanel(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(summary, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 6.dp).readable().padding(4.dp))
+        Text(summary, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 6.dp).readable().padding(4.dp))
         if (CloudSaves.supports(Store.byId(g.source))) {
             SectionLabel(stringResource(R.string.store_cloud_saves))
             CloudRows(g) { synced++ }
@@ -1419,8 +1419,8 @@ internal fun FactRow(label: String, value: String, labelWidth: androidx.compose.
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         modifier = Modifier.fillMaxWidth().readable().padding(horizontal = 8.dp, vertical = 7.dp),
     ) {
-        Text(label, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(labelWidth))
-        Text(value, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(label, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(labelWidth))
+        Text(value, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -1501,7 +1501,7 @@ private fun SteadyDownloadChip(download: com.droiddeck.launcher.stores.download.
             .widthIn(min = 200.dp).heightIn(min = 48.dp)
             .graphicsLayer { scaleX = scale; scaleY = scale }.clip(shape)
             .background(Color.White.copy(alpha = 0.04f))
-            .glideBorder(hot, shape, pal.signal, pal.line2)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src)
             .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, role = androidx.compose.ui.semantics.Role.Button, onClickLabel = description, onClick = open)
             .controllerConfirm(onClick = open),
@@ -1512,7 +1512,7 @@ private fun SteadyDownloadChip(download: com.droiddeck.launcher.stores.download.
             modifier = Modifier.widthIn(min = 200.dp).padding(start = 16.dp, end = 10.dp),
         ) {
             Text(
-                label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.5.sp, color = colors.onBackground, maxLines = 1,
+                label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.5.sp, color = colors.onBackground, maxLines = 1,
                 style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"), modifier = Modifier.padding(end = 8.dp),
             )
             Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.KeyboardArrowRight, description, tint = if (hot) colors.onBackground else colors.onSurfaceVariant, modifier = Modifier.size(20.dp))

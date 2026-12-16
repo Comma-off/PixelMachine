@@ -78,7 +78,7 @@ private fun PortRow(label: String, value: String?) {
     SettingsRow(label, null) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(value ?: "—", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace, color = colors.onBackground)
-            Text(stringResource(R.string.common_auto).uppercase(), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+            Text(stringResource(R.string.common_auto).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
         }
     }
 }
@@ -90,7 +90,7 @@ private fun ResetDialog(onDismiss: () -> Unit, onReset: () -> Unit) {
     val close = { shown.targetState = false }
     AppDialog(shown, close, "syncReset", wide = false, maxWidth = 480.dp) {
         DialogTitleRow(stringResource(R.string.sync_reset_confirm_title), onClose = close)
-        Text(stringResource(R.string.sync_reset_hint), fontSize = 13.5.sp, color = colors.onSurfaceVariant)
+        Text(stringResource(R.string.sync_reset_hint), fontSize = 14.sp, color = colors.onSurfaceVariant)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End), modifier = Modifier.fillMaxWidth()) {
             SecondaryButton(stringResource(R.string.common_cancel), compact = true, onClick = close)
             PrimaryButton(stringResource(R.string.sync_reset_button), compact = true) { onReset(); close() }

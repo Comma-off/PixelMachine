@@ -198,7 +198,7 @@ internal fun DeviceDetails(first: FocusRequester) {
     ) {
         val sections = details
         if (sections == null) {
-            Text(stringResource(R.string.device_info_loading), fontSize = 13.sp, color = colors.onSurfaceVariant)
+            Text(stringResource(R.string.device_info_loading), fontSize = 14.sp, color = colors.onSurfaceVariant)
             LinearProgressIndicator(Modifier.fillMaxWidth())
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -228,11 +228,11 @@ private fun DeviceInfoSection(section: DeviceInfo.Section) {
             .glideBorder(hot, Shape12, pal.signal)
             .focusable(interactionSource = src).padding(horizontal = 8.dp, vertical = 6.dp),
     ) {
-        Text(section.title, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+        Text(section.title, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
         for ((label, value) in section.rows) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(label, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.width(150.dp))
-                Text(value, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = colors.onBackground, modifier = Modifier.weight(1f))
+                Text(label, fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.width(150.dp))
+                Text(value, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.onBackground, modifier = Modifier.weight(1f))
             }
         }
     }
@@ -304,7 +304,7 @@ internal fun FexBuildsBody(
                 PanelTitle(stringResource(R.string.fex_pair_title), "")
                 if (fex.pairs.isEmpty()) Text(
                     stringResource(if (fex.checking) R.string.comp_auto_checking else R.string.fex_none_listed),
-                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 PairRows(fex.pairs, null, -1, download = false) { if (!it.active) actions.onPair(it.key) }
             }
@@ -397,7 +397,7 @@ private fun SlotTile(modifier: Modifier, icon: ImageVector, label: String, slot:
         verticalArrangement = Arrangement.spacedBy(2.dp),
         modifier = modifier.onGloballyPositioned { at = it.boundsInRoot() }.clip(shape).background(colors.surface)
             .then(if (hot) Modifier.background(pal.signal.copy(alpha = 0.10f)) else Modifier)
-            .glideBorder(hot, shape, pal.signal, pal.line)
+            .glideBorder(hot, shape, pal.signal)
             .then(
                 if (onClick != null) Modifier.hoverable(src)
                     .clickable(interactionSource = src, indication = null, role = Role.Button) { onClick(at) }
@@ -413,10 +413,10 @@ private fun SlotTile(modifier: Modifier, icon: ImageVector, label: String, slot:
             Box(Modifier.weight(1f))
             Pill(slot.source, pal.line2.copy(alpha = 0.6f), colors.onBackground)
         }
-        Text(label, fontSize = 12.5.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(slot.name, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (slot.status.isNotEmpty()) Text(
-            slot.status, fontSize = 12.5.sp, color = if (slot.pending) AttentionAmber else colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            slot.status, fontSize = 13.sp, color = if (slot.pending) AttentionAmber else colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis,
         )
     }
 }
@@ -429,12 +429,12 @@ private fun RestartBanner(target: String, canRestart: Boolean, afterLater: Focus
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier.fillMaxWidth().clip(shape).background(AttentionAmber.copy(alpha = 0.12f))
-            .border(1.dp, AttentionAmber.copy(alpha = 0.45f), shape).padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
         Icon(Icons.Outlined.Refresh, contentDescription = null, tint = AttentionAmber, modifier = Modifier.size(20.dp))
         Text(
             stringResource(if (canRestart) R.string.gpu_restart_banner else R.string.gpu_restart_blocked),
-            fontSize = 13.5.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f),
+            fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f),
         )
         FocusText(stringResource(R.string.gpu_restart_later), MaterialTheme.colorScheme.onBackground) {
             runCatching { afterLater.requestFocus() }
@@ -466,7 +466,7 @@ private fun AutoBody(gpu: GpuDriversState, actions: GpuDriversActions) {
                 onClick = p.update?.let { { actions.onPairUpdate(p.key) } },
             )
         }
-        if (gpu.autoStatus.isNotEmpty()) Text(gpu.autoStatus, fontSize = 13.sp, color = colors.onSurfaceVariant)
+        if (gpu.autoStatus.isNotEmpty()) Text(gpu.autoStatus, fontSize = 14.sp, color = colors.onSurfaceVariant)
     }
 }
 
@@ -480,7 +480,7 @@ private fun PairBody(gpu: GpuDriversState, actions: GpuDriversActions) {
         val rows = gpu.pairs.filter { (it.installed || it.complete) && (it.suits || showAll) }
         if (rows.isEmpty()) Text(
             stringResource(if (gpu.checking) R.string.gpu_checking else R.string.gpu_none_listed),
-            fontSize = 13.sp, color = colors.onSurfaceVariant,
+            fontSize = 14.sp, color = colors.onSurfaceVariant,
         )
         // A rebuilt open non-Adreno pair (same release, newer build) is updated in place.
         PairRows(rows, gpu.busy, gpu.percent) { p -> if (p.update != null) actions.onPairUpdate(p.key) else if (!p.active) actions.onPair(p.key) }
@@ -562,25 +562,24 @@ internal fun ModeChoices(
 ) {
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
-    val outer = RoundedCornerShape(20.dp)
-    val inner = RoundedCornerShape(11.dp)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(
-            Modifier.fillMaxWidth().clip(outer).background(colors.surface)
-                .selectableGroup().padding(3.dp),
+            Modifier.fillMaxWidth().selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(ConnectedGap),
         ) {
             modes.forEachIndexed { i, (id, title, _) ->
                 val on = selected == id
                 val src = remember { MutableInteractionSource() }
                 val hot = rememberHot(src)
+                val inner = connectedShape(i, modes.size, on)
                 val pick = { if (!on) onPick(id) }
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.weight(1f).heightIn(min = 44.dp)
                         .then(if (on) Modifier.focusRequester(first) else Modifier).then(extra(i))
                         .clip(inner)
-                        .background(if (on) pal.signal.copy(alpha = 0.16f) else if (hot) pal.signal.copy(alpha = 0.10f) else Color.Transparent)
-                        .glideBorder(hot, inner, pal.signal, if (on) pal.signal else Color.Transparent)
+                        .background(if (on) pal.signal else if (hot) pal.selected else colors.surfaceVariant)
+                        .glideBorder(hot, inner, if (on) colors.onBackground else pal.signal)
                         .hoverable(src).selectable(selected = on, interactionSource = src, indication = null, role = Role.RadioButton, onClick = pick)
                         .controllerConfirm(onClick = pick)
                         .padding(horizontal = 6.dp),
@@ -588,13 +587,13 @@ internal fun ModeChoices(
                     Text(
                         stringResource(title), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold,
-                        color = if (on) pal.signal else if (hot) colors.onBackground else colors.onSurfaceVariant,
+                        color = if (on) pal.onSignal else if (hot) colors.onBackground else colors.onSurfaceVariant,
                     )
                 }
             }
         }
         modes.firstOrNull { it.first == selected }?.let { (_, _, detail) ->
-            Text(stringResource(detail), fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp))
+            Text(stringResource(detail), fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp))
         }
     }
 }
@@ -608,7 +607,7 @@ internal fun PanelHeading(text: String) {
 internal fun PanelTitle(title: String, hint: String) {
     Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.padding(top = 4.dp)) {
         Text(title, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
-        if (hint.isNotEmpty()) Text(hint, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (hint.isNotEmpty()) Text(hint, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -616,7 +615,7 @@ internal fun PanelTitle(title: String, hint: String) {
 private fun Pill(text: String, fill: Color, ink: Color) {
     if (text.isEmpty()) return
     Text(
-        text, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp, color = ink, maxLines = 1,
+        text, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp, color = ink, maxLines = 1,
         modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(fill).padding(horizontal = 7.dp, vertical = 3.dp),
     )
 }
@@ -641,8 +640,8 @@ internal fun PanelRow(
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = modifier.fillMaxWidth().heightIn(min = 56.dp).clip(shape)
-            .background(if (hot) pal.signal.copy(alpha = 0.14f) else if (selected) pal.signal.copy(alpha = 0.08f) else colors.surface)
-            .glideBorder(hot, shape, pal.signal, if (selected) pal.signal.copy(alpha = 0.7f) else pal.line)
+            .background(if (hot) pal.signal.copy(alpha = 0.14f) else if (selected) pal.selected else colors.surface)
+            .glideBorder(hot, shape, pal.signal)
             .then(
                 if (onClick != null) Modifier.hoverable(src)
                     .clickable(interactionSource = src, indication = null, enabled = enabled, role = Role.RadioButton, onClick = onClick)
@@ -655,10 +654,10 @@ internal fun PanelRow(
             modifier = Modifier.size(20.dp).border(2.dp, if (selected) pal.signal else colors.onSurfaceVariant, CircleShape),
         ) { if (selected) Box(Modifier.size(10.dp).background(pal.signal, CircleShape)) }
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = if (selected && radio) pal.signal else colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (detail.isNotEmpty()) Text(detail, fontSize = 12.5.sp, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = if (selected && radio) pal.signal else colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (detail.isNotEmpty()) Text(detail, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         if (badge != null) Pill(badge, pal.signal.copy(alpha = 0.16f), pal.signal)
-        if (trailing != null) Text(trailing, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1)
+        if (trailing != null) Text(trailing, fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1)
     }
 }

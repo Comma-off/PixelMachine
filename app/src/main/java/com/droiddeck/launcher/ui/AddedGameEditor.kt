@@ -121,7 +121,7 @@ private fun SlotThumb(slot: AddedGameArt.Slot, model: Any?, scale: Float = 1f, s
     val shape = RoundedCornerShape(r)
     Box(
         Modifier.size(w * scale, h * scale).clip(shape).background(MaterialTheme.colorScheme.surfaceVariant)
-            .border(if (selected) 2.dp else 1.dp, if (selected) pal.signal else pal.line, shape),
+            .then(if (selected) Modifier.border(3.dp, pal.signal, shape) else Modifier),
     ) {
         if (model != null) AsyncImage(
             model = model, contentDescription = null,
@@ -395,7 +395,7 @@ internal fun SteamInputOverridePanel(appId: Int) {
     Column(Modifier.fillMaxWidth().tabPanel(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             stringResource(R.string.edit_steam_input_override),
-            fontSize = 13.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             color = colors.onSurfaceVariant,
             modifier = Modifier.padding(start = 4.dp, bottom = 2.dp),
@@ -640,8 +640,8 @@ private fun RemoveRow(armed: Boolean, onClick: () -> Unit) {
     val hot = rememberHot(src)
     Box(
         Modifier.fillMaxWidth().padding(top = 8.dp).clip(Shape12)
-            .background(if (armed) colors.error.copy(alpha = 0.18f) else if (hot) colors.error.copy(alpha = 0.10f) else androidx.compose.ui.graphics.Color.Transparent)
-            .glideBorder(hot, Shape12, colors.error, colors.error.copy(alpha = 0.4f))
+            .background(if (armed) colors.error.copy(alpha = 0.18f) else if (hot) colors.error.copy(alpha = 0.10f) else colors.error.copy(alpha = 0.08f))
+            .glideBorder(hot, Shape12, colors.error)
             .hoverable(src)
             .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick)
@@ -968,7 +968,7 @@ private fun RemoveX(armed: Boolean, description: String, onClick: () -> Unit) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.size(32.dp).clip(Shape12)
-            .background(if (armed) colors.error else if (hot) colors.error.copy(alpha = 0.15f) else androidx.compose.ui.graphics.Color.Transparent)
+            .background(if (armed) colors.error else if (hot) colors.error.copy(alpha = 0.15f) else colors.error.copy(alpha = 0.08f))
             .glideBorder(hot, Shape12, colors.error)
             .hoverable(src)
             .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, role = Role.Button, onClick = onClick)

@@ -54,7 +54,7 @@ internal fun NexusFomodChoices(choice: NexusInstaller.Choice) {
     val back = session.previous(step)
     Column(Modifier.fillMaxWidth().padding(top = 8.dp).testTag("nexus-fomod"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(steps[step].name.ifBlank { choice.mod.modName }, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
-        Text(stringResource(R.string.nexus_fomod_step, visible.indexOf(step) + 1, visible.size, choice.mod.modName), fontSize = 13.sp,
+        Text(stringResource(R.string.nexus_fomod_step, visible.indexOf(step) + 1, visible.size, choice.mod.modName), fontSize = 14.sp,
             color = colors.onSurfaceVariant)
         choice.image(preview)?.let { file ->
             BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 6.dp)) {

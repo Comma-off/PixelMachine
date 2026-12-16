@@ -205,7 +205,7 @@ internal fun ExePickerDialog(
 internal fun DialogTitleRow(title: String, onClose: () -> Unit, leading: (@Composable () -> Unit)? = null) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
         leading?.invoke()
-        Text(title, fontSize = 15.sp, color = MaterialTheme.colorScheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        Text(title, fontSize = 16.sp, color = MaterialTheme.colorScheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         SmallIconButton(Icons.Filled.Close, stringResource(R.string.common_close), tint = MaterialTheme.colorScheme.error, onClick = onClose)
     }
 }
@@ -216,14 +216,14 @@ internal fun SmallIconButton(icon: ImageVector, description: String, tint: andro
     val hot = rememberHot(src)
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.size(32.dp).clip(Shape12)
-            .background(if (hot) tint.copy(alpha = 0.15f) else androidx.compose.ui.graphics.Color.Transparent)
-            .glideBorder(hot, Shape12, tint)
+        modifier = Modifier.size(40.dp).clip(androidx.compose.foundation.shape.CircleShape)
+            .background(if (hot) LocalPalette.current.selected else MaterialTheme.colorScheme.surfaceVariant)
+            .glideBorder(hot, androidx.compose.foundation.shape.CircleShape, tint)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick)
             .semantics { contentDescription = description },
     ) {
-        Icon(icon, null, tint = tint, modifier = Modifier.size(18.dp))
+        Icon(icon, null, tint = tint, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -240,8 +240,8 @@ internal fun ListRow(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier.fillMaxWidth().then(if (focus != null) Modifier.focusRequester(focus) else Modifier).clip(Shape12)
             .alpha(if (enabled) 1f else 0.4f)
-            .background(if (hot) pal.signal.copy(alpha = 0.14f) else colors.surface.copy(alpha = 0.6f))
-            .glideBorder(hot, Shape12, pal.signal, if (accent) pal.signal else pal.line)
+            .background(if (accent) pal.selected else colors.surfaceVariant)
+            .glideBorder(hot, Shape12, pal.signal)
             .then(
                 if (enabled) Modifier.hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
                     .controllerConfirm(onClick = onClick) else Modifier,

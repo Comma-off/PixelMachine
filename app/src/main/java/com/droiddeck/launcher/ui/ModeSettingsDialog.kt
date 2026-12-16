@@ -659,10 +659,10 @@ internal fun DeckyUninstall(enabled: Boolean, onUninstall: () -> Unit) {
             val from = at ?: return@SecondaryButton
             Steps.ask(StepAsk(
                 anchor = from, side = StepSide.Left, accent = colors.error, pillCorner = 12.dp, items = 3,
-                handle = { Text(label, fontSize = 15.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, color = colors.error, maxLines = 1) },
+                handle = { Text(label, fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, color = colors.error, maxLines = 1) },
             ) {
                 StepTitle(title)
-                Text(note, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
+                Text(note, fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
                 Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp, androidx.compose.ui.Alignment.End), modifier = Modifier.stepItem(2)) {
                     StepChoice(cancel, enabled = open, modifier = Modifier.focusRequester(first)) { Steps.fold() }
                     StepChoice(label, danger = true, enabled = open) { Steps.fold(); onUninstall() }
@@ -709,7 +709,7 @@ internal fun CustomResolutionDialog(initial: Pair<Int, Int>?, onSave: (Pair<Int,
             androidx.compose.foundation.layout.Column {
                 Text(
                     stringResource(R.string.mode_custom_res_text),
-                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 androidx.compose.foundation.layout.Row(
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,

@@ -93,7 +93,7 @@ private fun HistoryChip(text: String, onClick: () -> Unit) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.heightIn(min = 40.dp).widthIn(min = 56.dp, max = 260.dp).clip(CircleShape)
-            .background(colors.surface).glideBorder(hot, CircleShape, pal.signal, pal.line)
+            .background(colors.surface).glideBorder(hot, CircleShape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp),

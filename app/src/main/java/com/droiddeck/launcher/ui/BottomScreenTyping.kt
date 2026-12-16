@@ -11,7 +11,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -158,7 +158,7 @@ internal fun TypingPanel(
             leading?.invoke()
             Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
                 color = colors.onSurfaceVariant, modifier = Modifier.weight(1f))
-            if (onCancel != null) OutlinedButton(onClick = onCancel, modifier = Modifier.testTag("dual-typing-cancel")) { Text(stringResource(R.string.common_cancel)) }
+            if (onCancel != null) FilledTonalButton(onClick = onCancel, modifier = Modifier.testTag("dual-typing-cancel")) { Text(stringResource(R.string.common_cancel)) }
             Button(onClick = onDone, modifier = Modifier.testTag("dual-typing-done")) { Text(done) }
         }
         OutlinedTextField(

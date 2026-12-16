@@ -159,9 +159,9 @@ private fun IntegrationRow(
     ) {
         FeatureBadge(featureIcon(feature), on)
         Column(Modifier.weight(1f)) {
-            Text(stringResource(featureTitle(feature)), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
+            Text(stringResource(featureTitle(feature)), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(hint, fontSize = 13.sp, color = if (wifiLocationOff || wifiDenied || restricted) AttentionAmber else colors.onSurfaceVariant,
+            Text(hint, fontSize = 14.sp, color = if (wifiLocationOff || wifiDenied || restricted) AttentionAmber else colors.onSurfaceVariant,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -175,7 +175,7 @@ private fun IntegrationRow(
                 modifier = Modifier.testTag("integration-action-${feature.name.lowercase()}")) { onFeature(feature) }
         }
     }
-    if (divider) Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    if (divider) RowGap()
 }
 
 @Composable
@@ -187,7 +187,7 @@ private fun FeatureBadge(icon: ImageVector, on: Boolean) {
         contentAlignment = Alignment.Center,
         modifier = Modifier.size(36.dp).clip(BadgeShape)
             .background(if (on) pal.good.copy(alpha = 0.14f) else colors.surfaceVariant)
-            .border(1.dp, if (on) pal.good.copy(alpha = 0.3f) else pal.line2, BadgeShape),
+            ,
     ) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(19.dp)) }
 }
 
@@ -217,7 +217,7 @@ internal fun IntegrationSuggestion(state: SteamIntegration.State, onOpen: () -> 
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.clip(pill).background(colors.surfaceVariant.copy(alpha = 0.85f))
-            .border(1.dp, pal.signal.copy(alpha = 0.3f), pill).testTag("integration-suggestion"),
+            .testTag("integration-suggestion"),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -227,7 +227,7 @@ internal fun IntegrationSuggestion(state: SteamIntegration.State, onOpen: () -> 
                 .padding(start = 12.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
         ) {
             Icon(Icons.Outlined.AutoAwesome, contentDescription = null, tint = pal.signal, modifier = Modifier.size(16.dp))
-            Text(stringResource(R.string.integration_title), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1)
+            Text(stringResource(R.string.integration_title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1)
             Text(stringResource(R.string.integration_count, state.enabledCount(), Feature.entries.size), fontSize = 12.sp,
                 color = colors.onSurfaceVariant, maxLines = 1)
         }

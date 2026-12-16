@@ -405,15 +405,15 @@ private fun NpuOverview(
                     Column(Modifier.weight(1f)) {
                         Text(npu?.device.orEmpty(), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         npu?.chip?.takeIf { it.isNotEmpty() }?.let {
-                            Text(it, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(it, fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         Text(
                             npu?.arch?.let { stringResource(R.string.npu_hexagon, it) } ?: stringResource(R.string.npu_no_npu),
-                            fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1,
+                            fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1,
                         )
                     }
                 }
-                Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+                RowGap()
                 SettingsRow(stringResource(R.string.npu_status), null) { NpuStatePill(state) }
                 FilesRows(defaultEngine, state)
             }
@@ -433,11 +433,11 @@ private fun NpuOverview(
                         ) {
                             GameArt(running, Modifier.width(76.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(running.name, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(running.name, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Text(
                                     listOfNotNull(now.status.backendTag.takeIf { it.isNotEmpty() } ?: choice?.let { engineShown(it.engine, state) }, "${dims(now.status.render)} → ${dims(now.status.output)}".takeIf { now.status.output.isNotEmpty() })
                                         .joinToString(" · "),
-                                    fontSize = 12.5.sp, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                                    fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis,
                                 )
                             }
                             StatePill(running = true, active = true, noUpscaler = false)
@@ -467,8 +467,8 @@ private fun LiveTile(value: String, caption: String, modifier: Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier.clip(RoundedCornerShape(20.dp)).background(colors.surfaceVariant).padding(vertical = 8.dp, horizontal = 6.dp),
     ) {
-        Text(value, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1)
-        Text(caption, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, maxLines = 1)
+        Text(value, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1)
+        Text(caption, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, maxLines = 1)
     }
 }
 
@@ -480,11 +480,11 @@ private fun FilterPill(text: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.heightIn(min = 40.dp).clip(shape)
-            .background(if (selected) pal.signal.copy(alpha = 0.16f) else colors.surface)
-            .border(1.dp, if (selected) pal.signal else pal.line, shape)
+            .background(if (selected) pal.selected else colors.surface)
+            
             .pressable(shape, onClick).padding(horizontal = 16.dp),
     ) {
-        Text(text, fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = if (selected) pal.signal else colors.onBackground, maxLines = 1)
+        Text(text, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = if (selected) pal.signal else colors.onBackground, maxLines = 1)
     }
 }
 
@@ -534,7 +534,7 @@ private fun NpuGames(
                                 GameArt(g, Modifier.width(76.dp))
                                 Column(Modifier.weight(1f)) {
                                     Text(g.name, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                    if (line.isNotEmpty()) Text(line, fontSize = 12.5.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    if (line.isNotEmpty()) Text(line, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                                 StatePill(running = live?.scope == g.profileKey && choice != null, active = choice != null, noUpscaler = scan?.isEmpty() == true)
                                 // A game whose folder has none of the DLLs the bridges replace can only be switched off.

@@ -257,7 +257,7 @@ internal fun Modifier.glass(shape: Shape, lift: Float = 0f): Modifier {
     val g = LocalGlass.current
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
-    if (g == null) return clip(shape).background(colors.surface).border(1.dp, pal.line2, shape)
+    if (g == null) return clip(shape).background(colors.surface)
     val light = g.light
     val tint = colors.background.copy(alpha = if (light) 0.62f else 0.46f + lift)
     val rim = if (light) Color.Black.copy(alpha = 0.1f) else Color.White.copy(alpha = 0.12f + lift)

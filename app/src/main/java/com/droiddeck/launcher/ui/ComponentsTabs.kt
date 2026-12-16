@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -77,24 +78,24 @@ internal fun PageTabs(
 ) {
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
-    val shape = RoundedCornerShape(99.dp)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = modifier) {
         if (!fill) BumperKey("LB", stringResource(R.string.widgets_prev_tab)) { onPick(step(selected, -1)) }
         Row(
-            Modifier.then(if (fill) Modifier.weight(1f) else Modifier).clip(shape).background(colors.surface)
-                .selectableGroup().padding(3.dp),
+            Modifier.then(if (fill) Modifier.weight(1f) else Modifier).selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(ConnectedGap),
         ) {
             for ((i, t) in tabs.withIndex()) {
                 val on = t == selected
                 val src = remember { MutableInteractionSource() }
                 val hot = rememberHot(src)
+                val shape = connectedShape(i, tabs.size, on, src.collectIsPressedAsState().value)
                 val pick = { onPick(t) }
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.then(if (fill) Modifier.weight(1f) else Modifier).heightIn(min = 40.dp)
+                    modifier = Modifier.then(if (fill) Modifier.weight(1f) else Modifier).heightIn(min = 48.dp)
                         .testTag("tab-$i").focusRequester(focus.getValue(t)).clip(shape)
-                        .background(if (on) pal.signal.copy(alpha = 0.16f) else if (hot) pal.signal.copy(alpha = 0.10f) else Color.Transparent)
-                        .glideBorder(hot, shape, pal.signal, if (on) pal.signal else Color.Transparent)
+                        .background(if (on) pal.signal else if (hot) pal.selected else colors.surfaceVariant)
+                        .glideBorder(hot, shape, if (on) colors.onBackground else pal.signal)
                         .hoverable(src).selectable(selected = on, interactionSource = src, indication = null, role = Role.Tab, onClick = pick)
                         .controllerConfirm(onClick = pick)
                         .padding(horizontal = if (fill) 4.dp else 18.dp),
@@ -102,7 +103,7 @@ internal fun PageTabs(
                     Text(
                         stringResource(labels.getValue(t)), fontSize = 14.sp, maxLines = 1,
                         fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold,
-                        color = if (on) pal.signal else if (hot) colors.onBackground else colors.onSurfaceVariant,
+                        color = if (on) pal.onSignal else if (hot) colors.onBackground else colors.onSurfaceVariant,
                     )
                 }
             }
@@ -114,7 +115,7 @@ internal fun PageTabs(
 @Composable
 internal fun TagPill(text: String, color: Color) {
     Text(
-        text, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = color, maxLines = 1,
+        text, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = color, maxLines = 1,
         modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(color.copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 3.dp),
     )
 }
@@ -132,7 +133,7 @@ internal fun ModePill(mode: String?) {
 internal fun SectionLabel(text: String, modifier: Modifier = Modifier, trailing: String? = null) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 6.dp)) {
         Text(
-            text, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold,
+            text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, modifier = Modifier.weight(1f),
         )
         if (trailing != null) Text(trailing, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
@@ -155,7 +156,7 @@ internal fun TabCard(
         modifier.fillMaxWidth().clip(CARD_SHAPE)
             .background(if (selected) pal.signal.copy(alpha = 0.08f) else colors.surface)
             .then(if (hot) Modifier.background(pal.signal.copy(alpha = 0.10f)) else Modifier)
-            .glideBorder(hot, CARD_SHAPE, pal.signal, if (selected) pal.signal.copy(alpha = 0.8f) else pal.line)
+            .glideBorder(hot, CARD_SHAPE, pal.signal)
             .then(
                 if (onClick != null) Modifier.hoverable(src)
                     .clickable(interactionSource = src, indication = null, role = Role.Button, onClick = onClick)
@@ -195,7 +196,7 @@ internal fun TwoLine(
     ) {
         Column(Modifier.weight(1f)) {
             Text(title, fontSize = titleSize.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (!detail.isNullOrEmpty()) Text(detail, fontSize = 12.5.sp, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (!detail.isNullOrEmpty()) Text(detail, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         trailing()
         if (chevron) Chevron()
@@ -231,7 +232,7 @@ internal fun ComponentLine(
             Text(label, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1)
             Box(Modifier.weight(1f, fill = true))
             ModePill(mode)
-            Text(value, fontSize = 12.5.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 170.dp))
+            Text(value, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 170.dp))
             if (onClick != null) Chevron() else Box(Modifier.width(4.dp))
         }
     }
@@ -258,7 +259,7 @@ internal fun AddButton(text: String, modifier: Modifier = Modifier, onClick: () 
         contentAlignment = Alignment.Center,
         modifier = modifier.fillMaxWidth().heightIn(min = 46.dp).clip(shape)
             .then(if (hot) Modifier.background(pal.signal.copy(alpha = 0.12f)) else Modifier)
-            .glideBorder(hot, shape, pal.signal, pal.line2)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = null, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick),
     ) { Text("+  $text", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = pal.signal) }

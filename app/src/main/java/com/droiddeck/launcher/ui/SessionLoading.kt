@@ -219,14 +219,14 @@ fun LoadingOverlay(
             if (ended) EndedActions(onRetry, onRepair, onShareLogs, onClose)
         }
         if (!ended && hint.isNotEmpty()) Text(
-            hint, fontSize = 13.sp, lineHeight = 18.sp, color = colors.onSurfaceVariant.copy(alpha = 0.8f), textAlign = TextAlign.Center,
+            hint, fontSize = 14.sp, lineHeight = 18.sp, color = colors.onSurfaceVariant.copy(alpha = 0.8f), textAlign = TextAlign.Center,
             maxLines = 3, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.align(Alignment.BottomCenter).padding(start = 120.dp, end = 120.dp, bottom = 28.dp),
         )
         if (!ended && onCancel != null) CancelHint(onCancel, Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 16.dp))
         if (!ended && onShareLogs != null) androidx.compose.material3.TextButton(
             onClick = onShareLogs, modifier = Modifier.align(Alignment.BottomStart).padding(start = 16.dp, bottom = 12.dp).testTag("loading-report"),
-        ) { Text(stringResource(R.string.report_problem), fontSize = 13.sp, color = colors.onSurfaceVariant) }
+        ) { Text(stringResource(R.string.report_problem), fontSize = 14.sp, color = colors.onSurfaceVariant) }
         if (flood != null) FloodGather(flood, ball, onFlooded)
     }
 }
@@ -299,6 +299,6 @@ private fun CancelHint(onCancel: () -> Unit, modifier: Modifier = Modifier) {
                 lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.Both),
             ))
         }
-        Text(stringResource(R.string.common_cancel), fontSize = 13.sp, color = colors.onSurfaceVariant)
+        Text(stringResource(R.string.common_cancel), fontSize = 14.sp, color = colors.onSurfaceVariant)
     }
 }

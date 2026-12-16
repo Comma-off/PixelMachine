@@ -123,7 +123,7 @@ internal fun LabBuilds(sessionRunning: Boolean = false, header: (@Composable () 
                         color = colors.onSurfaceVariant, modifier = Modifier.weight(1f),
                     )
                     Text(
-                        stringResource(if (showKept) R.string.common_hide else R.string.common_show), fontSize = 13.5.sp,
+                        stringResource(if (showKept) R.string.common_hide else R.string.common_show), fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold, color = pal.signal,
                     )
                 }
@@ -159,10 +159,10 @@ internal fun LabBuilds(sessionRunning: Boolean = false, header: (@Composable () 
             }
             rows.forEachIndexed { index, row ->
                 row()
-                if (index < rows.lastIndex) Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+                if (index < rows.lastIndex) RowGap()
             }
         }
-        error?.let { Text(it, fontSize = 12.5.sp, color = AttentionAmber, modifier = Modifier.padding(start = 2.dp, top = 8.dp)) }
+        error?.let { Text(it, fontSize = 13.sp, color = AttentionAmber, modifier = Modifier.padding(start = 2.dp, top = 8.dp)) }
     }
 }
 
@@ -183,7 +183,7 @@ private fun BuildRow(info: LabOverlay.Info?, current: Boolean, status: String, w
             Text(info?.label ?: "?", fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
             val built = info?.built?.takeIf { it > 0 }?.let { DateUtils.getRelativeTimeSpanString(it * 1000, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString() }
-            Text(listOfNotNull(status, built).joinToString(" · "), fontSize = 12.5.sp, color = if (warn) AttentionAmber else colors.onSurfaceVariant,
+            Text(listOfNotNull(status, built).joinToString(" · "), fontSize = 13.sp, color = if (warn) AttentionAmber else colors.onSurfaceVariant,
                 maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }

@@ -137,8 +137,8 @@ internal fun HandCameraPrompt(sides: Set<String>, onAllow: (String?) -> Unit, on
                         RadioButton(side == id, onClick = null,
                             colors = RadioButtonDefaults.colors(selectedColor = pal.signal, unselectedColor = colors.onSurfaceVariant))
                         Column(Modifier.padding(start = 10.dp)) {
-                            Text(stringResource(label), fontSize = 15.sp, color = colors.onBackground)
-                            Text(stringResource(hint), fontSize = 13.sp, color = colors.onSurfaceVariant)
+                            Text(stringResource(label), fontSize = 16.sp, color = colors.onBackground)
+                            Text(stringResource(hint), fontSize = 14.sp, color = colors.onSurfaceVariant)
                         }
                     }
                 }
@@ -264,7 +264,7 @@ internal fun PlacementCheckContent(
         Box(Modifier.weight(1.3f).fillMaxHeight(), contentAlignment = Alignment.Center) { CameraPreview(view) }
         Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(stringResource(R.string.hand_camera_check_title), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
-            Text(stringResource(if (front) R.string.hand_camera_how_front else R.string.hand_camera_how_rear), fontSize = 15.sp, color = colors.onSurfaceVariant)
+            Text(stringResource(if (front) R.string.hand_camera_how_front else R.string.hand_camera_how_rear), fontSize = 16.sp, color = colors.onSurfaceVariant)
             Text(adviceText, fontSize = 19.sp, fontWeight = FontWeight.SemiBold,
                 color = if (advice == Advice.GOOD) pal.good else colors.onBackground, modifier = Modifier.testTag("hand-camera-advice"))
             Spacer(Modifier.heightIn(min = 8.dp))

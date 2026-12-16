@@ -189,7 +189,7 @@ private fun FrozenRow(
                             android.text.format.DateUtils.getRelativeTimeSpanString(entry.savedAt, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS).toString(),
                             android.text.format.Formatter.formatShortFileSize(context, entry.bytes),
                         ),
-                        fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp),
+                        fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp),
                     )
                     if (busyHint) Text(stringResource(R.string.frozen_busy), fontSize = 12.sp, color = AttentionAmber, modifier = Modifier.padding(top = 4.dp))
                 }

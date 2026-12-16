@@ -142,7 +142,7 @@ private fun SavedRow(title: String, subtitle: String, cover: Any?, tag: String, 
             if (cover != null) AsyncImage(cover, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize())
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(subtitle, fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         trailing()
@@ -157,8 +157,8 @@ private fun CircleAction(icon: androidx.compose.ui.graphics.vector.ImageVector, 
     val hot = rememberHot(src)
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.testTag(tag).size(40.dp).clip(CircleShape).background(if (hot) pal.signal.copy(alpha = 0.16f) else Color.Transparent)
-            .border(1.dp, if (hot) pal.signal else colors.onSurface.copy(alpha = 0.7f), CircleShape)
+        modifier = Modifier.testTag(tag).size(40.dp).clip(CircleShape).background(if (hot) pal.selected else colors.surfaceVariant)
+            
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick)
             .semantics { contentDescription = label },
@@ -250,7 +250,7 @@ internal fun TrackPickerDialog(id: Int, games: List<Library.SteamGame>, onDismis
                         Text(stringResource(R.string.soundtracks_deselect_all))
                     }
                 }
-                if (list == null) Text(stringResource(R.string.store_section_loading), fontSize = 13.sp, color = colors.onSurfaceVariant)
+                if (list == null) Text(stringResource(R.string.store_section_loading), fontSize = 14.sp, color = colors.onSurfaceVariant)
                 else LazyColumn(Modifier.fillMaxWidth().heightIn(max = 340.dp).testTag("track-picker")) {
                     items(list, key = { it.ref.path }) { hit ->
                         val on = hit.ref.path in picked

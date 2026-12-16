@@ -88,9 +88,9 @@ internal fun Eyebrow(t: String) {
     Text(t, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = pal.signal)
 }
 
-@Composable internal fun Title(t: String) = Text(t, fontSize = 30.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(top = 4.dp, bottom = 4.dp))
+@Composable internal fun Title(t: String) = Text(t, fontSize = 32.sp, lineHeight = 40.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(top = 4.dp, bottom = 4.dp))
 
-@Composable internal fun Lede(t: String) = Text(t, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 12.dp))
+@Composable internal fun Lede(t: String) = Text(t, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 12.dp))
 
 @Composable
 internal fun SectionTitle(t: String, detail: String?) {
@@ -101,7 +101,7 @@ internal fun SectionTitle(t: String, detail: String?) {
     }
 }
 
-@Composable internal fun Note(t: String) = Text(t, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth().clip(Shape12).background(MaterialTheme.colorScheme.surface).padding(horizontal = 16.dp, vertical = 14.dp))
+@Composable internal fun Note(t: String) = Text(t, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth().clip(Shape12).background(MaterialTheme.colorScheme.surface).padding(horizontal = 16.dp, vertical = 14.dp))
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -127,7 +127,7 @@ internal fun BackLink(label: String, compact: Boolean = false, onClick: () -> Un
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.paneItem("back:$label").heightIn(min = if (compact) 44.dp else 48.dp)
             .clip(shape)
-            .background(if (hot) pal.signal.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.04f))
+            .background(if (hot) pal.signal.copy(alpha = 0.14f) else colors.surfaceVariant)
             .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick)
@@ -180,8 +180,8 @@ internal fun DialogToggleRow(label: String, checked: Boolean, onChange: (Boolean
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier.fillMaxWidth().clip(Shape12)
-            .background(if (hot) pal.signal.copy(alpha = 0.12f) else Color.Transparent)
-            .border(if (hot) 2.dp else 1.dp, if (hot) pal.signal else pal.line, Shape12)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .then(if (hot) Modifier.border(2.dp, pal.signal, Shape12) else Modifier)
             .hoverable(src)
             .clickable(interactionSource = src, indication = null, role = Role.Switch, onClick = flip)
             .controllerConfirm(onClick = flip)
@@ -219,7 +219,8 @@ internal fun PrimaryButton(
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src) && enabled
     val pressed by src.collectIsPressedAsState()
-    val btnShape = pressShape(pressed)
+    val split = LocalSplitLead.current
+    val btnShape = if (split > 0f) splitLeadShape(pressed, split) else pressShape(pressed)
     val scale by animateFloatAsState(if (hot && !pressed) 1.02f else 1f, Motion.sp(0.5f, Spring.StiffnessMedium), label = "btnScale")
     val placed = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
     Row(
@@ -253,7 +254,7 @@ internal fun PrimaryButton(
         val fg = if (enabled) colors.onPrimary else colors.onSurfaceVariant
         if (icon != null) Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(if (large) 20.dp else 17.dp))
         val style = LocalTextStyle.current.merge(TextStyle(
-            fontSize = if (large) 17.sp else if (compact) 12.sp else 15.sp,
+            fontSize = if (large) 18.sp else if (compact) 12.sp else 16.sp,
             fontWeight = if (large) FontWeight.Bold else FontWeight.SemiBold, color = fg,
         ))
         if (fill) FittedLabel(text, style, Modifier.weight(1f, fill = false))
@@ -315,8 +316,8 @@ internal fun SecondaryButton(text: String, enabled: Boolean = true, compact: Boo
             .controllerConfirm(enabled = enabled, onClick = onClick)
             .padding(horizontal = if (pill) 16.dp else if (compact) 14.dp else 20.dp, vertical = if (pill) 8.dp else if (compact) 7.dp else 11.dp),
     ) {
-        ProgressLabel({ m -> Text(text, fontSize = if (compact || pill) 13.sp else 15.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.5.sp, color = colors.onBackground, maxLines = 1, modifier = m) },
-            progress, fontSize = if (compact || pill) 13.sp else 15.sp)
+        ProgressLabel({ m -> Text(text, fontSize = if (compact || pill) 14.sp else 16.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.5.sp, color = colors.onBackground, maxLines = 1, modifier = m) },
+            progress, fontSize = if (compact || pill) 14.sp else 16.sp)
     }
 }
 

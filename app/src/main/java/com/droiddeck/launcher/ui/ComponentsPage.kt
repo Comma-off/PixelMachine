@@ -405,12 +405,12 @@ fun ComponentsPage(
             accent = if (danger) colors.error else pal.signal, pillCorner = 10.dp, items = 3, maxWidth = 340.dp,
             handle = {
                 Box(Modifier.fillMaxSize().padding(start = 46.dp, end = 14.dp), contentAlignment = Alignment.CenterStart) {
-                    Text(face, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = if (danger) colors.error else pal.signal, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(face, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = if (danger) colors.error else pal.signal, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             },
         ) {
             StepTitle(title)
-            if (note.isNotEmpty()) Text(note, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
+            if (note.isNotEmpty()) Text(note, fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), modifier = Modifier.fillMaxWidth().stepItem(2)) {
                 StepChoice(cancel, enabled = open, modifier = Modifier.focusRequester(first)) { Steps.fold() }
                 StepChoice(verb, danger = danger, enabled = open) { Steps.fold(); then() }
@@ -536,7 +536,7 @@ fun ComponentsPage(
                         )
                         if (managedDxvk) Text(
                             stringResource(R.string.cmgr_powervr_dxvk_managed),
-                            fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp),
+                            fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp),
                         )
                     }
                 }
@@ -713,7 +713,7 @@ fun ComponentsPage(
                 val autoNames = if (automatic(l)) compAuto[l].orEmpty().flatMap { it.protons }.distinct() else emptyList()
                 if (autoNames.isNotEmpty() && view?.proton?.name !in autoNames) Text(
                     stringResource(R.string.comp_auto_other_protons, autoNames.joinToString(", ")),
-                    fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp, bottom = 12.dp),
+                    fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp, bottom = 12.dp),
                 )
                 val slide: @Composable (@Composable (String) -> Unit) -> Unit = { body ->
                     AnimatedContent(
@@ -824,7 +824,7 @@ fun ComponentsPage(
 
     val cardHeading: @Composable (String, (@Composable () -> Unit)?) -> Unit = { text, trailing ->
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
-            Text(text, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, maxLines = 1, modifier = Modifier.weight(1f))
+            Text(text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, maxLines = 1, modifier = Modifier.weight(1f))
             trailing?.invoke()
         }
     }
@@ -870,7 +870,7 @@ fun ComponentsPage(
                         Spacer(Modifier.height(4.dp))
                     }
                     if (gameSummaries.isEmpty()) Text(
-                        stringResource(R.string.comp_games_none), fontSize = 13.sp, color = colors.onSurfaceVariant,
+                        stringResource(R.string.comp_games_none), fontSize = 14.sp, color = colors.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
                     )
                     gameSummaries.take(3).forEach { (g, chips) ->
@@ -893,7 +893,7 @@ fun ComponentsPage(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 16.dp),
             ) {
-                Text(checkedLine, fontSize = 12.5.sp, color = colors.onSurfaceVariant, modifier = Modifier.align(Alignment.End))
+                Text(checkedLine, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.align(Alignment.End))
                 driversCard(Modifier)
                 protonCard(Modifier)
                 gamesCard(Modifier)
@@ -906,7 +906,7 @@ fun ComponentsPage(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
                 DeviceChip(gpu)
                 Spacer(Modifier.weight(1f))
-                Text(checkedLine, fontSize = 12.5.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(checkedLine, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Box(Modifier.weight(1f).fillMaxWidth()) { detail(GPU_TAB, narrow) }
         }
@@ -1003,7 +1003,7 @@ fun ComponentsPage(
                             defaultView != null -> stringResource(R.string.comp_not_default_hint, defaultView.proton.name)
                             else -> ""
                         }
-                        Text(hint, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp, bottom = 12.dp))
+                        Text(hint, fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp, bottom = 12.dp))
                         TabCard { Spacer(Modifier.height(6.dp)); componentLines(v, false, besideCards) }
                         Spacer(Modifier.height(8.dp))
                         removeViewed(true)
@@ -1057,7 +1057,7 @@ fun ComponentsPage(
                 modifier = Modifier.weight(1f).fillMaxWidth(),
             )
         } else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
-            Text(stringResource(R.string.comp_games_hint), fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp, bottom = 12.dp))
+            Text(stringResource(R.string.comp_games_hint), fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp, bottom = 12.dp))
             SectionLabel(stringResource(R.string.comp_games_heading), trailing = gameSummaries.size.toString())
             if (gameSummaries.isEmpty()) EmptyLine(stringResource(R.string.comp_games_none))
             gameSummaries.forEachIndexed { i, (game, chips) ->
@@ -1255,7 +1255,7 @@ private fun InUseBar(queued: Boolean, sentence: String, note: String, onCancel: 
         Box(Modifier.size(8.dp).background(if (queued) QUEUED else pal.good, CircleShape))
         Text(sentence, fontSize = 14.sp, color = colors.onBackground, maxLines = maxLines, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         if (onCancel != null) FocusText(stringResource(R.string.common_cancel), pal.signal, onClick = onCancel)
-        else if (note.isNotEmpty() && !LocalNarrowPane.current) Text(note, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        else if (note.isNotEmpty() && !LocalNarrowPane.current) Text(note, fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -1266,7 +1266,6 @@ private fun RowGroup(title: String, content: @Composable ColumnScope.() -> Unit)
     Column(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
             Text(title, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, maxLines = 1)
-            Box(Modifier.weight(1f).height(1.dp).background(pal.line))
         }
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(colors.surface), content = content)
     }
@@ -1287,13 +1286,13 @@ internal fun AutoComponentBody(label: String, lines: List<ComponentUpdater.Statu
                 selected = true, onClick = null,
             )
         }
-        lines.map { it.note }.filter { it.isNotEmpty() }.distinct().forEach { Text(it, fontSize = 13.sp, color = colors.onSurfaceVariant) }
+        lines.map { it.note }.filter { it.isNotEmpty() }.distinct().forEach { Text(it, fontSize = 14.sp, color = colors.onSurfaceVariant) }
     }
 }
 
 @Composable
 private fun EmptyLine(text: String) {
-    Text(text, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp))
+    Text(text, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp))
 }
 
 @Composable
@@ -1340,7 +1339,7 @@ private fun GameComponentOverrides(
     ) {
         Text(
             stringResource(R.string.comp_game_hint),
-            fontSize = 13.sp,
+            fontSize = 14.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         SettingsGroup(stringResource(R.string.fex_preset_title)) {
@@ -1448,11 +1447,11 @@ private fun GameComponentOverrides(
         notice?.let {
             Text(
                 it,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 color = if (error) MaterialTheme.colorScheme.error else LocalPalette.current.good,
             )
         }
-        if (error && notice == null) Text(stringResource(R.string.game_env_error), fontSize = 13.sp, color = MaterialTheme.colorScheme.error)
+        if (error && notice == null) Text(stringResource(R.string.game_env_error), fontSize = 14.sp, color = MaterialTheme.colorScheme.error)
         if (!busy) {
             FocusText(
                 stringResource(R.string.comp_game_reset),
@@ -1570,8 +1569,8 @@ internal fun ToolIcon(icon: ImageVector, description: String, busy: Boolean = fa
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.size(44.dp).clip(RoundedCornerShape(20.dp))
-            .background(if (hot) pal.signal.copy(alpha = 0.16f) else Color.Transparent)
-            .glideBorder(hot, RoundedCornerShape(20.dp), pal.signal, pal.line2)
+            .background(if (hot) pal.selected else colors.surfaceVariant)
+            .glideBorder(hot, RoundedCornerShape(20.dp), pal.signal)
             .hoverable(src).clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = src, indication = null, enabled = enabled, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick),
     ) {
@@ -1590,7 +1589,7 @@ private fun SmallButton(text: String, enabled: Boolean = true, accent: Boolean =
         contentAlignment = Alignment.Center,
         modifier = modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(16.dp))
             .background(if (hot) pal.signal else colors.surfaceVariant)
-            .glideBorder(hot, RoundedCornerShape(16.dp), colors.onBackground, pal.line2, restWidth = 2.dp)
+            .glideBorder(hot, RoundedCornerShape(16.dp), colors.onBackground)
             .hoverable(src).clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = src, indication = null, enabled = enabled, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),
@@ -1653,7 +1652,7 @@ private fun ChoiceLine(
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                        name, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis,
                         color = if (!enabled) colors.onSurfaceVariant else if (selected) pal.signal else colors.onBackground, modifier = Modifier.weight(1f, fill = false),
                     )
                     if (tag != null) Tag(tag)
@@ -1665,7 +1664,7 @@ private fun ChoiceLine(
         if (!removable) Spacer(Modifier.padding(end = 6.dp).size(44.dp))
         else DeleteButton(name, onDelete = onDelete)
     }
-    Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    RowGap()
 }
 
 @Composable
@@ -1696,7 +1695,7 @@ private fun GetLine(
         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 14.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
     ) {
         Column(Modifier.weight(1f)) {
-            Text(name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(name, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis)
             DetailLine(stage ?: detail, badge)
         }
         if (progress != null) ProgressBit(progress)
@@ -1706,7 +1705,7 @@ private fun GetLine(
             SmallButton(action ?: stringResource(R.string.comp_get), enabled = enabled, accent = true, onClick = onGet)
         }
     }
-    Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    RowGap()
 }
 
 @Composable
@@ -1720,7 +1719,7 @@ private fun ChannelToggle(nightly: Boolean, enabled: Boolean, other: Int = R.str
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp),
         modifier = Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(16.dp))
             .background(colors.surfaceVariant)
-            .glideBorder(hot, RoundedCornerShape(16.dp), colors.onBackground, pal.line2, restWidth = 2.dp)
+            .glideBorder(hot, RoundedCornerShape(16.dp), colors.onBackground)
             .hoverable(src).toggleable(value = nightly, interactionSource = src, indication = null, enabled = enabled, role = Role.Switch, onValueChange = { onFlip() })
             .controllerConfirm(enabled = enabled, onClick = onFlip)
             .semantics { stateDescription = state }
@@ -1728,7 +1727,7 @@ private fun ChannelToggle(nightly: Boolean, enabled: Boolean, other: Int = R.str
     ) {
         for ((label, on) in listOf(R.string.comp_channel_stable to !nightly, other to nightly)) {
             Text(
-                stringResource(label), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                stringResource(label), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
                 color = if (on) (if (hot) pal.onSignal else pal.signal) else colors.onSurfaceVariant,
                 modifier = Modifier.clip(RoundedCornerShape(12.dp))
                     .background(if (on) (if (hot) pal.signal else pal.signal.copy(alpha = 0.16f)) else Color.Transparent)
@@ -1751,14 +1750,14 @@ private fun DetailLine(detail: String, badge: String?) {
         }
         append(detail)
     }
-    Text(text, fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+    Text(text, fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
 }
 
 @Composable
 private fun ProgressBit(progress: Int) {
     val colors = MaterialTheme.colorScheme
     Column(horizontalAlignment = Alignment.End, modifier = Modifier.width(96.dp)) {
-        Text(if (progress < 0) "…" else "$progress%", fontSize = 13.sp, color = colors.onSurfaceVariant)
+        Text(if (progress < 0) "…" else "$progress%", fontSize = 14.sp, color = colors.onSurfaceVariant)
         Spacer(Modifier.height(4.dp))
         if (progress < 0) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         else LinearProgressIndicator(progress = { progress / 100f }, modifier = Modifier.fillMaxWidth())
@@ -1784,7 +1783,7 @@ private fun DeviceChip(s: GpuDriversState) {
     val face: @Composable () -> Unit = {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             Box(Modifier.size(8.dp).clip(CircleShape).background(tint))
-            Text(label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
     val open: () -> Unit = {
@@ -1798,7 +1797,7 @@ private fun DeviceChip(s: GpuDriversState) {
         contentAlignment = Alignment.Center,
         modifier = Modifier.onGloballyPositioned { at = it.boundsInRoot() }.heightIn(min = 44.dp).paneItem("gpu-device").clip(shape)
             .background(colors.surface).then(if (hot) Modifier.background(pal.signal.copy(alpha = 0.14f)) else Modifier)
-            .glideBorder(hot, shape, pal.signal, pal.line)
+            .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = null, role = Role.Button, onClick = open)
             .controllerConfirm(onClick = open)
             .padding(horizontal = 14.dp, vertical = 8.dp),

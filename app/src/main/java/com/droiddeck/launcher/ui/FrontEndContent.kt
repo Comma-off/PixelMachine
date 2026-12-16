@@ -363,7 +363,7 @@ private fun Content(
                                         pluralStringResource(R.plurals.mode_added_count, e.games.size, e.games.size).takeIf { e.id != "retroarch" || e.games.isNotEmpty() },
                                         s.romsDir,
                                     ).joinToString(" · "),
-                                    fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                    fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 )
                             }
                         }
@@ -589,7 +589,7 @@ private fun RemoveAppButton(app: UserApps.App, enabled: Boolean, onRemove: () ->
             val from = at ?: return@SecondaryButton
             Steps.ask(StepAsk(
                 anchor = from, side = StepSide.Right, accent = colors.error, pillCorner = 12.dp, items = 2,
-                handle = { Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.error, maxLines = 1) },
+                handle = { Text(label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.error, maxLines = 1) },
             ) {
                 StepTitle(title)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.stepItem(1)) {

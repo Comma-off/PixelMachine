@@ -272,7 +272,6 @@ private fun NotInstalledRow(count: Int, expanded: Boolean, keys: Modifier, onFoc
             stringResource(R.string.stores_section_not_installed).uppercase() + "  ·  " + count,
             fontSize = 12.sp, fontWeight = FontWeight.Bold, color = if (hot) colors.onBackground else colors.onSurfaceVariant, maxLines = 1,
         )
-        Box(Modifier.weight(1f).height(1.dp).background(pal.line))
         val hop = remember { androidx.compose.animation.core.Animatable(0f) }
         LaunchedEffect(expanded, hot, Motion.scale) {
             hop.snapTo(0f)
@@ -635,10 +634,9 @@ private fun LibraryEmpty(s: FrontEndState, a: FrontEndActions, modifier: Modifie
                 }
             }
         }
-        Rise(1) { Note(stringResource(if (s.shortcutPicker && s.shortcutLibraryScanning) R.string.game_shortcut_scanning else R.string.games_empty)) }
-        if (!s.shortcutPicker) Rise(2) {
-            Actions {
-                PrimaryButton(stringResource(R.string.games_play_steam), enabled = !s.busy, main = true, icon = Icons.Filled.PlayArrow, modifier = Modifier.padding(top = 12.dp).testTag("play-steam"), onClick = a.onPlay)
+        Rise(1) {
+            EmptyState(Icons.Filled.GridView, stringResource(if (s.shortcutPicker && s.shortcutLibraryScanning) R.string.game_shortcut_scanning else R.string.games_empty)) {
+                if (!s.shortcutPicker) PrimaryButton(stringResource(R.string.games_play_steam), enabled = !s.busy, main = true, icon = Icons.Filled.PlayArrow, modifier = Modifier.testTag("play-steam"), onClick = a.onPlay)
             }
         }
         Box(Modifier.padding(top = 12.dp)) { GameFileFolderActions(s, a, labeled = true) }
@@ -819,7 +817,7 @@ private fun LibraryGrid(
         if (sortPending) item(key = "size-sort-progress", span = { GridItemSpan(maxLineSpan) }) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
                 LinearProgressIndicator(Modifier.weight(1f))
-                Text(stringResource(R.string.store_section_loading), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.store_section_loading), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         val empty = emptyText
@@ -860,7 +858,7 @@ private fun TrackHitRow(hit: SoundtrackIndex.Hit, onPlay: (SoundtrackIndex.Hit) 
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).paneItem("trackhit:${hit.ref.path}").testTag("track-hit")
-            .clip(shape).glideBorder(hot, shape, pal.signal, pal.line)
+            .clip(shape).background(colors.surface).glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(role = Role.Button, interactionSource = src, indication = LocalIndication.current) { onPlay(hit) }
             .controllerConfirm { onPlay(hit) }
             .padding(horizontal = 10.dp, vertical = 6.dp),
@@ -896,7 +894,7 @@ internal suspend fun LazyGridState.revealRow(currentIndex: Int, targetIndex: Int
 private fun LazyGridScope.libraryGrid(entries: List<LibraryEntry>, empty: Int, tile: @Composable (LibraryEntry) -> Unit) {
     if (entries.isEmpty()) item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
         Box(Modifier.padding(vertical = 32.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            Text(stringResource(empty), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(empty), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
     else items(entries, key = { it.key }, contentType = { "game" }) { tile(it) }
@@ -914,8 +912,8 @@ private fun LibraryHeader(
     val heading = if (soundMode) stringResource(R.string.rail_soundtracks) else sourceTitle(source)
     val soundLead: (@Composable () -> Unit)? = if (!soundMode) { -> if (s.steamGamesX64 && !narrow) ClientTag() } else { ->
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(start = 2.dp, end = 4.dp)) {
-            Text(heading, fontSize = if (narrow) 20.sp else 24.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1)
-            Text(total.toString(), fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 1)
+            Text(heading, fontSize = if (narrow) 24.sp else 28.sp, fontWeight = FontWeight.ExtraBold, color = colors.onBackground, maxLines = 1)
+            Text(total.toString(), fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1)
             if (s.steamGamesX64 && !narrow) ClientTag()
         }
     }
@@ -1047,7 +1045,7 @@ private fun StoreAccountButton(store: Store) {
                 handle = { Icon(Icons.Filled.ManageAccounts, null, tint = colors.error, modifier = Modifier.size(18.dp)) },
             ) {
                 StepTitle(title)
-                Text(note, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
+                Text(note, fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.stepItem(1).padding(start = 4.dp, bottom = 12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), modifier = Modifier.fillMaxWidth().stepItem(2)) {
                     StepChoice(stay, enabled = open, modifier = Modifier.focusRequester(first)) { Steps.fold() }
                     StepChoice(go, danger = true, enabled = open) { Steps.fold(); StoresState.signOut(ctx, store) }
@@ -1092,7 +1090,7 @@ internal fun ManageStoresChip() {
         contentAlignment = Alignment.Center,
         modifier = Modifier.paneItem("libchip:manage").focusRequester(back).testTag("library-manage-stores").size(44.dp).clip(CircleShape)
             .background(colors.surface)
-            .glideBorder(hot, CircleShape, pal.signal, pal.line)
+            .glideBorder(hot, CircleShape, pal.signal)
             .hoverable(src)
             .clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClickLabel = label, onClick = open)
             .controllerConfirm(onClick = open),
@@ -1129,7 +1127,7 @@ private fun LibraryTile(e: LibraryEntry, capsule: Boolean, first: Boolean, navig
     Column(
         modifier = Modifier.fillMaxWidth().onGloballyPositioned { placed[0] = it }
             .then(navigation).paneItem("card:${e.key}").then(if (first) Modifier.firstTile().paneEntry() else Modifier).graphicsLayer { scaleX = scale; scaleY = scale }
-            .clip(RoundedCornerShape(16.dp)).glideBorder(hot, RoundedCornerShape(16.dp), pal.signal, pal.line)
+            .clip(Shape14).background(MaterialTheme.colorScheme.surface).glideBorder(hot, Shape14, pal.signal)
             .hoverable(src).clickable(role = Role.Button, interactionSource = src, indication = LocalIndication.current, onClick = open)
             .controllerConfirm(onClick = choose ?: open),
     ) {
@@ -1177,11 +1175,11 @@ private fun LibraryRatings(e: LibraryEntry, text: Color = Color.White) {
         contentAlignment = Alignment.Center,
         modifier = Modifier.height(15.dp).widthIn(min = 20.dp).clip(RoundedCornerShape(4.dp)).background(metacriticColour(metacritic)).padding(horizontal = 3.dp),
     ) {
-        Text("$metacritic", fontSize = 10.sp, fontWeight = FontWeight.Black, color = Color(0xFF0A0B0D), maxLines = 1, lineHeight = 10.sp)
+        Text("$metacritic", fontSize = 11.sp, fontWeight = FontWeight.Black, color = Color(0xFF0A0B0D), maxLines = 1, lineHeight = 10.sp)
     }
     if (steam != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         Icon(Icons.Filled.ThumbUp, stringResource(R.string.stores_sort_steam_rating), tint = steamRatingColour(steam.percent), modifier = Modifier.size(10.dp))
-        Text("${steam.percent}%", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = text, maxLines = 1)
+        Text("${steam.percent}%", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = text, maxLines = 1)
     }
 }
 
@@ -1245,7 +1243,7 @@ internal fun ArtCard(
                     }
                     .padding(horizontal = 8.dp),
             ) {
-                if (showName) Text(title, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = if (hot) 2 else 1, overflow = TextOverflow.Ellipsis, lineHeight = 13.sp)
+                if (showName) Text(title, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = if (hot) 2 else 1, overflow = TextOverflow.Ellipsis, lineHeight = 13.sp)
                 if (showDetail) detail()
             }
         }
@@ -1277,7 +1275,7 @@ private fun librarySize(e: LibraryEntry): Long? = if (e.installed) e.storeKey?.l
 @Composable
 private fun LibrarySize(e: LibraryEntry) {
     val size = librarySize(e)?.takeIf { it > 0 } ?: return
-    Text(formatBytes(size), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1)
+    Text(formatBytes(size), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1)
 }
 
 @Composable
@@ -1285,11 +1283,11 @@ internal fun LibraryMarker(e: LibraryEntry, download: DownloadEntry?, showDownlo
     val pal = LocalPalette.current
     val size = librarySize(e)
     when {
-        download != null -> Text("${download.percent}%", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = pal.signal, maxLines = 1)
-        e.item != null && StoresState.isUnfinished(e.item) -> Text(stringResource(R.string.stores_resume), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = pal.signal, maxLines = 1)
+        download != null -> Text("${download.percent}%", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = pal.signal, maxLines = 1)
+        e.item != null && StoresState.isUnfinished(e.item) -> Text(stringResource(R.string.stores_resume), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = pal.signal, maxLines = 1)
         else -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            if (e.installed && libraryUpdateAvailable(e)) Text(stringResource(R.string.common_update), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = pal.signal, maxLines = 1)
-            if (size != null && size > 0) Text(formatBytes(size), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1)
+            if (e.installed && libraryUpdateAvailable(e)) Text(stringResource(R.string.common_update), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = pal.signal, maxLines = 1)
+            if (size != null && size > 0) Text(formatBytes(size), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1)
             if (!e.installed && showDownload) Icon(Icons.Outlined.Download, stringResource(R.string.stores_section_not_installed), tint = Color.White, modifier = Modifier.size(12.dp))
         }
     }
@@ -1328,7 +1326,7 @@ private fun LibraryRow(e: LibraryEntry, first: Boolean, navigation: Modifier, ch
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).onGloballyPositioned { placed[0] = it }.then(navigation).paneItem("card:${e.key}")
             .then(if (first) Modifier.firstTile().paneEntry() else Modifier)
-            .clip(RoundedCornerShape(16.dp)).glideBorder(hot, RoundedCornerShape(16.dp), pal.signal, pal.line)
+            .clip(Shape14).background(MaterialTheme.colorScheme.surface).glideBorder(hot, Shape14, pal.signal)
             .hoverable(src).clickable(role = Role.Button, interactionSource = src, indication = LocalIndication.current, onClick = open)
             .controllerConfirm(onClick = choose ?: open)
             .padding(horizontal = 10.dp, vertical = 8.dp),
@@ -1344,7 +1342,7 @@ private fun LibraryRow(e: LibraryEntry, first: Boolean, navigation: Modifier, ch
                 Text(meta.joinToString("  ·  "), fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        if (download != null) Text("${download.percent}%", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = pal.signal, maxLines = 1)
+        if (download != null) Text("${download.percent}%", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = pal.signal, maxLines = 1)
         else if (!e.installed) Icon(Icons.Outlined.Download, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(16.dp))
     }
 }
@@ -1357,13 +1355,13 @@ internal fun HeaderIconButton(description: String, icon: androidx.compose.ui.gra
     val hot = rememberHot(src) && enabled
     Box(
         contentAlignment = Alignment.Center,
-        modifier = modifier.paneItem("btn:$key").size(32.dp).clip(CircleShape).background(if (hot) pal.signal.copy(alpha = 0.14f) else Color.Transparent)
+        modifier = modifier.paneItem("btn:$key").size(44.dp).clip(CircleShape).background(if (hot) pal.selected else colors.surfaceVariant)
             .glideBorder(hot, CircleShape, pal.signal)
             .graphicsLayer { alpha = if (enabled) 1f else 0.5f }
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, enabled = enabled, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick)
             .semantics { contentDescription = description },
-    ) { Icon(icon, null, tint = if (hot) pal.signal else colors.onSurfaceVariant, modifier = Modifier.size(18.dp)) }
+    ) { Icon(icon, null, tint = colors.onBackground, modifier = Modifier.size(22.dp)) }
 }
 
 @Composable

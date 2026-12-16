@@ -80,9 +80,9 @@ internal fun GameJoltBuildPicker(requested: CatalogItem, onDismiss: () -> Unit) 
         Text(item.title, fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         val list = loaded
         when {
-            failed -> Text(stringResource(R.string.stores_gamejolt_pick_failed), fontSize = 13.sp, color = colors.onSurfaceVariant)
+            failed -> Text(stringResource(R.string.stores_gamejolt_pick_failed), fontSize = 14.sp, color = colors.onSurfaceVariant)
             list == null -> LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 8.dp))
-            list.isEmpty() -> Text(stringResource(R.string.stores_itch_pick_none), fontSize = 13.sp, color = colors.onSurfaceVariant)
+            list.isEmpty() -> Text(stringResource(R.string.stores_itch_pick_none), fontSize = 14.sp, color = colors.onSurfaceVariant)
             else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 for (build in list) key(build.id) { BuildRow(item, build) { install(build) } }
             }
@@ -104,8 +104,8 @@ private fun BuildRow(item: CatalogItem, build: GameJoltBuild, onInstall: () -> U
     ).joinToString(" · ")
     ListRow(enabled = !linux, onClick = { if (canInstall) onInstall() else openStoreUrl(ctx, item) }) {
         Column(Modifier.weight(1f)) {
-            Text(build.filename.ifBlank { build.packageTitle.ifBlank { item.title } }, fontSize = 13.sp, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(detail, fontSize = 11.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(build.filename.ifBlank { build.packageTitle.ifBlank { item.title } }, fontSize = 14.sp, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(detail, fontSize = 12.sp, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         val label = when {
             canInstall -> stringResource(R.string.stores_install)
