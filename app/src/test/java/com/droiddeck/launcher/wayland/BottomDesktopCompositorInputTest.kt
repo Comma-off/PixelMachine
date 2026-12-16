@@ -55,11 +55,11 @@ class BottomDesktopCompositorInputTest {
 
             assertEquals(
                 listOf(
-                    "text:ab",
+                    "key:30:1", "key:30:0", "key:48:1", "key:48:0",
                     "key:14:1", "key:14:0",
                     "key:111:1", "key:111:0",
                     "key:15:1", "key:15:0",
-                    "text:cd",
+                    "key:46:1", "key:46:0", "key:32:1", "key:32:0",
                     "key:108:1", "key:108:0",
                     "key:103:1", "key:103:0",
                 ),
