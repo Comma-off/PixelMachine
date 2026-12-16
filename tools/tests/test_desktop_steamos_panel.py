@@ -86,7 +86,9 @@ class DesktopSteamosPanelTest(unittest.TestCase):
             target.mkdir()
             run(block('dd_layout=', '\nfi\n').replace(LAYOUT_DIR, target.as_posix()), home)
             written = (target / 'org.kde.plasma.desktop-layout.js').read_text()
-            self.assertEqual(OVERLAY_LAYOUT.replace('\r\n', '\n').rstrip('\n'), written.rstrip('\n'))
+            # The desktop image still carries DroidDeck's wallpaper; the app brings its own.
+        overlay = OVERLAY_LAYOUT.replace('\r\n', '\n').replace('wallpapers/DroidDeck', 'wallpapers/PixelMachine')
+        self.assertEqual(overlay.rstrip('\n'), written.rstrip('\n'))
 
     def test_the_layout_follows_plasmas_stock_panel_with_the_steam_deck_launcher(self):
         for widget in ('kickoff', 'pager', 'icontasks', 'marginsseparator', 'systemtray', 'digitalclock', 'showdesktop'):

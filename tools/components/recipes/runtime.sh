@@ -94,4 +94,5 @@ install -Dm644 tools/linuxfs/desktop/droiddeck-gpu "$D/usr/local/bin/droiddeck-g
 install -Dm644 tools/linuxfs/desktop/droiddeck-desktop-gpu "$D/usr/local/bin/droiddeck-desktop-gpu"
 install -Dm644 tools/linuxfs/desktop/kwin_wayland_wrapper "$D/usr/local/bin/kwin_wayland_wrapper"
 install -Dm644 tools/linuxfs/desktop/firefox-droiddeck.js "$D/usr/lib/firefox/defaults/pref/droiddeck.js"
+install -Dm644 tools/linuxfs/desktop/pixelmachine-wallpaper.svg "$D/usr/share/wallpapers/PixelMachine/contents/images/1920x1080.svg"
 ls -lR "$D"

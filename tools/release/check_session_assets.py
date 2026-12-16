@@ -32,6 +32,7 @@ def source_assets(overlay=OVERLAY):
                      'kwin_wayland_wrapper']:
             result[desktop / name] = 'assets/linuxfs/usr/local/bin/' + name
         result[desktop / 'firefox-droiddeck.js'] = 'assets/linuxfs/usr/lib/firefox/defaults/pref/droiddeck.js'
+        result[desktop / 'pixelmachine-wallpaper.svg'] = 'assets/linuxfs/usr/share/wallpapers/PixelMachine/contents/images/1920x1080.svg'
         result[desktop / 'droiddeck-clipboard.desktop'] = 'assets/linuxfs/etc/xdg/autostart/droiddeck-clipboard.desktop'
         result[desktop / 'droiddeck-return-gaming.desktop'] = 'assets/linuxfs/usr/share/applications/droiddeck-return-gaming.desktop'
         result[desktop / 'fastfetch.jsonc'] = 'assets/linuxfs/etc/xdg/fastfetch/config.jsonc'

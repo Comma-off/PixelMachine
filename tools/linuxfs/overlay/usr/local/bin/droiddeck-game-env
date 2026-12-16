@@ -669,18 +669,31 @@ def with_system_settings(text, settings):
     return "\n".join(lines[:section + 1] + block + ([""] if tail else []) + tail) + "\n"
 
 
-# The game ignores -ini: overrides and deletes a writable Engine.ini after reading it, so this runs at every launch.
-def dragon_quest_monsters_4_mesh_detail(exe, env):
+# Unreal's own video player hands Wine's decoder Direct3D textures that come back empty, so its videos are green or
+# black and the game waits for them. This makes it take the frames through ordinary memory.
+ELECTRA_MEMORY = {"Electra.Win.H264UseOldOutputPath": "1", "Electra.Win.H265UseOldOutputPath": "1"}
+
+# By the start of the project's name: what the launch log calls it, and its [SystemSettings].
+UNREAL_SETTINGS = {
+    "dragonquestmonsters4": ("Dragon Quest Monsters 4: full-detail monster meshes", DQM4_MESH_DETAIL),
+    "pukey_goddess_shot_trick": ("Drunken Goddess Reflux: videos through memory", ELECTRA_MEMORY),
+}
+
+
+# Games ignore -ini: overrides and delete a writable Engine.ini after reading it, so this runs at every launch.
+def unreal_settings(exe, env):
     project = Path(store_game_exe(exe)).stem.split("-", 1)[0]
-    if not project.lower().startswith("dragonquestmonsters4"):
+    found = next((value for name, value in UNREAL_SETTINGS.items() if project.lower().startswith(name)), None)
+    if not found:
         return
+    note, settings = found
     prefix = Path(env.get("STEAM_COMPAT_DATA_PATH", "/nonexistent")) / "pfx"
     config = prefix / "drive_c/users/steamuser/AppData/Local" / project / "Saved/Config/Windows/Engine.ini"
     try:
         if not prefix.is_dir():
             return
         text = config.read_text(encoding="utf-8") if config.exists() else ""
-        updated = with_system_settings(text, DQM4_MESH_DETAIL)
+        updated = with_system_settings(text, settings)
         if updated == text:
             return
         config.parent.mkdir(parents=True, exist_ok=True)
@@ -694,9 +707,9 @@ def dragon_quest_monsters_4_mesh_detail(exe, env):
         except BaseException:
             os.unlink(staged)
             raise
-        print("droiddeck-game-env: Dragon Quest Monsters 4: full-detail monster meshes", file=sys.stderr)
+        print("droiddeck-game-env: " + note, file=sys.stderr)
     except (OSError, UnicodeDecodeError) as error:
-        print("droiddeck-game-env: Dragon Quest Monsters 4 mesh detail left as is (%s)" % error, file=sys.stderr)
+        print("droiddeck-game-env: %s: left as is (%s)" % (note, error), file=sys.stderr)
 
 
 UBISOFT_LAUNCHER = "drive_c/Program Files (x86)/Ubisoft/Ubisoft Game Launcher"
@@ -2551,7 +2564,7 @@ def main():
             command = skip_red_launcher(command)
             if len(command) > 2:
                 death_stranding_allocator(app_id, command[2])
-                dragon_quest_monsters_4_mesh_detail(command[2], effective_env)
+                unreal_settings(command[2], effective_env)
             command, companion_env = companion_launch(command, app_id)
             ubisoft_overlay_off(env)
             project_zomboid_jvm(command)

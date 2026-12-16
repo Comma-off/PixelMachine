@@ -46,6 +46,7 @@ object SessionFiles {
         "etc/xdg/autostart/droiddeck-clipboard.desktop" to "etc/xdg/autostart/droiddeck-clipboard.desktop",
         "usr/share/applications/droiddeck-return-gaming.desktop" to "usr/share/applications/droiddeck-return-gaming.desktop",
         "etc/xdg/fastfetch/config.jsonc" to "etc/xdg/fastfetch/config.jsonc",
+        "usr/share/wallpapers/PixelMachine/contents/images/1920x1080.svg" to "usr/share/wallpapers/PixelMachine/contents/images/1920x1080.svg",
     )
 
     private val SERVICE_PACKS = mapOf(

@@ -2256,7 +2256,7 @@ class GameEnvironmentTest(unittest.TestCase):
         self.assertEqual(MODULE["engine_fixes"](game, []), ({}, [], []))
 
     def test_dragon_quest_monsters_4_writes_full_detail_mesh_settings(self):
-        apply = MODULE["dragon_quest_monsters_4_mesh_detail"]
+        apply = MODULE["unreal_settings"]
         wanted = "r.SkeletalMeshLODBias=-4\nr.SkeletalMeshLODRadiusScale=0.25\n"
         for exe, project in (("DragonQuestMonsters4Demo.exe", "DragonQuestMonsters4Demo"),
                              ("DragonQuestMonsters4-Win64-Shipping.exe", "DragonQuestMonsters4")):
@@ -2267,6 +2267,17 @@ class GameEnvironmentTest(unittest.TestCase):
                     apply("/game/" + exe, {"STEAM_COMPAT_DATA_PATH": tmp})
                 self.assertEqual(config.read_text(), "[SystemSettings]\n" + wanted)
 
+    def test_drunken_goddess_reflux_takes_its_video_frames_through_memory(self):
+        for exe in ("PUKEY_GODDESS_SHOT_TRICK.exe", "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"):
+            with self.subTest(exe=exe), tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / "pfx").mkdir()
+                with contextlib.redirect_stderr(io.StringIO()):
+                    MODULE["unreal_settings"]("/game/" + exe, {"STEAM_COMPAT_DATA_PATH": tmp})
+                config = (Path(tmp) / "pfx/drive_c/users/steamuser/AppData/Local/PUKEY_GODDESS_SHOT_TRICK"
+                          / "Saved/Config/Windows/Engine.ini")
+                self.assertEqual(config.read_text(), "[SystemSettings]\nElectra.Win.H264UseOldOutputPath=1\n"
+                                 "Electra.Win.H265UseOldOutputPath=1\n")
+
     def test_dragon_quest_monsters_4_keeps_other_engine_settings(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "pfx").mkdir()
@@ -2275,7 +2286,7 @@ class GameEnvironmentTest(unittest.TestCase):
             config.write_text("[Core.Log]\nLogTemp=Log\n\n[SystemSettings]\nr.Fog=0\nr.SkeletalMeshLODBias=0\n\n[Other]\nKey=1\n")
             config.chmod(0o444)
             with contextlib.redirect_stderr(io.StringIO()):
-                MODULE["dragon_quest_monsters_4_mesh_detail"]("/game/DragonQuestMonsters4Demo.exe", {"STEAM_COMPAT_DATA_PATH": tmp})
+                MODULE["unreal_settings"]("/game/DragonQuestMonsters4Demo.exe", {"STEAM_COMPAT_DATA_PATH": tmp})
             self.assertEqual(config.read_text(), "[Core.Log]\nLogTemp=Log\n\n[SystemSettings]\nr.Fog=0\n"
                              "r.SkeletalMeshLODBias=-4\nr.SkeletalMeshLODRadiusScale=0.25\n\n[Other]\nKey=1\n")
             self.assertEqual(config.stat().st_mode & 0o777, 0o444)
@@ -2305,13 +2316,13 @@ class GameEnvironmentTest(unittest.TestCase):
     def test_dragon_quest_monsters_4_prefix_errors_do_not_stop_the_launch(self):
         errors = io.StringIO()
         with mock.patch.object(Path, "is_dir", side_effect=PermissionError("denied")), contextlib.redirect_stderr(errors):
-            MODULE["dragon_quest_monsters_4_mesh_detail"]("/game/DragonQuestMonsters4Demo.exe", {"STEAM_COMPAT_DATA_PATH": "/compatdata/42"})
+            MODULE["unreal_settings"]("/game/DragonQuestMonsters4Demo.exe", {"STEAM_COMPAT_DATA_PATH": "/compatdata/42"})
         self.assertIn("left as is", errors.getvalue())
 
     def test_other_games_do_not_get_the_dragon_quest_monsters_4_settings(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "pfx").mkdir()
-            MODULE["dragon_quest_monsters_4_mesh_detail"]("/game/DragonQuestMonsters3.exe", {"STEAM_COMPAT_DATA_PATH": tmp})
+            MODULE["unreal_settings"]("/game/DragonQuestMonsters3.exe", {"STEAM_COMPAT_DATA_PATH": tmp})
             self.assertEqual(list((Path(tmp) / "pfx").iterdir()), [])
 
     def test_arkham_city_gets_full_x87_precision_over_the_preset(self):

@@ -46,7 +46,7 @@ var desktops = desktopsForActivity(currentActivity());
 for (var i = 0; i < desktops.length; i++) {
     desktops[i].wallpaperPlugin = "org.kde.image";
     desktops[i].currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
-    desktops[i].writeConfig("Image", "file:///usr/share/wallpapers/DroidDeck");
+    desktops[i].writeConfig("Image", "file:///usr/share/wallpapers/PixelMachine");
 }
 
 var panel = new Panel;
@@ -125,6 +125,12 @@ if [ "$dd_layout_installed" -eq 1 ] && [ "$(cat "$dd_panel_stamp" 2>/dev/null)" 
   if [ ! -f "$dd_panel_rc" ] || mv "$dd_panel_rc" "$dd_panel_backup"; then
     mkdir -p "$(dirname "$dd_panel_stamp")" && echo steamos-2 > "$dd_panel_stamp"
   fi
+fi
+# A desktop still on DroidDeck's wallpaper gets PixelMachine's; one the user picked stays.
+dd_wallpaper=/usr/share/wallpapers/PixelMachine
+if [ -f "$dd_wallpaper/contents/images/1920x1080.svg" ]; then
+  echo '{"KPlugin":{"Id":"PixelMachine","Name":"PixelMachine","License":"GPL-3.0-or-later","Authors":[{"Name":"PixelMachine"}]}}' > "$dd_wallpaper/metadata.json"
+  [ -f "$dd_panel_rc" ] && sed -i -E "s#^Image=(file://)?/usr/share/wallpapers/DroidDeck(/.*)?\$#Image=file://$dd_wallpaper#" "$dd_panel_rc"
 fi
 # startplasma applies this file over the session environment, and keeps what an earlier session wrote.
 kwriteconfig6 --file plasma-localerc --group Formats --key LANG "${LANG:-C.UTF-8}"

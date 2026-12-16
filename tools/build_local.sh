@@ -242,6 +242,8 @@ else
             put tools/linuxfs/desktop/kwin_wayland_wrapper "$d/usr/local/bin/kwin_wayland_wrapper"
             put tools/linuxfs/desktop/firefox-droiddeck.js \
                 "$d/usr/lib/firefox/defaults/pref/droiddeck.js"
+            put tools/linuxfs/desktop/pixelmachine-wallpaper.svg \
+                "$d/usr/share/wallpapers/PixelMachine/contents/images/1920x1080.svg"
 
             bash tools/tegra/prepare-virgl.sh app/src/main/jniLibs/arm64-v8a "$d/usr/local/share/licenses/droiddeck-tegra"
             READELF=aarch64-linux-gnu-readelf bash tools/linuxfs/check-preloads.sh "$d"
