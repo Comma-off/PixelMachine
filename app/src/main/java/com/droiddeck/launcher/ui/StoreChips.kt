@@ -81,7 +81,7 @@ internal fun StateChip(text: String, tone: ChipTone, small: Boolean = false, fra
     val pal = LocalPalette.current
     val (fill, ink) = when (tone) {
         ChipTone.OK -> pal.good.copy(alpha = 0.18f).compositeOver(MaterialTheme.colorScheme.surface) to pal.good
-        ChipTone.BUSY -> pal.signal.copy(alpha = 0.18f) to pal.signal
+        ChipTone.BUSY -> pal.signal.copy(alpha = 0.18f).compositeOver(MaterialTheme.colorScheme.surface) to pal.signal
         ChipTone.WARN -> pal.warning.copy(alpha = 0.18f).compositeOver(MaterialTheme.colorScheme.surface) to pal.warning
         ChipTone.DEAL -> pal.good.copy(alpha = 0.18f).compositeOver(MaterialTheme.colorScheme.surface) to pal.good
         ChipTone.PLAIN -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant

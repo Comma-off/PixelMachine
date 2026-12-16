@@ -1096,7 +1096,7 @@ fun ComponentsPage(
                 .bumpers(onPrevious = { pickTab(layerStep(tab, -1)) }, onNext = { pickTab(layerStep(tab, 1)) }),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.comp_title), fontSize = if (narrow) 22.sp else 26.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1)
+                Text(stringResource(R.string.comp_title), fontSize = if (narrow) 28.sp else 32.sp, fontWeight = FontWeight.ExtraBold, color = colors.onBackground, maxLines = 1)
                 if (!stacked) PageTabs(tab, tabFocus, fill = false, modifier = Modifier.padding(start = 10.dp)) { pickTab(it) }
                 Spacer(Modifier.weight(1f))
                 HopBackChip(onBack)

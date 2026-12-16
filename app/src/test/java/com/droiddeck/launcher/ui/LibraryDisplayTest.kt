@@ -21,8 +21,8 @@ class LibraryDisplayTest {
         LibraryDisplay.load(context)
     }
 
-    @Test fun titleSizeAndRatingsDefaultOff() {
-        assertFalse(LibraryDisplay.title)
+    @Test fun namesShowByDefaultAndSizesAndRatingsDoNot() {
+        assertTrue(LibraryDisplay.title)
         assertFalse(LibraryDisplay.size)
         assertFalse(LibraryDisplay.ratings)
     }
@@ -32,7 +32,7 @@ class LibraryDisplayTest {
         LibraryDisplay.toggleSize(context)
         LibraryDisplay.toggleRatings(context)
         LibraryDisplay.load(context)
-        assertTrue(LibraryDisplay.title)
+        assertFalse(LibraryDisplay.title)
         assertTrue(LibraryDisplay.size)
         assertTrue(LibraryDisplay.ratings)
     }

@@ -114,7 +114,7 @@ internal fun BoxWithConstraintsScope.ShapeArt(art: List<Any>, marks: List<ImageV
     val tall = maxHeight > maxWidth * 0.8f
     val big = if (tall) maxWidth * 0.5f else minOf(maxHeight * 0.62f, maxWidth * 0.34f)
     val spots = if (tall) listOf(Triple(maxWidth * 0.44f, 20.dp, big), Triple(20.dp, 24.dp, big * 0.72f), Triple(maxWidth * 0.27f, 20.dp + big * 0.66f, big * 0.5f))
-        else listOf(Triple(maxWidth - big - 20.dp, 18.dp, big), Triple(maxWidth - big * 1.72f - 20.dp, 22.dp, big * 0.68f), Triple(maxWidth - big * 1.3f - 10.dp, maxHeight - big * 0.6f - 18.dp, big * 0.52f))
+        else listOf(Triple(maxWidth - big - 20.dp, 18.dp, big), Triple(maxWidth - big * 1.72f - 20.dp, 22.dp, big * 0.68f), Triple(maxWidth - big * 0.6f - 18.dp, maxHeight - big * 0.56f - 16.dp, big * 0.56f))
     spots.forEachIndexed { i, (x, y, side) ->
         val (fill, ink) = fills[i]
         val angle = { if (i % 2 == 0) turn else -turn }

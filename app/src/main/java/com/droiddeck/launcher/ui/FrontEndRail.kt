@@ -119,7 +119,7 @@ internal fun BottomBar(
     remember { RailLabels.load(barContext) }
     val iconOnly = !RailLabels.shown
     Row(
-        modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(horizontal = 12.dp, vertical = 8.dp),
+        modifier.fillMaxWidth().background(if (LocalFrost.current != null) Color.Transparent else MaterialTheme.colorScheme.background).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         BoxWithConstraints(Modifier.weight(1f).clip(RoundedCornerShape(32.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(horizontal = 6.dp)) {
@@ -164,7 +164,8 @@ private fun RailPlay(elsewhere: Boolean, enabled: Boolean, onPlay: () -> Unit) {
     val src = remember { MutableInteractionSource() }
     val pressed by src.collectIsPressedAsState()
     val corner by animateFloatAsState(if (pressed) 12f else 20f, Motion.sp(0.6f, 800f), label = "fabCorner")
-    AnimatedVisibility(elsewhere, enter = expandVertically(Motion.sp(0.75f)) + fadeIn(Motion.tw(220)), exit = shrinkVertically(Motion.tw(220)) + fadeOut(Motion.tw(160))) {
+    // The slot stays while the button is away, so the destinations never move.
+    Box(Modifier.size(width = 56.dp, height = 64.dp)) { AnimatedVisibility(elsewhere, enter = fadeIn(Motion.tw(220)) + androidx.compose.animation.scaleIn(Motion.sp(0.7f), initialScale = 0.6f), exit = fadeOut(Motion.tw(160)) + androidx.compose.animation.scaleOut(Motion.tw(160), targetScale = 0.6f)) {
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier.padding(bottom = 8.dp).size(56.dp).clip(RoundedCornerShape(corner.coerceAtLeast(0f).dp))
@@ -173,7 +174,7 @@ private fun RailPlay(elsewhere: Boolean, enabled: Boolean, onPlay: () -> Unit) {
                 .clickable(interactionSource = src, indication = LocalIndication.current, enabled = enabled, role = Role.Button, onClick = onPlay)
                 .testTag("rail-play").semantics { contentDescription = label },
         ) { Icon(Icons.Filled.PlayArrow, null, tint = if (enabled) colors.onPrimaryContainer else colors.onSurfaceVariant, modifier = Modifier.size(28.dp)) }
-    }
+    } }
 }
 
 @Composable

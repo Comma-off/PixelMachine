@@ -138,6 +138,8 @@ internal fun OptionsSheet(
         if (input.inputMode == InputMode.Keyboard) focusSoon { front?.items?.get(back.control) ?: FocusRequester.Default }
     }
     val shown = tab.coerceIn(0, tabs.lastIndex)
+    val layout = rememberLauncherTabLayout()
+    val orientation = androidx.compose.ui.platform.LocalConfiguration.current.orientation
     val chips = remember(tabs.size) { List(tabs.size) { FocusRequester() } }
     val settled = remember { SheetBeat(listOf(Animatable(1f))) }
     SideSheet(open, onClose = { onOpen(false) }, returnFocus = returnFocus, tag = "options-sheet") {
@@ -147,7 +149,7 @@ internal fun OptionsSheet(
                 SmallIconButton(Icons.Filled.Close, stringResource(R.string.common_close), tint = MaterialTheme.colorScheme.onSurfaceVariant) { onOpen(false) }
             }
         }
-        SheetChips(tabs.map { it.second }, shown, chips) { tab = it }
+        SheetChips(tabs.map { it.second }, shown, chips, useDropdown = { width -> layout.usesLiftSheetDropdown(width, tabs.size, orientation) }) { tab = it }
         AnimatedContent(
             shown, transitionSpec = { fadeIn(Motion.tw(220, 60)) togetherWith fadeOut(Motion.tw(120)) },
             modifier = Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp), label = "optionsTab",

@@ -52,6 +52,21 @@ private fun RatedLibrary() {
     }
     PreviewHost { FrontEndScreen(sampleState(navigate = "games", storesSort = "metacriticDesc"), sampleActions) }
 }
+@DroidDeckPreviews @Composable private fun DesktopTabPreview() = Launcher("desktop")
+@DroidDeckPreviews @Composable private fun MorePreview() = Launcher(NavTabs.MORE)
+@DroidDeckPreviews @Composable private fun GamePreview() = Launcher("app:620")
+@DroidDeckPreviews @Composable private fun OptionsSheetPreview() = PreviewHost {
+    OptionsSheet(
+        "steam", androidx.compose.ui.res.stringResource(R.string.games_play_steam), modeSheetTabs(steam = true).map { it to sheetTabLabel(it) },
+        open = true, onOpen = {}, returnFocus = androidx.compose.ui.focus.FocusRequester(),
+    ) {
+        val host = rememberMenuHost()
+        SettingsGroup(sheetTabLabel(it)) {
+            ToggleRow(host, "sample", androidx.compose.ui.res.stringResource(R.string.setup_animations), null, true) {}
+            ChoiceRow(host, "choice", androidx.compose.ui.res.stringResource(R.string.setup_app_scale), androidx.compose.ui.res.stringResource(R.string.setup_app_scale_hint), listOf(1 to "100%"), 1) {}
+        }
+    }
+}
 @DroidDeckPreviews @Composable private fun StoresPreview() = Launcher("stores")
 @DroidDeckPreviews @Composable private fun DownloadsPreview() = Launcher("downloads")
 @DroidDeckPreviews @Composable private fun SettingsPreview() = Launcher("setup")
@@ -233,6 +248,15 @@ internal val previewCases: List<PreviewCase> = portsPreviewCases + componentsPre
     PreviewCase("stores", storesLoaded) { Launcher("stores") },
     PreviewCase("downloads") { Launcher("downloads") },
     PreviewCase("settings") { Launcher("setup") },
+    PreviewCase("settings-launcher") {
+        androidx.compose.runtime.remember { SetupTabs.openSection = SettingsSection.LAUNCHER }
+        Launcher("setup")
+    },
+    PreviewCase("steam-empty") { Launcher("steam", games = emptyList()) },
+    PreviewCase("desktop") { Launcher("desktop") },
+    PreviewCase("more") { Launcher(NavTabs.MORE) },
+    PreviewCase("game", storesLoaded) { Launcher("app:620") },
+    PreviewCase("options-sheet") { OptionsSheetPreview() },
     PreviewCase("runtime-missing") { Launcher("setup", ready = false) },
     PreviewCase("frosted-steam-tab") { FrostedLauncher("steam") },
     PreviewCase("frosted-library", storesLoaded) { FrostedLauncher("games") },

@@ -60,7 +60,7 @@ class PortraitLayoutTest {
         assertEquals(root.left, pane.left)
         assertEquals(root.right, pane.right)
         assertTrue(steam.top >= pane.bottom)
-        assertEquals(root.bottom - 4.dp, steam.bottom)
+        assertEquals(root.bottom - 12.dp, steam.bottom)
         compose.onNodeWithText("Count 0").performClick()
         compose.runOnIdle { portrait.value = false }
         compose.mainClock.advanceTimeBy(1_000)
@@ -83,7 +83,7 @@ class PortraitLayoutTest {
         val selected = mutableStateOf("steam")
         compose.setContent {
             DroidDeckTheme {
-                BottomBar(stateWithAppsAndSession, selected.value, { selected.value = it }, {}, actions, Modifier.size(320.dp, 64.dp))
+                BottomBar(stateWithAppsAndSession, selected.value, { selected.value = it }, {}, actions, Modifier.size(320.dp, 80.dp))
             }
         }
         compose.mainClock.advanceTimeBy(1_000)
@@ -103,7 +103,7 @@ class PortraitLayoutTest {
         val context = org.robolectric.RuntimeEnvironment.getApplication()
         RailLabels.set(context, false)
         compose.setContent {
-            DroidDeckTheme { BottomBar(state, "steam", {}, {}, actions, Modifier.size(480.dp, 64.dp)) }
+            DroidDeckTheme { BottomBar(state, "steam", {}, {}, actions, Modifier.size(480.dp, 80.dp)) }
         }
         compose.mainClock.advanceTimeBy(1_000)
         compose.onNodeWithText("Library").assertDoesNotExist()

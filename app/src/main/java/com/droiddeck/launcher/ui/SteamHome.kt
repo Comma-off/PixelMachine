@@ -196,7 +196,7 @@ internal fun SteamHome(s: FrontEndState, a: FrontEndActions, modifier: Modifier)
     Box(modifier) {
         StartPage(Modifier) { wide ->
             if (wide) {
-                val tall = (maxHeight * 0.56f).coerceIn(232.dp, 380.dp)
+                val tall = (maxHeight * 0.6f).coerceIn(324.dp, 400.dp)
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     hero(Modifier.weight(1.7f).height(tall))
                     HomePlaces(s, a, 1, Modifier.weight(1f))

@@ -355,6 +355,14 @@ private fun AnimatedThemeHue(speed: Int, label: String): Float = key(speed) {
 private fun DroidDeckThemePalette(solid: Palette, appScale: Int, frost: FrostChoice?, content: @Composable () -> Unit) {
     val look = frost?.let { frostLook(solid, it) }
     val p = if (look == null) solid else solid.frosted(look)
+    val view = androidx.compose.ui.platform.LocalView.current
+    val light = solid.background.luminance() > 0.5f
+    // Dark system bar icons over a light page, and the other way round.
+    SideEffect {
+        val window = generateSequence(view.context) { (it as? android.content.ContextWrapper)?.baseContext }
+            .filterIsInstance<android.app.Activity>().firstOrNull()?.window ?: return@SideEffect
+        androidx.core.view.WindowCompat.getInsetsController(window, view).run { isAppearanceLightStatusBars = light; isAppearanceLightNavigationBars = light }
+    }
     val baseDensity = LocalDensity.current
     val baseConfiguration = LocalConfiguration.current
     val density = remember(baseDensity, appScale) { scaledAppDensity(baseDensity, appScale) }
