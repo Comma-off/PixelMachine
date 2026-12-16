@@ -219,10 +219,10 @@ object HomeApp {
         runCatching {
             @Suppress("DEPRECATION")
             fun idOf(task: android.app.ActivityManager.AppTask) =
-                if (Build.VERSION.SDK_INT >= 29) task.taskInfo.taskId else task.taskInfo.persistentId
+                task.taskInfo?.let { if (Build.VERSION.SDK_INT >= 29) it.taskId else it.persistentId }
             val tasks = activity.getSystemService(android.app.ActivityManager::class.java).appTasks
             val task = tasks.firstOrNull { idOf(it) == activity.taskId } ?: return
-            val excluded = task.taskInfo.baseIntent.flags and Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS != 0
+            val excluded = (task.taskInfo?.baseIntent?.flags ?: 0) and Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS != 0
             val step = recentsStep(hidden, id in owned, excluded)
             if (step == RecentsStep.NONE) return
             if (step != RecentsStep.FORGET) task.setExcludeFromRecents(step == RecentsStep.HIDE)
@@ -266,7 +266,7 @@ object HomeApp {
         val frontEnd = FrontEndActivity::class.java.name
         val tasks = runCatching { context.getSystemService(android.app.ActivityManager::class.java)?.appTasks }.getOrNull().orEmpty()
         val own = tasks.firstOrNull { task ->
-            runCatching { task.taskInfo.let { it.baseIntent.component?.className == frontEnd && it.topActivity?.className == frontEnd } }
+            runCatching { task.taskInfo?.let { it.baseIntent.component?.className == frontEnd && it.topActivity?.className == frontEnd } == true }
                 .getOrDefault(false)
         }
         val launch = Intent(intent).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)

@@ -196,6 +196,6 @@ internal fun GlideDropdownMenu(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     FocusGlideWindow { overlay ->
-        DropdownMenu(expanded, onDismissRequest, modifier.then(overlay), offset, scrollState, properties, content)
+        DropdownMenu(expanded, onDismissRequest, modifier.then(overlay), offset, scrollState, properties, content = content)
     }
 }

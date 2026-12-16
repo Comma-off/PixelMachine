@@ -115,7 +115,7 @@ internal fun canNavigateUp(currentDir: File, currentRoot: File): Boolean =
 internal fun backExitsAtRootHop(currentDir: File, currentRoot: File, previous: Pair<File, File>): Boolean =
     currentDir == currentRoot && previous.first == previous.second
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun FileManagerScreen(
     pickMode: Boolean = false,

@@ -24,7 +24,7 @@ class DiscordPresenceTest {
         val assets = activity.getJSONObject("assets")
         assertEquals("https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg", assets.getString("large_image"))
         assertEquals("Hades", assets.getString("large_text"))
-        assertTrue(assets.getString("small_image").endsWith("/artwork/discord/droiddeck-icon.png"))
+        assertTrue(assets.getString("small_image").endsWith("/artwork/discord/pixelmachine-icon.png"))
     }
 
     @Test
@@ -43,7 +43,7 @@ class DiscordPresenceTest {
     fun aGameWithoutSteamArtUsesTheDroidDeckIcon() {
         val assets = DiscordPresence.activity(DiscordPresence.Status("Dolphin", null, null), 0).getJSONObject("assets")
 
-        assertTrue(assets.getString("large_image").endsWith("/artwork/discord/droiddeck-icon.png"))
+        assertTrue(assets.getString("large_image").endsWith("/artwork/discord/pixelmachine-icon.png"))
         assertFalse(assets.has("small_image"))
     }
 

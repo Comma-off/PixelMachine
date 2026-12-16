@@ -277,7 +277,7 @@ object DualScreenPanel {
         runCatching {
             manager.appTasks.firstOrNull {
                 @Suppress("DEPRECATION")
-                (if (android.os.Build.VERSION.SDK_INT >= 29) it.taskInfo.taskId else it.taskInfo.persistentId) == task
+                it.taskInfo?.let { info -> if (android.os.Build.VERSION.SDK_INT >= 29) info.taskId else info.persistentId } == task
             }?.moveToFront() ?: manager.moveTaskToFront(task, 0)
         }
     }

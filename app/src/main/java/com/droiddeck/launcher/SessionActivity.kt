@@ -8126,7 +8126,7 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
         val tasks = runCatching { getSystemService(android.app.ActivityManager::class.java)?.appTasks }.getOrNull().orEmpty()
         for (task in tasks) {
             runCatching {
-                val info = task.taskInfo
+                val info = task.taskInfo ?: error("The task has gone")
                 @Suppress("DEPRECATION")
                 val id = if (android.os.Build.VERSION.SDK_INT >= 29) info.taskId else info.persistentId
                 val base = info.baseIntent
@@ -8145,7 +8145,7 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
         finish()
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode != REQUEST_BLUETOOTH || grantResults.firstOrNull() != android.content.pm.PackageManager.PERMISSION_GRANTED) return
         steamController?.stop()
