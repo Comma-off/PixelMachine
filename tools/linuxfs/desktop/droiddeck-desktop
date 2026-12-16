@@ -183,6 +183,10 @@ for entry in org.kde.discover.notifier geoclue-demo-agent gmenudbusmenuproxy; do
   [ -e "$HOME/.config/autostart/$entry.desktop" ] ||
     printf '[Desktop Entry]\nType=Application\nName=%s\nHidden=true\n' "$entry" > "$HOME/.config/autostart/$entry.desktop"
 done
+# Android's shared storage is mounted at ~/Storage. File search would read every photo and download on the phone.
+if [ -z "$(kreadconfig6 --file baloofilerc --group General --key 'exclude folders' 2>/dev/null)" ]; then
+  kwriteconfig6 --file baloofilerc --group General --key 'exclude folders' "$HOME/Storage/"
+fi
 skel_done=$HOME/.local/share/droiddeck/skel-copied
 if [ -d /etc/skel ] && [ ! -e "$skel_done" ]; then
   cp -rn /etc/skel/. "$HOME/" 2>/dev/null

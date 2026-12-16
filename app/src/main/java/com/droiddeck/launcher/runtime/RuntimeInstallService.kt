@@ -27,6 +27,7 @@ class RuntimeInstallService : Service() {
             stopSelf(startId)
             return START_NOT_STICKY
         }
+        val awake = SetupAwake.hold(this)
         Thread({
             val manager = getSystemService(NotificationManager::class.java)
             var shown = ""
@@ -36,8 +37,12 @@ class RuntimeInstallService : Service() {
                     manager?.notify(NOTIFICATION_ID, notification(stage, percent))
                 }
             }
-            if (removal) LinuxRuntimeInstaller.attach(progress)
-            else LinuxRuntimeInstaller.install(applicationContext, release!!, progress)
+            try {
+                if (removal) LinuxRuntimeInstaller.attach(progress)
+                else LinuxRuntimeInstaller.install(applicationContext, release!!, progress)
+            } finally {
+                awake()
+            }
             @Suppress("DEPRECATION")
             stopForeground(true)
             stopSelf(startId)
@@ -134,11 +139,17 @@ class RuntimeInstallService : Service() {
             packageStage = title
             packagePercent = -1
             packageHolds.incrementAndGet()
+            val awake = SetupAwake.hold(context)
             val intent = Intent(context, RuntimeInstallService::class.java).setAction(ACTION_PACKAGE)
             runCatching { if (Build.VERSION.SDK_INT >= 26) context.startForegroundService(intent) else context.startService(intent) }
                 .onFailure { android.util.Log.w("RuntimeInstallService", "package install runs without a foreground service: $it") }
             val released = java.util.concurrent.atomic.AtomicBoolean()
-            return { if (released.compareAndSet(false, true)) packageHolds.decrementAndGet() }
+            return {
+                if (released.compareAndSet(false, true)) {
+                    packageHolds.decrementAndGet()
+                    awake()
+                }
+            }
         }
 
         fun packageProgress(stage: String, percent: Int) {

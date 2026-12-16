@@ -1441,6 +1441,9 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
         applyLauncherFullscreen()
         updates.start()
         setContent {
+            val settingUp by com.droiddeck.launcher.runtime.SetupAwake.active.collectAsState()
+            val content = androidx.compose.ui.platform.LocalView.current
+            androidx.compose.runtime.SideEffect { content.keepScreenOn = settingUp }
             val prootPack by com.droiddeck.launcher.core.AddonPack.PROOT.state.collectAsState()
             androidx.compose.runtime.LaunchedEffect(prootPack) {
                 if (prootPack == com.droiddeck.launcher.core.AddonPack.State.Ready && installed == null) refresh()
