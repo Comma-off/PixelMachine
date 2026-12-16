@@ -328,7 +328,7 @@ private fun NpuStatePill(state: NpuState) {
 @Composable
 private fun GameArt(game: Library.SteamGame, modifier: Modifier) {
     val art = game.hero ?: game.art
-    Box(modifier.aspectRatio(16f / 9f).clip(RoundedCornerShape(10.dp)).background(artBrush(hueOf(game.name)))) {
+    Box(modifier.aspectRatio(16f / 9f).clip(RoundedCornerShape(16.dp)).background(artBrush(hueOf(game.name)))) {
         if (art != null) AsyncImage(model = art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
     }
 }
@@ -400,7 +400,7 @@ private fun NpuOverview(
                 ) {
                     Box(
                         contentAlignment = Alignment.Center,
-                        modifier = Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(pal.signal.copy(alpha = 0.14f)),
+                        modifier = Modifier.size(48.dp).clip(RoundedCornerShape(20.dp)).background(pal.signal.copy(alpha = 0.14f)),
                     ) { Icon(Icons.Filled.Memory, contentDescription = null, tint = pal.signal, modifier = Modifier.size(28.dp)) }
                     Column(Modifier.weight(1f)) {
                         Text(npu?.device.orEmpty(), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -465,7 +465,7 @@ private fun LiveTile(value: String, caption: String, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier.clip(RoundedCornerShape(12.dp)).background(colors.surfaceVariant).padding(vertical = 8.dp, horizontal = 6.dp),
+        modifier = modifier.clip(RoundedCornerShape(20.dp)).background(colors.surfaceVariant).padding(vertical = 8.dp, horizontal = 6.dp),
     ) {
         Text(value, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1)
         Text(caption, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, maxLines = 1)

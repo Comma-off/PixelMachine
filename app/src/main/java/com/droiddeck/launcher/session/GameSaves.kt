@@ -33,7 +33,7 @@ object GameSaves {
 
     private const val USER = "steamuser"
 
-    fun savesDir(): File = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "DroidDeck/Saves")
+    fun savesDir(): File = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "PixelMachine/Saves")
     private fun backupsDir(): File = File(savesDir(), "backups")
 
     fun game(context: Context, game: Library.SteamGame): Game {

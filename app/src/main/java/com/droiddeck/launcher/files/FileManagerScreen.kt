@@ -747,7 +747,7 @@ fun FileManagerScreen(
             val currentDriveLabel = stringResource(describeLocation(currentDir).driveLabel)
             val driveChipAlpha = if (showFavorites) 0.45f else 1f
             Box {
-                val driveChipShape = RoundedCornerShape(8.dp)
+                val driveChipShape = RoundedCornerShape(12.dp)
                 Text(
                     text = "  $currentDriveLabel  ▾",
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = driveChipAlpha),

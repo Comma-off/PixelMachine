@@ -769,7 +769,7 @@
     <string name="hud_temp_red_battery">電池變紅溫度</string>
     <string name="hud_group_more">更多</string>
     <string name="hud_export">HUD 診斷</string>
-    <string name="hud_export_hint">將 HUD 讀取的所有感測器報告儲存到 Downloads/DroidDeck。</string>
+    <string name="hud_export_hint">將 HUD 讀取的所有感測器報告儲存到 Downloads/PixelMachine。</string>
     <string name="hud_export_button">儲存</string>
     <string name="hud_export_done">已儲存到 %1$s</string>
     <string name="hud_export_failed">無法儲存 HUD 報告。</string>
@@ -1630,7 +1630,7 @@
         <item quantity="other">已從 %2$s 匯入 %1$d 個檔案到 %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="other">已從 %2$s 匯入 %1$d 個檔案到 %3$s。舊存檔已備份到 Download/DroidDeck/Saves/backups</item>
+        <item quantity="other">已從 %2$s 匯入 %1$d 個檔案到 %3$s。舊存檔已備份到 Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">請先關閉工作階段，以免遊戲在匯入期間使用外掛</string>
     <string name="main_addons_importing">正在匯入外掛到 %1$s</string>
@@ -2122,7 +2122,7 @@
     <string name="bottom_telemetry_send_close">請先關閉 %1$s 再變更此項。</string>
     <string name="bottom_telemetry_send_failed">無法變更 %1$s 的設定。</string>
     <string name="bottom_telemetry_send_menu">%1$s：請在遊戲設定中開啟 %2$s，IP 設為 127.0.0.1，連接埠設為 %3$d。</string>
-    <string name="bottom_shots_where">儲存至 Pictures/DroidDeck。Steam 螢幕擷取畫面也會顯示在這裡。</string>
+    <string name="bottom_shots_where">儲存至 Pictures/PixelMachine。Steam 螢幕擷取畫面也會顯示在這裡。</string>
     <string name="bottom_shots_take">擷取螢幕畫面</string>
     <string name="bottom_shots_saved">已儲存螢幕擷取畫面。</string>
     <string name="bottom_shots_failed">無法擷取螢幕畫面。</string>
@@ -2787,11 +2787,11 @@
     <string name="setup_rail_labels">側邊欄標籤</string>
     <string name="setup_rail_labels_hint">在側邊欄圖示下方顯示名稱。關閉可讓側邊欄更窄。</string>
     <string name="setup_agent_pet">助理寵物</string>
-    <string name="setup_agent_pet_hint">DeeDee 會浮動顯示在啟動器與遊戲上方，並顯示助理目前正在做的事。</string>
+    <string name="setup_agent_pet_hint">Pixie 會浮動顯示在啟動器與遊戲上方，並顯示助理目前正在做的事。</string>
     <string name="setup_agent_pet_float">顯示在其他應用程式上層</string>
-    <string name="setup_agent_pet_float_hint">讓 DeeDee 浮動顯示在所有應用程式上方，並在該處開啟與 DeeDee 的聊天視窗</string>
+    <string name="setup_agent_pet_float_hint">讓 Pixie 浮動顯示在所有應用程式上方，並在該處開啟與 Pixie 的聊天視窗</string>
     <string name="setup_agent_pet_allow">允許</string>
-    <string name="agent_pet_open">與 DeeDee 聊天</string>
+    <string name="agent_pet_open">與 Pixie 聊天</string>
     <string name="library_display">顯示</string>
     <string name="library_display_larger">較大的卡片</string>
     <string name="library_display_smaller">較小的卡片</string>

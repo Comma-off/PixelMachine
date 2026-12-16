@@ -29,7 +29,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -139,7 +138,7 @@ internal fun CompanionsPage(modifier: Modifier) {
         }
         when {
             library.catalog == null && !library.catalogFailed && cards.isEmpty() ->
-                LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 16.dp).height(3.dp))
+                LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 16.dp))
             else -> {
                 val level = LibraryDisplay.level
                 LazyVerticalGrid(
@@ -177,7 +176,7 @@ private fun CompanionTile(card: CompanionCard, names: Map<Long, String>, first: 
     val offer = card.offer
     Column(
         Modifier.fillMaxWidth().testTag("companion-card-${offer.id}").paneItem("companion:${offer.id}").then(if (first) Modifier.paneEntry() else Modifier)
-            .clip(RoundedCornerShape(10.dp)).glideBorder(hot, RoundedCornerShape(10.dp), pal.signal, pal.line)
+            .clip(RoundedCornerShape(16.dp)).glideBorder(hot, RoundedCornerShape(16.dp), pal.signal, pal.line)
             .hoverable(src).clickable(role = Role.Button, interactionSource = src, indication = LocalIndication.current, onClick = onOpen)
             .controllerConfirm(onClick = onOpen),
     ) {
@@ -190,9 +189,9 @@ private fun CompanionTile(card: CompanionCard, names: Map<Long, String>, first: 
                     offer.installed -> stringResource(R.string.companions_filter_installed) to ChipTone.PLAIN
                     else -> null
                 }
-                if (state != null) Box(Modifier.align(Alignment.TopStart).padding(6.dp).clip(RoundedCornerShape(6.dp))
+                if (state != null) Box(Modifier.align(Alignment.TopStart).padding(6.dp).clip(RoundedCornerShape(10.dp))
                     .background(Color.Black.copy(alpha = 0.7f)).testTag("companion-state-${offer.id}")) {
-                    StateChip(headingUppercase(state.first), state.second, small = true)
+                    StateChip(state.first, state.second, small = true)
                 }
             },
         ) {
@@ -243,7 +242,7 @@ private fun CompanionDetail(card: CompanionCard, library: CompanionLibrary, jobs
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(if (stacked) 14.dp else 22.dp), modifier = Modifier.padding(top = 8.dp)) {
-                Box(Modifier.width(if (stacked) 150.dp else 280.dp).aspectRatio(1240f / 1080f).clip(RoundedCornerShape(12.dp)).background(artBrush(hueOf(offer.name)))) {
+                Box(Modifier.width(if (stacked) 150.dp else 280.dp).aspectRatio(1240f / 1080f).clip(RoundedCornerShape(20.dp)).background(artBrush(hueOf(offer.name)))) {
                     if (offer.art != null) AsyncImage(model = offer.art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize())
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {

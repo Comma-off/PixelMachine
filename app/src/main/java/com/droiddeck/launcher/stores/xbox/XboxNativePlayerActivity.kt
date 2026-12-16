@@ -210,7 +210,7 @@ class XboxNativePlayerActivity : ComponentActivity() {
         super.onStart()
         backgroundEnd?.let { root.removeCallbacks(it); log("back before the stream was ended") }
         backgroundEnd = null
-        if (endedInBackground && notice == null) showNotice("The stream ended while DroidDeck was in the background",
+        if (endedInBackground && notice == null) showNotice("The stream ended while PixelMachine was in the background",
             "Cloud sessions are closed after ${BACKGROUND_GRACE_MS / 1000} s away, before Android pauses the app. Restart the " +
                 "stream to play again: the game starts over, unsaved progress is lost.", webPlayer = false)
     }
@@ -621,9 +621,9 @@ class XboxNativePlayerActivity : ComponentActivity() {
                             XboxMenuEntry("‹  Back", null) { menuPage = "" }
                             fgModes.forEachIndexed { i, mode ->
                                 XboxMenuEntry((if (current.frameGen == mode) "✓  " else "") + fgName(mode), when (mode) {
-                                    XboxNativeVideo.FG_DDFG -> "DroidDeck's own frame generation (DDFG); doubles the shown frame rate"
+                                    XboxNativeVideo.FG_DDFG -> "PixelMachine's own frame generation (DDFG); doubles the shown frame rate"
                                     XboxNativeVideo.FG_ZEROFG, XboxNativeVideo.FG_ZEROFG3, XboxNativeVideo.FG_ZEROFG4 ->
-                                        "ZeroFG frame generation, built into DroidDeck; the frame-rate target caps the output"
+                                        "ZeroFG frame generation, built into PixelMachine; the frame-rate target caps the output"
                                     XboxNativeVideo.FG_LSFG, XboxNativeVideo.FG_LSFG3, XboxNativeVideo.FG_LSFG4 ->
                                         "Lossless Scaling frame generation from the Steam installation; the frame-rate target caps the output"
                                     else -> "Show the stream's own frames only"

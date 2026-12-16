@@ -264,7 +264,7 @@ public final class Downloader {
         p.setProperty("etag", identity.etag);
         p.setProperty("sha256", expectedSha256 == null ? "" : expectedSha256.toLowerCase(java.util.Locale.ROOT));
         try (FileOutputStream out = new FileOutputStream(marker)) {
-            p.store(out, "DroidDeck partial download validator");
+            p.store(out, "PixelMachine partial download validator");
         } catch (IOException e) {
             marker.delete();
             Log.w(TAG, "cannot persist download validator", e);
@@ -426,7 +426,7 @@ public final class Downloader {
         connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
         connection.setReadTimeout(readTimeoutMs);
         connection.setInstanceFollowRedirects(true);
-        connection.setRequestProperty("User-Agent", "DroidDeck-Android");
+        connection.setRequestProperty("User-Agent", "PixelMachine-Android");
         return connection;
     }
 }

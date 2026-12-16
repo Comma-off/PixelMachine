@@ -281,7 +281,7 @@ private fun MapsSection(appId: Long, game: String, name: String?, revision: Int,
                 tag = "guides-map", onClick = { onOpenMap(map.file) },
                 leading = {
                     AsyncImage(model = map.file, contentDescription = null, contentScale = ContentScale.Crop,
-                        modifier = Modifier.size(64.dp, 40.dp).clip(RoundedCornerShape(6.dp)))
+                        modifier = Modifier.size(64.dp, 40.dp).clip(RoundedCornerShape(10.dp)))
                 },
             )
         }
@@ -337,7 +337,7 @@ private fun GuideReaderPanel(
             image?.let { img -> SecondaryButton(stringResource(R.string.bottom_guides_pin), compact = true, modifier = Modifier.testTag("bottom-guides-pin")) { onPin(img); image = null } }
             if (!local) SecondaryButton(stringResource(R.string.game_env_save), compact = true, modifier = Modifier.testTag("bottom-guides-save")) { view?.let(onSave) }
         }
-        Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = 6.dp).clip(RoundedCornerShape(14.dp)).border(1.dp, pal.line, RoundedCornerShape(14.dp))) {
+        Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = 6.dp).clip(RoundedCornerShape(20.dp)).border(1.dp, pal.line, RoundedCornerShape(20.dp))) {
             GuideReader(url, scroll, onPlace, onStopped, onView = { view = it }, onImage = { image = it })
         }
     }
@@ -351,7 +351,7 @@ internal fun GuideRow(guide: SteamGuides.Guide, onOpen: () -> Unit) {
         listOfNotNull(guide.author.takeIf { it.isNotEmpty() }, "★".repeat(guide.stars).takeIf { it.isNotEmpty() }).joinToString(" · "),
         tag = "guide-${guide.id}", onClick = onOpen,
         leading = {
-            Box(Modifier.size(40.dp).clip(RoundedCornerShape(6.dp)).background(pal.line)) {
+            Box(Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)).background(pal.line)) {
                 if (guide.preview != null) AsyncImage(model = guide.preview, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             }
         },
@@ -479,8 +479,8 @@ private fun MapViewer(file: File, onBack: () -> Unit, onDelete: () -> Unit) {
             SecondaryButton(stringResource(R.string.common_delete), compact = true, modifier = Modifier.testTag("guides-map-delete"), onClick = onDelete)
         }
         Box(
-            Modifier.weight(1f).fillMaxWidth().padding(bottom = 6.dp).clip(RoundedCornerShape(14.dp)).background(Color.Black)
-                .border(1.dp, pal.line, RoundedCornerShape(14.dp))
+            Modifier.weight(1f).fillMaxWidth().padding(bottom = 6.dp).clip(RoundedCornerShape(20.dp)).background(Color.Black)
+                .border(1.dp, pal.line, RoundedCornerShape(20.dp))
                 .pointerInput(file) {
                     detectTransformGestures { _, pan, zoom, _ ->
                         scale = (scale * zoom).coerceIn(1f, MAX_ZOOM)

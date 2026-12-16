@@ -94,7 +94,6 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
@@ -1143,7 +1142,7 @@ internal fun GameZoomRow(
             steps = GAME_ZOOM_INTERVALS - 1,
             interactionSource = source,
             modifier = track("game-zoom-slider").fillMaxWidth().heightIn(min = 48.dp)
-                .glideBorder(focused, RoundedCornerShape(10.dp), pal.signal)
+                .glideBorder(focused, RoundedCornerShape(16.dp), pal.signal)
                 .testTag("game-zoom-slider")
                 .semantics { contentDescription = label; stateDescription = value }
                 .onPreviewKeyEvent { event ->
@@ -1269,7 +1268,7 @@ private fun DrawerSessionPage(host: MenuHost, a: DrawerActions, track: (String) 
                 leading = {
                     app.icon?.let { icon ->
                         Image(bitmap = icon.asImageBitmap(), contentDescription = null,
-                            modifier = Modifier.size(26.dp).clip(RoundedCornerShape(6.dp)))
+                            modifier = Modifier.size(26.dp).clip(RoundedCornerShape(10.dp)))
                     }
                 },
             ) { onLaunch(app) }
@@ -1318,7 +1317,7 @@ private fun DrawerActionButton(text: String, icon: androidx.compose.ui.graphics.
     val pal = LocalPalette.current
     val source = remember { MutableInteractionSource() }
     val hot = source.collectIsFocusedAsState().value || source.collectIsHoveredAsState().value
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(12.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -1342,8 +1341,8 @@ internal fun DrawerOutlineButton(text: String, modifier: Modifier = Modifier, pr
     OutlinedButton(
         onClick = onClick,
         interactionSource = source,
-        modifier = modifier.controllerConfirm(onClick = onClick).focusGlide(RoundedCornerShape(12.dp)),
-        shape = RoundedCornerShape(12.dp),
+        modifier = modifier.controllerConfirm(onClick = onClick).focusGlide(RoundedCornerShape(20.dp)),
+        shape = RoundedCornerShape(20.dp),
         contentPadding = PaddingValues(horizontal = 12.dp),
         border = BorderStroke(1.dp, colors.outline),
         colors = ButtonDefaults.outlinedButtonColors(containerColor = if (hot) pal.signal.copy(alpha = 0.16f) else Color.Transparent),
@@ -1384,8 +1383,8 @@ private fun DrawerBumper(label: String, description: String, modifier: Modifier 
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = src.collectIsFocusedAsState().value || src.collectIsHoveredAsState().value
-    val ring = RoundedCornerShape(10.dp)
-    val cap = RoundedCornerShape(7.dp)
+    val ring = RoundedCornerShape(16.dp)
+    val cap = RoundedCornerShape(12.dp)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier.size(44.dp).clip(ring)
@@ -1440,13 +1439,13 @@ private fun DrawerPageTabs(page: SessionDrawerPage, pages: List<SessionDrawerPag
                         .then(if (scrolling) Modifier else Modifier.offset(x = ((index - middle) * spacing + lean).dp))
                         .size(tab.dp)
                         .graphicsLayer { scaleX = scale; scaleY = scale; this.alpha = alpha }
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(24.dp))
                         .background(
                             Brush.radialGradient(
                                 listOf(pal.signal.copy(alpha = 0.34f * glow), pal.signal.copy(alpha = 0.10f * glow), Color.Transparent),
                             ),
                         )
-                        .glideBorder(focused, RoundedCornerShape(16.dp), colors.onBackground)
+                        .glideBorder(focused, RoundedCornerShape(24.dp), colors.onBackground)
                         .semantics { contentDescription = pageDescription }
                         .testTag("drawer-tab-${item.name.lowercase()}")
                         .hoverable(source)
@@ -1481,7 +1480,7 @@ private fun DrawerMoreBack(title: String, modifier: Modifier, parent: String = s
     val pal = LocalPalette.current
     val source = remember { MutableInteractionSource() }
     val hot = source.collectIsFocusedAsState().value || source.collectIsHoveredAsState().value
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(20.dp)
     val label = stringResource(R.string.drawer_more_back, parent)
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1581,7 +1580,7 @@ private fun MenuGlyphButton(glyph: String, description: String, modifier: Modifi
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = src.collectIsFocusedAsState().value || src.collectIsHoveredAsState().value
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(12.dp)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier.size(40.dp).clip(shape)
@@ -1609,7 +1608,7 @@ private fun DrawerMorePage(host: MenuHost, pages: List<SessionDrawerPage>, a: Dr
         for (item in pages) {
             val source = remember { MutableInteractionSource() }
             val hot = source.collectIsFocusedAsState().value || source.collectIsHoveredAsState().value
-            val shape = RoundedCornerShape(12.dp)
+            val shape = RoundedCornerShape(20.dp)
             val open = { onOpen(item) }
             Row(
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -2780,7 +2779,7 @@ private fun ConfirmChoice(label: String, danger: Boolean, enabled: Boolean, modi
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = src.collectIsFocusedAsState().value || src.collectIsHoveredAsState().value
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(28.dp)
     val accent = if (danger) colors.error else pal.signal
     Box(
         contentAlignment = Alignment.Center,

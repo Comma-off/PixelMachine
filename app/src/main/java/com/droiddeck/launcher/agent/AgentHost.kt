@@ -68,16 +68,16 @@ object AgentHost {
 
     /** Where the agent runs and what the user sees, which no file in the checkout tells it. */
     @VisibleForTesting
-    internal const val BRIEF = "You run inside DroidDeck on the user's handheld, in its Linux userland (Ubuntu under proot, aarch64), " +
-        "and the user talks to you from DroidDeck's Agent tab, often on a small screen, so keep replies short. " +
-        "DroidDeck's rules for working here are in your global instructions file (~/.claude/CLAUDE.md or ~/.codex/AGENTS.md); " +
+    internal const val BRIEF = "You run inside PixelMachine on the user's handheld, in its Linux userland (Ubuntu under proot, aarch64), " +
+        "and the user talks to you from PixelMachine's Agent tab, often on a small screen, so keep replies short. " +
+        "PixelMachine's rules for working here are in your global instructions file (~/.claude/CLAUDE.md or ~/.codex/AGENTS.md); " +
         "if they are not loaded, read ${AgentSetup.CTL}/AGENTS.md before acting on the device. " +
         "Never kill by a command-line pattern (pkill -f, pgrep -f piped to kill): your own command line holds the user's message, so the pattern matches you. " +
         "Files the user attaches are listed at the end of their message, under /root/.cache/droiddeck/attachments. " +
         "To have the user pick between options, end your reply with a fenced code block whose language is choices, one short option per line, " +
-        "and end your turn: DroidDeck shows them as buttons and sends the one picked as the next message. " +
+        "and end your turn: PixelMachine shows them as buttons and sends the one picked as the next message. " +
         "To show the user an image (a screenshot, a mockup, a chart), put ![what it shows](/absolute/path.png) on a line of its own: " +
-        "DroidDeck draws the file in the chat."
+        "PixelMachine draws the file in the chat."
 
     val entries = mutableStateListOf<Entry>()
     val queue = mutableStateListOf<Queued>()

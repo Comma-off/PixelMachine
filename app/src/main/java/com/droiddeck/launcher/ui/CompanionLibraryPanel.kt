@@ -47,10 +47,10 @@ internal object CompanionUi {
     /** The package list, opened from the bar over a running companion page. */
     val libraryOpen = mutableStateOf(false)
 
-    fun importDir(): File = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "DroidDeck/Companions")
+    fun importDir(): File = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "PixelMachine/Companions")
 
     /** The import folder as players find it in a file manager. */
-    const val IMPORT_DIR_LABEL = "Download/DroidDeck/Companions"
+    const val IMPORT_DIR_LABEL = "Download/PixelMachine/Companions"
 }
 
 /** One companion as the list shows it: installed, offered by the catalog, or both. */
@@ -338,7 +338,7 @@ private fun OfferAction(offer: CompanionOffer, busy: Boolean, actions: Companion
 
 @Composable
 private fun OfferArt(offer: CompanionOffer) {
-    Box(Modifier.size(64.dp, 40.dp).clip(RoundedCornerShape(6.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
+    Box(Modifier.size(64.dp, 40.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
         if (offer.art != null) AsyncImage(model = offer.art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(64.dp, 40.dp))
     }
 }

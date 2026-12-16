@@ -95,7 +95,7 @@ fun HudText(text: String, color: String = "mint", opacity: Int = 70) {
                     Brush.verticalGradient(
                         listOf(accent.copy(alpha = wash * 0.28f), Color.Black.copy(alpha = wash * 0.72f)),
                     ),
-                    RoundedCornerShape(8.dp),
+                    RoundedCornerShape(12.dp),
                 )
                 .padding(horizontal = 8.dp, vertical = 5.dp),
         ) {
@@ -286,9 +286,9 @@ private fun CancelHint(onCancel: () -> Unit, modifier: Modifier = Modifier) {
     val hot = src.collectIsHoveredAsState().value || src.collectIsFocusedAsState().value
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(22.dp))
+        modifier = modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(28.dp))
             .background(if (hot) colors.onBackground.copy(alpha = 0.08f) else Color.Transparent)
-            .glideBorder(hot, RoundedCornerShape(22.dp), LocalPalette.current.signal)
+            .glideBorder(hot, RoundedCornerShape(28.dp), LocalPalette.current.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onCancel)
             .padding(horizontal = 12.dp),
     ) {

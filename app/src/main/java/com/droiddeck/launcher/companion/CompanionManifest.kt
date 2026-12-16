@@ -145,7 +145,7 @@ data class CompanionManifest(
             }
             require(uri.host in LOOPBACK) { "link must stay on 127.0.0.1" }
             require(uri.port in 1024..65535) { "link port must be 1024 to 65535" }
-            require(!(listen && transport == Transport.WS)) { "DroidDeck cannot listen for WebSocket mods yet; use tcp:// or connect" }
+            require(!(listen && transport == Transport.WS)) { "PixelMachine cannot listen for WebSocket mods yet; use tcp:// or connect" }
             val framing = when (json.optString("framing", "lines")) {
                 "lines" -> Framing.LINES
                 else -> throw IllegalArgumentException("framing must be lines")

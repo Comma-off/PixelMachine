@@ -12,13 +12,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.boundingRect
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.rotate
-import kotlin.math.atan2
-import kotlin.math.cos
-import kotlin.math.sin
-import kotlin.math.sqrt
+import com.droiddeck.launcher.hud.PixelMark
 
 @Composable
 internal fun LogoThrobber(modifier: Modifier = Modifier, running: Boolean = true) {
@@ -50,12 +51,15 @@ internal fun LogoThrobber(modifier: Modifier = Modifier, running: Boolean = true
         fun px(x: Float, y: Float) = Offset((x - LogoShape.LEFT) * s, y * s)
         val centre = px(LogoShape.CX, LogoShape.CY)
         LogoShape.left(left, bend, ::px)
-        LogoShape.right(right, ::px)
+        LogoShape.right(right, bend, ::px)
+        // Pixels swell into dots while the core turns, and settle back into the letter.
+        drawPath(left, ink)
+        drawPath(right, ink)
+        val half = LogoShape.BALL * s * (2f - ballScale)
         rotate(turn, centre) {
-            drawPath(left, ink)
-            drawPath(right, ink)
+            val core = LogoShape.pixel(centre - Offset(half, half), centre + Offset(half, half), 0.3f)
+            drawRoundRect(ball, core.boundingRect.topLeft, core.boundingRect.size, core.topLeftCornerRadius)
         }
-        drawCircle(ball, radius = LogoShape.BALL * s * ballScale, center = centre)
     }
 }
 
@@ -68,89 +72,34 @@ private const val LOOP_MS = 1900
 private val Settle = CubicBezierEasing(0.5f, 0f, 0.3f, 1f)
 private val Turn = CubicBezierEasing(0.65f, 0f, 0.35f, 1f)
 
+/** The pixel P in its own units, for the places that animate it. The core sits at ([CX], [CY]). */
 internal object LogoShape {
-    const val LEFT = -55.98f
-    const val WIDTH = 239.92f
-    const val HEIGHT = 223.72f
-    const val CX = 63.98f
-    const val CY = 111.86f
-    const val BALL = 55.98f
-    private const val OUTER = 111.86f
-    private const val INNER = 71.81f
-    private const val SQUARE_X = -31.98f
-    private const val SPLIT_LEFT = 56.055f
-    private const val SPLIT_RIGHT = 71.885f
+    const val LEFT = 0f
+    const val WIDTH = PixelMark.CELL * PixelMark.COLUMNS
+    const val HEIGHT = PixelMark.CELL * PixelMark.ROWS
+    val CX = (PixelMark.core.first + 0.5f) * PixelMark.CELL
+    val CY = (PixelMark.core.second + 0.5f) * PixelMark.CELL
+    /** Half of the core's side. */
+    const val BALL = PixelMark.CELL * PixelMark.SIDE / 2f
 
-    private class Pt(val x: Float, val y: Float)
+    /** The stem; [bend] turns its pixels from squares at 0 to dots at 1. */
+    fun left(path: Path, bend: Float, px: (Float, Float) -> Offset) = pixels(path, PixelMark.stem, bend, px)
 
-    private fun at(a: Double, r: Float) = Pt((CX + r * cos(a)).toFloat(), (CY + r * sin(a)).toFloat())
-    private fun angle(x: Float, y: Float) = atan2((y - CY).toDouble(), (x - CX).toDouble())
-    private fun leftward(a: Double) = if (a < 0) a else a - 2 * Math.PI
+    fun right(path: Path, bend: Float = 0f, px: (Float, Float) -> Offset) = pixels(path, PixelMark.bowl, bend, px)
 
-    private val rays: List<Double> = run {
-        val top = angle(SPLIT_LEFT, 0f)
-        val topCorner = angle(SQUARE_X, 0f)
-        val bottomCorner = leftward(angle(SQUARE_X, HEIGHT))
-        val bottom = leftward(angle(SPLIT_LEFT, HEIGHT))
-        fun span(a: Double, b: Double, n: Int) = List(n) { i -> a + (b - a) * i / (n - 1) }
-        span(top, topCorner, 9).dropLast(1) + span(topCorner, bottomCorner, 25).dropLast(1) + span(bottomCorner, bottom, 9)
-    }
-
-    private val square: List<Pt> = rays.map { a ->
-        val c = cos(a)
-        val sn = sin(a)
-        val hits = buildList {
-            if (c < -1e-9) add((SQUARE_X - CX) / c)
-            if (sn < -1e-9) add((0f - CY) / sn)
-            if (sn > 1e-9) add((HEIGHT - CY) / sn)
-        }
-        val t = hits.minOrNull() ?: 0.0
-        Pt((CX + t * c).toFloat(), (CY + t * sn).toFloat())
-    }.toMutableList().also { it[0] = Pt(SPLIT_LEFT, 0f); it[it.lastIndex] = Pt(SPLIT_LEFT, HEIGHT) }
-
-    private val arc: List<Pt> = rays.map { at(it, OUTER) }.toMutableList().also {
-        val dy = sqrt(OUTER * OUTER - (SPLIT_LEFT - CX) * (SPLIT_LEFT - CX))
-        it[0] = Pt(SPLIT_LEFT, CY - dy)
-        it[it.lastIndex] = Pt(SPLIT_LEFT, CY + dy)
-    }
-
-    private val leftInner: List<Pt> = run {
-        val dx = (SPLIT_LEFT - CX).toDouble()
-        val dy = sqrt(INNER * INNER - dx * dx)
-        val from = atan2(dy, dx)
-        val to = atan2(-dy, dx) + 2 * Math.PI
-        List(rays.size) { i -> at(from + (to - from) * i / (rays.size - 1), INNER) }
-    }
-
-    private val rightHalf: List<Pt> = run {
-        val dx = (SPLIT_RIGHT - CX).toDouble()
-        val oy = sqrt(OUTER * OUTER - dx * dx)
-        val iy = sqrt(INNER * INNER - dx * dx)
-        val outerFrom = atan2(-oy, dx)
-        val outerTo = atan2(oy, dx)
-        val innerFrom = atan2(iy, dx)
-        val innerTo = atan2(-iy, dx)
-        List(40) { i -> at(outerFrom + (outerTo - outerFrom) * i / 39, OUTER) } +
-            List(40) { i -> at(innerFrom + (innerTo - innerFrom) * i / 39, INNER) }
-    }
-
-    fun left(path: Path, bend: Float, px: (Float, Float) -> Offset) {
+    private fun pixels(path: Path, cells: List<Pair<Int, Int>>, bend: Float, px: (Float, Float) -> Offset) {
         path.reset()
-        square.forEachIndexed { i, q ->
-            val r = arc[i]
-            val o = px(q.x + (r.x - q.x) * bend, q.y + (r.y - q.y) * bend)
-            if (i == 0) path.moveTo(o.x, o.y) else path.lineTo(o.x, o.y)
+        for ((column, row) in cells) {
+            val x = (column + 0.5f) * PixelMark.CELL
+            val y = (row + 0.5f) * PixelMark.CELL
+            path.addRoundRect(pixel(px(x - BALL, y - BALL), px(x + BALL, y + BALL), bend))
         }
-        for (q in leftInner) px(q.x, q.y).let { path.lineTo(it.x, it.y) }
-        path.close()
     }
 
-    fun right(path: Path, px: (Float, Float) -> Offset) {
-        path.reset()
-        rightHalf.forEachIndexed { i, q ->
-            val o = px(q.x, q.y)
-            if (i == 0) path.moveTo(o.x, o.y) else path.lineTo(o.x, o.y)
-        }
-        path.close()
+    fun pixel(topLeft: Offset, bottomRight: Offset, bend: Float): RoundRect {
+        val side = bottomRight.x - topLeft.x
+        return RoundRect(Rect(topLeft, bottomRight), CornerRadius(side * (CORNER + (0.5f - CORNER) * bend.coerceIn(0f, 1f))))
     }
+
+    private const val CORNER = PixelMark.CORNER / PixelMark.SIDE
 }

@@ -41,7 +41,6 @@ import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.CircularProgressIndicator
 import com.droiddeck.launcher.ui.GlideAlertDialog as AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -132,8 +131,8 @@ private data class ProfileEditorState(
 
 private val GOLD = Color(0xFFF2C66D)
 private val QUEUED = Color(0xFFFFB86B)
-private val ROW_SHAPE = RoundedCornerShape(10.dp)
-private val LAYER_SHAPE = RoundedCornerShape(12.dp)
+private val ROW_SHAPE = RoundedCornerShape(16.dp)
+private val LAYER_SHAPE = RoundedCornerShape(20.dp)
 
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
@@ -852,7 +851,7 @@ fun ComponentsPage(
             }
             val protonCard: @Composable (Modifier) -> Unit = { m ->
                 TabCard(m) {
-                    Column(Modifier.fillMaxWidth().pressable(RoundedCornerShape(16.dp)) { pickTab(PROTON_TAB) }) {
+                    Column(Modifier.fillMaxWidth().pressable(RoundedCornerShape(24.dp)) { pickTab(PROTON_TAB) }) {
                         cardHeading(stringResource(R.string.comp_overview_windows)) {
                             Text(stringResource(R.string.comp_overview_installed, views.size), fontSize = 12.sp, color = colors.onSurfaceVariant)
                         }
@@ -864,7 +863,7 @@ fun ComponentsPage(
             }
             val gamesCard: @Composable (Modifier) -> Unit = { m ->
                 TabCard(m) {
-                    Column(Modifier.fillMaxWidth().pressable(RoundedCornerShape(16.dp)) { pickTab(COMP_GAMES_TAB) }) {
+                    Column(Modifier.fillMaxWidth().pressable(RoundedCornerShape(24.dp)) { pickTab(COMP_GAMES_TAB) }) {
                         cardHeading(stringResource(R.string.comp_games_heading)) {
                             Text(gameSummaries.size.toString(), fontSize = 12.sp, color = colors.onSurfaceVariant)
                         }
@@ -875,7 +874,7 @@ fun ComponentsPage(
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
                     )
                     gameSummaries.take(3).forEach { (g, chips) ->
-                        TwoLine(g.name, chips.joinToString(" · "), modifier = Modifier.pressable(RoundedCornerShape(12.dp)) {
+                        TwoLine(g.name, chips.joinToString(" · "), modifier = Modifier.pressable(RoundedCornerShape(20.dp)) {
                             pickTab(COMP_GAMES_TAB); selectedGameKey = g.profileKey
                         })
                     }
@@ -1250,8 +1249,8 @@ private fun InUseBar(queued: Boolean, sentence: String, note: String, onCancel: 
     val pal = LocalPalette.current
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).background(colors.surface)
-            .border(1.dp, pal.line, RoundedCornerShape(12.dp)).padding(horizontal = 14.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(20.dp)).background(colors.surface)
+            .border(1.dp, pal.line, RoundedCornerShape(20.dp)).padding(horizontal = 14.dp, vertical = 8.dp),
     ) {
         Box(Modifier.size(8.dp).background(if (queued) QUEUED else pal.good, CircleShape))
         Text(sentence, fontSize = 14.sp, color = colors.onBackground, maxLines = maxLines, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
@@ -1269,7 +1268,7 @@ private fun RowGroup(title: String, content: @Composable ColumnScope.() -> Unit)
             Text(title.uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp, color = colors.onSurfaceVariant, maxLines = 1)
             Box(Modifier.weight(1f).height(1.dp).background(pal.line))
         }
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.surface).border(1.dp, pal.line, RoundedCornerShape(14.dp)), content = content)
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(colors.surface).border(1.dp, pal.line, RoundedCornerShape(20.dp)), content = content)
     }
 }
 
@@ -1570,9 +1569,9 @@ internal fun ToolIcon(icon: ImageVector, description: String, busy: Boolean = fa
     val hot = rememberHot(src)
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
+        modifier = Modifier.size(44.dp).clip(RoundedCornerShape(20.dp))
             .background(if (hot) pal.signal.copy(alpha = 0.16f) else Color.Transparent)
-            .glideBorder(hot, RoundedCornerShape(12.dp), pal.signal, pal.line2)
+            .glideBorder(hot, RoundedCornerShape(20.dp), pal.signal, pal.line2)
             .hoverable(src).clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = src, indication = null, enabled = enabled, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick),
     ) {
@@ -1589,9 +1588,9 @@ private fun SmallButton(text: String, enabled: Boolean = true, accent: Boolean =
     val hot = rememberHot(src) && enabled
     Box(
         contentAlignment = Alignment.Center,
-        modifier = modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(10.dp))
+        modifier = modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(16.dp))
             .background(if (hot) pal.signal else colors.surfaceVariant)
-            .glideBorder(hot, RoundedCornerShape(10.dp), colors.onBackground, pal.line2, restWidth = 2.dp)
+            .glideBorder(hot, RoundedCornerShape(16.dp), colors.onBackground, pal.line2, restWidth = 2.dp)
             .hoverable(src).clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = src, indication = null, enabled = enabled, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),
@@ -1621,7 +1620,7 @@ private fun Tag(text: String) {
             "STORED" -> stringResource(R.string.comp_tag_stored)
             else -> text.lowercase().replaceFirstChar { it.uppercase() }
         }, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = fg, maxLines = 1,
-        modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(bg).padding(horizontal = 7.dp, vertical = 1.dp),
+        modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(bg).padding(horizontal = 7.dp, vertical = 1.dp),
     )
 }
 
@@ -1719,9 +1718,9 @@ private fun ChannelToggle(nightly: Boolean, enabled: Boolean, other: Int = R.str
     val state = stringResource(if (nightly) other else R.string.comp_channel_stable)
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp),
-        modifier = Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(10.dp))
+        modifier = Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(16.dp))
             .background(colors.surfaceVariant)
-            .glideBorder(hot, RoundedCornerShape(10.dp), colors.onBackground, pal.line2, restWidth = 2.dp)
+            .glideBorder(hot, RoundedCornerShape(16.dp), colors.onBackground, pal.line2, restWidth = 2.dp)
             .hoverable(src).toggleable(value = nightly, interactionSource = src, indication = null, enabled = enabled, role = Role.Switch, onValueChange = { onFlip() })
             .controllerConfirm(enabled = enabled, onClick = onFlip)
             .semantics { stateDescription = state }
@@ -1731,7 +1730,7 @@ private fun ChannelToggle(nightly: Boolean, enabled: Boolean, other: Int = R.str
             Text(
                 stringResource(label), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
                 color = if (on) (if (hot) pal.onSignal else pal.signal) else colors.onSurfaceVariant,
-                modifier = Modifier.clip(RoundedCornerShape(7.dp))
+                modifier = Modifier.clip(RoundedCornerShape(12.dp))
                     .background(if (on) (if (hot) pal.signal else pal.signal.copy(alpha = 0.16f)) else Color.Transparent)
                     .padding(horizontal = 10.dp, vertical = 6.dp),
             )

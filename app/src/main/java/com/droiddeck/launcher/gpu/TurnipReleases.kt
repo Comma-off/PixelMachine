@@ -164,7 +164,7 @@ object TurnipReleases {
         c.connectTimeout = 15_000
         c.readTimeout = 20_000
         c.setRequestProperty("Accept", "application/vnd.github+json")
-        c.setRequestProperty("User-Agent", "DroidDeck-app")
+        c.setRequestProperty("User-Agent", "PixelMachine-app")
         try {
             val code = c.responseCode
             if (code == 403 || code == 429) throw IOException(context.getString(R.string.turnip_rate_limited))

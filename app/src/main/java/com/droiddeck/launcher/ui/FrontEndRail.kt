@@ -120,7 +120,7 @@ internal fun BottomBar(
         BoxWithConstraints(Modifier.weight(1f)) {
             val itemWidth = (maxWidth / keys.size).coerceIn(56.dp, 88.dp)
             Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).onPlaced { content[0] = it }) {
-                if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Horizontal, corner = 14.dp, fill = 0.14f, outline = 0f)
+                if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Horizontal, fill = 0.26f, outline = 0f)
                 Row(Modifier.selectableGroup().padding(vertical = 4.dp), horizontalArrangement = Arrangement.Center) {
                     NavigationItems(s, shown, compact = true, iconOnly = iconOnly, height = if (iconOnly) 48.dp else 56.dp, width = itemWidth,
                         place = { key -> Modifier.onGloballyPositioned { item -> content[0]?.let { bounds[key] = it.localBoundingBoxOf(item) }; Hops.railBounds[key] = item.boundsInRoot() } },
@@ -171,7 +171,7 @@ internal fun SideRail(
         val tint = androidx.compose.runtime.rememberUpdatedState(LocalPalette.current.signal)
         val content = remember { arrayOfNulls<LayoutCoordinates>(1) }
         Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).onPlaced { content[0] = it }) {
-        if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Vertical, corner = 14.dp, fill = 0.14f, outline = 0f)
+        if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Vertical, fill = 0.26f, outline = 0f)
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -284,7 +284,7 @@ private fun RailItem(
         else if (frontFocus.focusedRail == key) frontFocus.focusedRail = null
     }
     val fg by animateColorAsState(
-        if (current) pal.signal else if (focused || hovered) colors.onBackground else colors.onSurfaceVariant,
+        if (current) colors.onBackground else if (focused || hovered) colors.onBackground else colors.onSurfaceVariant,
         Motion.tw(220), label = "railFg",
     )
     val fill by animateColorAsState(
@@ -304,9 +304,9 @@ private fun RailItem(
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .size(width = width, height = height)
             .bringIntoViewRequester(bringIntoView)
-            .clip(Shape14)
+            .clip(CircleShape)
             .background(fill)
-            .glideBorder(focused, Shape14, pal.signal)
+            .glideBorder(focused, CircleShape, pal.signal)
             .hoverable(src)
             .selectable(selected = current, interactionSource = src, indication = LocalIndication.current, role = Role.Tab, onClick = onClick)
             .then(if (iconOnly) Modifier.semantics { contentDescription = label } else Modifier),
@@ -324,7 +324,7 @@ private fun RailItem(
             if (count > 9) "9+" else count.toString(),
             fontSize = 10.sp, fontWeight = FontWeight.Bold, color = pal.onSignal, maxLines = 1,
             modifier = Modifier.align(Alignment.TopEnd).padding(top = if (iconOnly) 4.dp else 6.dp, end = if (iconOnly) 5.dp else 12.dp)
-                .landingPop().clip(RoundedCornerShape(8.dp)).background(pal.signal).padding(horizontal = 5.dp, vertical = 1.dp),
+                .landingPop().clip(RoundedCornerShape(12.dp)).background(pal.signal).padding(horizontal = 5.dp, vertical = 1.dp),
         )
     }
 }

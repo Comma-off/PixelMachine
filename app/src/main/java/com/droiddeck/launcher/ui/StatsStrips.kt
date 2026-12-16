@@ -135,7 +135,7 @@ internal fun Sparkline(values: List<Float>, min: Float, max: Float, color: Color
 @Composable
 internal fun StatsCard(title: String?, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val pal = LocalPalette.current
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(20.dp)
     Column(
         modifier.clip(shape).background(pal.surface).border(1.dp, pal.primary.copy(alpha = 0.22f), shape).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -197,7 +197,7 @@ private class LineItem(val priority: Int, val content: @Composable () -> Unit)
 @Composable
 internal fun LineStrip(d: StripData, modifier: Modifier = Modifier) {
     val pal = LocalPalette.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(20.dp)
     val m = d.metrics
     val s = d.device
     val items = ArrayList<LineItem>()
@@ -298,7 +298,7 @@ private fun PanelStrip(d: StripData) {
     val pal = LocalPalette.current
     val colors = MaterialTheme.colorScheme
     val accent = pal.primary
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(28.dp)
     Row(
         Modifier.fillMaxWidth().clip(shape).background(pal.surface).border(2.dp, accent, shape).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -354,7 +354,7 @@ private fun RowScope.HistoryTile(label: String, color: Color, value: String, uni
     val pal = LocalPalette.current
     val colors = MaterialTheme.colorScheme
     Column(
-        Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).background(pal.surface)
+        Modifier.weight(1f).clip(RoundedCornerShape(20.dp)).background(pal.surface)
             .drawBehind { drawRect(color, topLeft = Offset.Zero, size = Size(size.width, 3.dp.toPx())) }
             .padding(start = 10.dp, end = 10.dp, top = 9.dp, bottom = 6.dp),
     ) {
@@ -391,7 +391,7 @@ private fun RowScope.RingTile(label: String, color: Color, fraction: Float?, cen
     val pal = LocalPalette.current
     val colors = MaterialTheme.colorScheme
     Row(
-        Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).background(pal.surface).padding(8.dp),
+        Modifier.weight(1f).clip(RoundedCornerShape(20.dp)).background(pal.surface).padding(8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) {

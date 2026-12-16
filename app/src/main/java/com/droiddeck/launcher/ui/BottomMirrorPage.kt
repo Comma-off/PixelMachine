@@ -163,7 +163,7 @@ internal fun MirrorPanel(actions: BottomPageActions) {
             Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, indication = null) { MirrorOptions.open.value = false },
             contentAlignment = Alignment.TopEnd,
         ) {
-            val shape = RoundedCornerShape(16.dp)
+            val shape = RoundedCornerShape(24.dp)
             Column(
                 Modifier.padding(12.dp).widthIn(max = 380.dp).fillMaxWidth().testTag("bottom-mirror-options").clip(shape).background(MaterialTheme.colorScheme.background)
                     .border(1.dp, pal.line, shape).clickable(remember { MutableInteractionSource() }, indication = null) {}
@@ -239,7 +239,7 @@ private fun MirrorEditor(
                 }
                 return@BoxWithConstraints
             }
-            Box(Modifier.aspectRatio(image.width.toFloat() / image.height).clip(RoundedCornerShape(8.dp))) {
+            Box(Modifier.aspectRatio(image.width.toFloat() / image.height).clip(RoundedCornerShape(12.dp))) {
                 Image(image, null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
                 Canvas(Modifier.fillMaxSize().pointerInput(Unit) {
                     detectDragGestures(

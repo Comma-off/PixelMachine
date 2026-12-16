@@ -70,7 +70,7 @@ internal fun SourceChip(source: String, small: Boolean = false, modifier: Modifi
     Text(
         label ?: sourceLabel(source), fontSize = if (small) 10.sp else 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.4.sp,
         color = c.ink, maxLines = 1,
-        modifier = modifier.clip(RoundedCornerShape(6.dp)).background(c.fill)
+        modifier = modifier.clip(RoundedCornerShape(10.dp)).background(c.fill)
             .padding(horizontal = if (small) 6.dp else 8.dp, vertical = if (small) 1.dp else 2.dp),
     )
 }
@@ -85,7 +85,7 @@ internal fun StateChip(text: String, tone: ChipTone, small: Boolean = false, fra
         ChipTone.DEAL -> Color(0xFF1E3A1A) to Color(0xFF9BE27A)
         ChipTone.PLAIN -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
     }
-    val shape = RoundedCornerShape(6.dp)
+    val shape = RoundedCornerShape(10.dp)
     Box(Modifier.clip(shape).background(fill)) {
         if (fraction != null) ChipFill(fraction, key, ink.copy(alpha = 0.26f))
         Text(

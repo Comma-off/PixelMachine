@@ -158,7 +158,7 @@ private fun FlathubHero(s: FrontEndState, ring: Int) {
     }
     val busy = StoreState.busy == "setup"
     BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = if (narrow) 14.dp else 22.dp).padding(top = if (narrow) 10.dp else 14.dp)) {
-        val shape = RoundedCornerShape(20.dp)
+        val shape = RoundedCornerShape(28.dp)
         Box(Modifier.fillMaxWidth().height(maxHeight.coerceAtLeast(320.dp)).clip(shape).background(colors.background).border(1.dp, pal.line, shape)) {
             androidx.compose.animation.Crossfade(icons, animationSpec = Motion.tw(600), label = "flathubWall") { tiles ->
                 val ground = Brush.linearGradient(listOf(Color(0xFF0B2E2B), Color(0xFF0B2E2B)))
@@ -222,7 +222,7 @@ private fun SetupButton(s: FrontEndState, busy: Boolean, full: Dp, ring: Int, on
     }
     if (ff != null) LaunchedEffect(Unit) { if (inputMode.inputMode == InputMode.Keyboard) focusSoon { ff.primary } }
     val width = androidx.compose.ui.unit.lerp(restW.coerceAtLeast(120.dp), full, grow)
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(20.dp)
     val shimmer = rememberInfiniteTransition(label = "setupShimmer")
     val sweep by shimmer.animateFloat(-0.3f, 1.3f, infiniteRepeatable(tween(1400, easing = LinearEasing), RepeatMode.Restart), label = "sweep")
     val stage = StoreState.stage ?: stringResource(R.string.store_starting)
@@ -389,7 +389,7 @@ private fun FlathubChips(mode: String, modes: List<String>, installed: Int, upda
                             }
                             .heightIn(min = 44.dp).clip(shape)
                             .background(if (under) Color.Transparent else colors.surface)
-                            .shownBar(on, pal.signal)
+                            .shownFill(on, pal.signal)
                             .glideBorder(hot, shape, pal.signal, if (under) Color.Transparent else pal.line)
                             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Tab) { onPick(m) }
                             .controllerConfirm { onPick(m) }
@@ -403,7 +403,7 @@ private fun FlathubChips(mode: String, modes: List<String>, installed: Int, upda
                         if (count >= 0) Text(
                             count.toString(), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = pal.onSignal, maxLines = 1,
                             modifier = Modifier.then(if (m == MODE_INSTALLED) Modifier.landingPop(FlathubMotion.landed) else Modifier)
-                                .clip(RoundedCornerShape(8.dp)).background(pal.signal).padding(horizontal = 6.dp, vertical = 1.dp),
+                                .clip(RoundedCornerShape(12.dp)).background(pal.signal).padding(horizontal = 6.dp, vertical = 1.dp),
                         )
                     }
                 }
@@ -525,7 +525,7 @@ private fun AppCard(app: CardApp, size: Dp, first: Boolean, cards: HashMap<Strin
     val hot = rememberHot(src)
     val pressed by src.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.96f else if (hot) 1.03f else 1f, Motion.sp(0.5f, Spring.StiffnessMedium), label = "cardScale")
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(24.dp)
     val installed = StoreState.installed.any { it.id == app.id }
     val update = app.id in StoreState.updates
     val busy = StoreState.busy == app.id
@@ -723,7 +723,7 @@ private fun SmallLink(text: String, enabled: Boolean = true, onClick: () -> Unit
     Text(
         text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
         color = if (!enabled) colors.onSurfaceVariant.copy(alpha = 0.5f) else if (hot) colors.onBackground else colors.onSurfaceVariant,
-        modifier = Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(8.dp)).glideBorder(hot, RoundedCornerShape(8.dp), pal.signal)
+        modifier = Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(12.dp)).glideBorder(hot, RoundedCornerShape(12.dp), pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, enabled = enabled, role = Role.Button, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick).padding(horizontal = 8.dp, vertical = 12.dp),
     )

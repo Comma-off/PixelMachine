@@ -771,7 +771,7 @@
     <string name="hud_temp_red_battery">Akku rot ab</string>
     <string name="hud_group_more">Mehr</string>
     <string name="hud_export">HUD-Diagnose</string>
-    <string name="hud_export_hint">Speichert einen Bericht zu allen Sensoren, die das HUD ausliest, unter Downloads/DroidDeck.</string>
+    <string name="hud_export_hint">Speichert einen Bericht zu allen Sensoren, die das HUD ausliest, unter Downloads/PixelMachine.</string>
     <string name="hud_export_button">Speichern</string>
     <string name="hud_export_done">Gespeichert unter %1$s</string>
     <string name="hud_export_failed">Der HUD-Bericht konnte nicht gespeichert werden.</string>
@@ -1632,8 +1632,8 @@
         <item quantity="other">%1$d Dateien aus %2$s in %3$s importiert</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="one">%1$d Datei aus %2$s in %3$s importiert. Alte Spielstände gesichert unter Download/DroidDeck/Saves/backups</item>
-        <item quantity="other">%1$d Dateien aus %2$s in %3$s importiert. Alte Spielstände gesichert unter Download/DroidDeck/Saves/backups</item>
+        <item quantity="one">%1$d Datei aus %2$s in %3$s importiert. Alte Spielstände gesichert unter Download/PixelMachine/Saves/backups</item>
+        <item quantity="other">%1$d Dateien aus %2$s in %3$s importiert. Alte Spielstände gesichert unter Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Schließe zuerst die Sitzung, damit das Spiel seine Addons während des Imports nicht verwendet</string>
     <string name="main_addons_importing">Addons werden in %1$s importiert</string>
@@ -2140,7 +2140,7 @@
     <string name="bottom_telemetry_send_close">Schließe %1$s, um dies zu ändern.</string>
     <string name="bottom_telemetry_send_failed">Die Einstellungen von %1$s konnten nicht geändert werden.</string>
     <string name="bottom_telemetry_send_menu">%1$s: Aktiviere %2$s in den Spieleinstellungen mit IP 127.0.0.1 und Port %3$d.</string>
-    <string name="bottom_shots_where">Gespeichert in Pictures/DroidDeck. Steam-Screenshots werden hier ebenfalls angezeigt.</string>
+    <string name="bottom_shots_where">Gespeichert in Pictures/PixelMachine. Steam-Screenshots werden hier ebenfalls angezeigt.</string>
     <string name="bottom_shots_take">Screenshot aufnehmen</string>
     <string name="bottom_shots_saved">Screenshot gespeichert.</string>
     <string name="bottom_shots_failed">Screenshot konnte nicht aufgenommen werden.</string>
@@ -2808,11 +2808,11 @@
     <string name="setup_rail_labels">Seitenleisten-Beschriftungen</string>
     <string name="setup_rail_labels_hint">Namen unter den Symbolen der Seitenleiste anzeigen. Ausschalten für eine schmalere Seitenleiste.</string>
     <string name="setup_agent_pet">Agenten-Begleiter</string>
-    <string name="setup_agent_pet_hint">DeeDee schwebt über dem Launcher und Spielen und zeigt, was der Agent gerade tut.</string>
+    <string name="setup_agent_pet_hint">Pixie schwebt über dem Launcher und Spielen und zeigt, was der Agent gerade tut.</string>
     <string name="setup_agent_pet_float">Über anderen Apps</string>
-    <string name="setup_agent_pet_float_hint">DeeDee über allen Apps schweben lassen und den Chat dort öffnen</string>
+    <string name="setup_agent_pet_float_hint">Pixie über allen Apps schweben lassen und den Chat dort öffnen</string>
     <string name="setup_agent_pet_allow">Erlauben</string>
-    <string name="agent_pet_open">Mit DeeDee chatten</string>
+    <string name="agent_pet_open">Mit Pixie chatten</string>
     <string name="library_display">Anzeige</string>
     <string name="library_display_larger">Größere Karten</string>
     <string name="library_display_smaller">Kleinere Karten</string>

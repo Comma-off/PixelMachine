@@ -546,7 +546,7 @@ private fun GameTitle(title: String, logo: Any?, titleSize: TextUnit) {
     if (logo != null && !failed) AsyncImage(
         model = logo, contentDescription = title, contentScale = ContentScale.Fit, alignment = Alignment.CenterStart,
         onError = { failed = true },
-        modifier = Modifier.padding(vertical = 4.dp).height((titleSize.value * 2.3f).dp).widthIn(max = (titleSize.value * 10f).dp).clip(RoundedCornerShape(10.dp)).testTag("game-logo"),
+        modifier = Modifier.padding(vertical = 4.dp).height((titleSize.value * 2.3f).dp).widthIn(max = (titleSize.value * 10f).dp).clip(RoundedCornerShape(16.dp)).testTag("game-logo"),
     ) else Text(
         title, fontSize = titleSize, lineHeight = titleSize * 1.12f, fontWeight = FontWeight.Black,
         color = MaterialTheme.colorScheme.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis,
@@ -1019,7 +1019,7 @@ private fun AboutTab(developer: String, publisher: String, releaseDate: String, 
     } else Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth()) {
         if (description.isNotBlank()) Column(Modifier.weight(1.3f).tabPanel()) { aboutText() }
         Column((if (description.isNotBlank()) Modifier.weight(1f) else Modifier.fillMaxWidth()).tabPanel(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(headingUppercase(stringResource(R.string.store_details)), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 8.dp, bottom = 4.dp))
+            Text(stringResource(R.string.store_details), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 8.dp, bottom = 4.dp))
             if (scores != null) StoreDetailRows(developer, publisher, releaseDate, scores) else StoreDetailRows(developer, publisher, releaseDate, GameScores(Lookup.None, Lookup.None))
             Box(Modifier.padding(top = 8.dp)) { resources() }
         }
@@ -1030,8 +1030,8 @@ private val AboutHeight = 260.dp
 
 @Composable
 internal fun Modifier.tabPanel(): Modifier {
-    if (LocalGlass.current != null) return glass(RoundedCornerShape(22.dp), 0.22f).padding(horizontal = 18.dp, vertical = 14.dp)
-    val shape = RoundedCornerShape(16.dp)
+    if (LocalGlass.current != null) return glass(RoundedCornerShape(28.dp), 0.22f).padding(horizontal = 18.dp, vertical = 14.dp)
+    val shape = RoundedCornerShape(24.dp)
     return clip(shape).background(MaterialTheme.colorScheme.surface).border(1.dp, LocalPalette.current.line, shape).padding(horizontal = 16.dp, vertical = 14.dp)
 }
 
@@ -1043,7 +1043,7 @@ private fun StoreAbout(text: String, height: Dp, modifier: Modifier = Modifier) 
     val scope = rememberCoroutineScope()
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(20.dp)
     Box(
         modifier.heightIn(max = height).clip(shape)
             .glideBorder(hot, shape, pal.signal, restColor = Color.Transparent)
@@ -1409,7 +1409,7 @@ internal fun Modifier.readable(): Modifier {
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(12.dp)
     return clip(shape).glideBorder(hot, shape, pal.signal, restColor = Color.Transparent).focusable(interactionSource = src)
 }
 

@@ -234,7 +234,7 @@ private fun ResourceLink(link: GameResource) {
     val source = remember { MutableInteractionSource() }
     val hot = rememberHot(source)
     val glass = LocalGlass.current != null
-    val shape = if (glass) RoundedCornerShape(99.dp) else RoundedCornerShape(8.dp)
+    val shape = if (glass) RoundedCornerShape(99.dp) else RoundedCornerShape(12.dp)
     val label = if (link.labelArg != null) stringResource(link.label, link.labelArg) else stringResource(link.label)
     val description = listOfNotNull(label, link.detail?.let { stringResource(it) }, stringResource(R.string.game_resources_browser)).joinToString(". ")
     val open = { openUrl(ctx, link.url) }

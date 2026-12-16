@@ -771,7 +771,7 @@
     <string name="hud_temp_red_battery">Батерия в червено от</string>
     <string name="hud_group_more">Повече</string>
     <string name="hud_export">Диагностика на HUD</string>
-    <string name="hud_export_hint">Записва в Downloads/DroidDeck отчет за всеки сензор, който HUD чете.</string>
+    <string name="hud_export_hint">Записва в Downloads/PixelMachine отчет за всеки сензор, който HUD чете.</string>
     <string name="hud_export_button">Запиши</string>
     <string name="hud_export_done">Записано в %1$s</string>
     <string name="hud_export_failed">Отчетът за HUD не можа да бъде записан.</string>
@@ -1640,8 +1640,8 @@
         <item quantity="other">Импортирани %1$d файла от %2$s в %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="one">Импортиран %1$d файл от %2$s в %3$s. Старите запазвания са архивирани в Download/DroidDeck/Saves/backups</item>
-        <item quantity="other">Импортирани %1$d файла от %2$s в %3$s. Старите запазвания са архивирани в Download/DroidDeck/Saves/backups</item>
+        <item quantity="one">Импортиран %1$d файл от %2$s в %3$s. Старите запазвания са архивирани в Download/PixelMachine/Saves/backups</item>
+        <item quantity="other">Импортирани %1$d файла от %2$s в %3$s. Старите запазвания са архивирани в Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Затвори сесията първо, за да не използва играта добавките си по време на импортирането</string>
     <string name="main_addons_importing">Импортиране на добавки в %1$s</string>
@@ -2148,7 +2148,7 @@
     <string name="bottom_telemetry_send_close">Затворете %1$s, за да промените това.</string>
     <string name="bottom_telemetry_send_failed">Настройките на %1$s не можаха да бъдат променени.</string>
     <string name="bottom_telemetry_send_menu">%1$s: включете %2$s в настройките на играта с IP 127.0.0.1 и порт %3$d.</string>
-    <string name="bottom_shots_where">Запазват се в Pictures/DroidDeck. Екранните снимки от Steam също се показват тук.</string>
+    <string name="bottom_shots_where">Запазват се в Pictures/PixelMachine. Екранните снимки от Steam също се показват тук.</string>
     <string name="bottom_shots_take">Направи екранна снимка</string>
     <string name="bottom_shots_saved">Екранната снимка е запазена.</string>
     <string name="bottom_shots_failed">Не можа да се направи екранна снимка.</string>
@@ -2816,11 +2816,11 @@
     <string name="setup_rail_labels">Етикети в страничната лента</string>
     <string name="setup_rail_labels_hint">Показване на имена под иконите в страничната лента. Изключете за по-тясна странична лента.</string>
     <string name="setup_agent_pet">Любимец на агента</string>
-    <string name="setup_agent_pet_hint">DeeDee стои над лаунчера и игрите и показва какво прави агентът.</string>
+    <string name="setup_agent_pet_hint">Pixie стои над лаунчера и игрите и показва какво прави агентът.</string>
     <string name="setup_agent_pet_float">Над други приложения</string>
-    <string name="setup_agent_pet_float_hint">Позволи на DeeDee да се показва над всяко приложение и да отваря чата си там</string>
+    <string name="setup_agent_pet_float_hint">Позволи на Pixie да се показва над всяко приложение и да отваря чата си там</string>
     <string name="setup_agent_pet_allow">Разреши</string>
-    <string name="agent_pet_open">Чат с DeeDee</string>
+    <string name="agent_pet_open">Чат с Pixie</string>
     <string name="library_display">Изглед</string>
     <string name="library_display_larger">По-големи карти</string>
     <string name="library_display_smaller">По-малки карти</string>

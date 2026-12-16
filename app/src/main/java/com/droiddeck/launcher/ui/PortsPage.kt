@@ -41,7 +41,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.material.icons.filled.Sort
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -250,7 +249,7 @@ internal fun PortsPage(s: FrontEndState, a: FrontEndActions, modifier: Modifier)
             }
         }
         when {
-            PortsState.loading && rows.isEmpty() -> LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 16.dp).height(3.dp))
+            PortsState.loading && rows.isEmpty() -> LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 16.dp))
             rows.isEmpty() -> Box(Modifier.padding(top = 12.dp)) { Note(stringResource(R.string.ports_empty)) }
             shown.isEmpty() -> Box(Modifier.padding(top = 12.dp)) {
                 Note(stringResource(if (PortsView.filter == PortFilter.YOURS && PortsView.query.isBlank()) R.string.ports_none_yours else R.string.ports_none_here))
@@ -332,7 +331,7 @@ private fun PortTile(row: PortRow, first: Boolean, onOpen: () -> Unit) {
     val update = PortsState.update(p)
     Column(
         Modifier.fillMaxWidth().testTag("port-${p.id}").paneItem("port:${p.id}").then(if (first) Modifier.paneEntry() else Modifier)
-            .clip(RoundedCornerShape(10.dp)).glideBorder(hot, RoundedCornerShape(10.dp), pal.signal, pal.line)
+            .clip(RoundedCornerShape(16.dp)).glideBorder(hot, RoundedCornerShape(16.dp), pal.signal, pal.line)
             .hoverable(src).clickable(role = Role.Button, interactionSource = src, indication = LocalIndication.current, onClick = onOpen)
             .controllerConfirm(onClick = onOpen),
     ) {
@@ -340,11 +339,11 @@ private fun PortTile(row: PortRow, first: Boolean, onOpen: () -> Unit) {
             p.name, wide = p.screenshots.firstOrNull(), tall = p.cover, download = null, hot = hot, capsule = true, chip = null,
             badge = {
                 // Backed, since the chips' own fills are see-through and covers can be any colour.
-                if (working || status != null) Box(Modifier.align(Alignment.TopStart).padding(6.dp).clip(RoundedCornerShape(6.dp))
+                if (working || status != null) Box(Modifier.align(Alignment.TopStart).padding(6.dp).clip(RoundedCornerShape(10.dp))
                     .background(Color.Black.copy(alpha = 0.7f)).testTag("port-status-${p.id}")) {
                     when {
-                        working -> StateChip(headingUppercase(stringResource(R.string.ports_working)), ChipTone.BUSY, small = true)
-                        status != null -> StateChip(headingUppercase(statusLabel(status)), statusTone(status), small = true)
+                        working -> StateChip(stringResource(R.string.ports_working), ChipTone.BUSY, small = true)
+                        status != null -> StateChip(statusLabel(status), statusTone(status), small = true)
                     }
                 }
                 row.owned?.let { f -> Box(Modifier.align(Alignment.TopEnd).padding(6.dp)) { StateChip(f.copy.store.shortLabel, ChipTone.PLAIN, small = true) } }
@@ -433,7 +432,7 @@ private fun PortDetail(row: PortRow, s: FrontEndState, modifier: Modifier) {
             BackLink(stringResource(R.string.rail_ports)) { PortsView.open = null }
             val actions: @Composable () -> Unit = { PortActions(row, apk, inst, switching, update) }
             Row(horizontalArrangement = Arrangement.spacedBy(if (stacked) 14.dp else 22.dp), modifier = Modifier.padding(top = 8.dp)) {
-                Box(Modifier.width(if (stacked) 84.dp else 132.dp).aspectRatio(5f / 7f).clip(RoundedCornerShape(12.dp)).background(artBrush(hueOf(p.name))),
+                Box(Modifier.width(if (stacked) 84.dp else 132.dp).aspectRatio(5f / 7f).clip(RoundedCornerShape(20.dp)).background(artBrush(hueOf(p.name))),
                     contentAlignment = Alignment.Center) {
                     Text(p.name.take(1), fontSize = 34.sp, fontWeight = FontWeight.Bold, color = colors.onBackground.copy(alpha = 0.5f))
                     p.cover?.let { AsyncImage(model = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize()) }
@@ -579,7 +578,7 @@ private fun DownloadsLink(portId: String) {
         stringResource(R.string.ports_see_downloads), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = LocalPalette.current.signal,
         modifier = Modifier.padding(start = 8.dp).testTag("port-see-downloads")
             .onGloballyPositioned { at = it.boundsInRoot() }.hopSource("port:$portId")
-            .clip(RoundedCornerShape(6.dp)).clickable(role = Role.Button) {
+            .clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button) {
                 Hops.go(HopOrigin(PORTS_TAB, HOP_SURFACE_GAMES, null, "port:$portId", at, back, dest = "downloads", page = "downloads")) { show("downloads") }
             }.padding(horizontal = 6.dp, vertical = 2.dp),
     )
@@ -1021,7 +1020,7 @@ private fun Choice(label: String, status: String?, selected: Boolean, modifier: 
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(16.dp)
     val alpha = if (enabled) 1f else 0.45f
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),

@@ -773,7 +773,7 @@
     <string name="hud_temp_red_battery">Bateria a vermelho a partir de</string>
     <string name="hud_group_more">Mais</string>
     <string name="hud_export">Diagnóstico do HUD</string>
-    <string name="hud_export_hint">Guarda em Downloads/DroidDeck um relatório de cada sensor que o HUD lê.</string>
+    <string name="hud_export_hint">Guarda em Downloads/PixelMachine um relatório de cada sensor que o HUD lê.</string>
     <string name="hud_export_button">Guardar</string>
     <string name="hud_export_done">Guardado em %1$s</string>
     <string name="hud_export_failed">Não foi possível guardar o relatório do HUD.</string>
@@ -1640,9 +1640,9 @@
         <item quantity="other">%1$d ficheiros importados do %2$s para %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="one">%1$d ficheiro importado do %2$s para %3$s. Cópia de segurança dos dados guardados antigos em Download/DroidDeck/Saves/backups</item>
-        <item quantity="many">%1$d ficheiros importados do %2$s para %3$s. Cópia de segurança dos dados guardados antigos em Download/DroidDeck/Saves/backups</item>
-        <item quantity="other">%1$d ficheiros importados do %2$s para %3$s. Cópia de segurança dos dados guardados antigos em Download/DroidDeck/Saves/backups</item>
+        <item quantity="one">%1$d ficheiro importado do %2$s para %3$s. Cópia de segurança dos dados guardados antigos em Download/PixelMachine/Saves/backups</item>
+        <item quantity="many">%1$d ficheiros importados do %2$s para %3$s. Cópia de segurança dos dados guardados antigos em Download/PixelMachine/Saves/backups</item>
+        <item quantity="other">%1$d ficheiros importados do %2$s para %3$s. Cópia de segurança dos dados guardados antigos em Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Feche primeiro a sessão, para que o jogo não use os addons durante a importação</string>
     <string name="main_addons_importing">A importar addons para %1$s</string>
@@ -2179,7 +2179,7 @@
     <string name="bottom_telemetry_send_close">Feche %1$s para alterar isto.</string>
     <string name="bottom_telemetry_send_failed">Não foi possível alterar as definições de %1$s.</string>
     <string name="bottom_telemetry_send_menu">%1$s: ative %2$s nas definições do jogo com o IP 127.0.0.1 e a porta %3$d.</string>
-    <string name="bottom_shots_where">Guardadas em Pictures/DroidDeck. As capturas de ecrã do Steam também aparecem aqui.</string>
+    <string name="bottom_shots_where">Guardadas em Pictures/PixelMachine. As capturas de ecrã do Steam também aparecem aqui.</string>
     <string name="bottom_shots_take">Fazer captura de ecrã</string>
     <string name="bottom_shots_saved">Captura de ecrã guardada.</string>
     <string name="bottom_shots_failed">Não foi possível fazer a captura de ecrã.</string>
@@ -2848,11 +2848,11 @@
     <string name="setup_rail_labels">Etiquetas da barra lateral</string>
     <string name="setup_rail_labels_hint">Mostra os nomes por baixo dos ícones da barra lateral. Desative para uma barra lateral mais estreita.</string>
     <string name="setup_agent_pet">Mascote do agente</string>
-    <string name="setup_agent_pet_hint">A DeeDee flutua sobre o iniciador e os jogos e mostra o que o agente está a fazer.</string>
+    <string name="setup_agent_pet_hint">A Pixie flutua sobre o iniciador e os jogos e mostra o que o agente está a fazer.</string>
     <string name="setup_agent_pet_float">Sobre outras aplicações</string>
-    <string name="setup_agent_pet_float_hint">Permitir que a DeeDee flutue sobre todas as aplicações e abra aí a conversa</string>
+    <string name="setup_agent_pet_float_hint">Permitir que a Pixie flutue sobre todas as aplicações e abra aí a conversa</string>
     <string name="setup_agent_pet_allow">Permitir</string>
-    <string name="agent_pet_open">Conversar com a DeeDee</string>
+    <string name="agent_pet_open">Conversar com a Pixie</string>
     <string name="library_display">Apresentação</string>
     <string name="library_display_larger">Cartões maiores</string>
     <string name="library_display_smaller">Cartões mais pequenos</string>

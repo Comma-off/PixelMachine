@@ -773,7 +773,7 @@
     <string name="hud_temp_red_battery">Baterie roșie de la</string>
     <string name="hud_group_more">Mai mult</string>
     <string name="hud_export">Diagnosticare HUD</string>
-    <string name="hud_export_hint">Salvează în Downloads/DroidDeck un raport despre fiecare senzor citit de HUD.</string>
+    <string name="hud_export_hint">Salvează în Downloads/PixelMachine un raport despre fiecare senzor citit de HUD.</string>
     <string name="hud_export_button">Salvează</string>
     <string name="hud_export_done">Salvat în %1$s</string>
     <string name="hud_export_failed">Raportul HUD nu a putut fi salvat.</string>
@@ -1650,9 +1650,9 @@
         <item quantity="other">S-au importat %1$d de fișiere din %2$s în %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="one">S-a importat %1$d fișier din %2$s în %3$s. Salvările vechi au fost copiate de rezervă în Download/DroidDeck/Saves/backups</item>
-        <item quantity="few">S-au importat %1$d fișiere din %2$s în %3$s. Salvările vechi au fost copiate de rezervă în Download/DroidDeck/Saves/backups</item>
-        <item quantity="other">S-au importat %1$d de fișiere din %2$s în %3$s. Salvările vechi au fost copiate de rezervă în Download/DroidDeck/Saves/backups</item>
+        <item quantity="one">S-a importat %1$d fișier din %2$s în %3$s. Salvările vechi au fost copiate de rezervă în Download/PixelMachine/Saves/backups</item>
+        <item quantity="few">S-au importat %1$d fișiere din %2$s în %3$s. Salvările vechi au fost copiate de rezervă în Download/PixelMachine/Saves/backups</item>
+        <item quantity="other">S-au importat %1$d de fișiere din %2$s în %3$s. Salvările vechi au fost copiate de rezervă în Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Închide mai întâi sesiunea, ca jocul să nu folosească suplimentele în timpul importului</string>
     <string name="main_addons_importing">Se importă suplimente în %1$s</string>
@@ -2174,7 +2174,7 @@
     <string name="bottom_telemetry_send_close">Închide %1$s pentru a schimba asta.</string>
     <string name="bottom_telemetry_send_failed">Nu s-au putut modifica setările pentru %1$s.</string>
     <string name="bottom_telemetry_send_menu">%1$s: activează %2$s în setările jocului, cu IP-ul 127.0.0.1 și portul %3$d.</string>
-    <string name="bottom_shots_where">Salvate în Pictures/DroidDeck. Capturile de ecran Steam apar și ele aici.</string>
+    <string name="bottom_shots_where">Salvate în Pictures/PixelMachine. Capturile de ecran Steam apar și ele aici.</string>
     <string name="bottom_shots_take">Fă o captură de ecran</string>
     <string name="bottom_shots_saved">Captură de ecran salvată.</string>
     <string name="bottom_shots_failed">Nu s-a putut face o captură de ecran.</string>
@@ -2843,11 +2843,11 @@
     <string name="setup_rail_labels">Etichete în bara laterală</string>
     <string name="setup_rail_labels_hint">Afișează numele sub pictogramele din bara laterală. Dezactivează pentru o bară laterală mai îngustă.</string>
     <string name="setup_agent_pet">Mascota agentului</string>
-    <string name="setup_agent_pet_hint">DeeDee plutește peste aplicația de pornire și peste jocuri, arătând ce face agentul.</string>
+    <string name="setup_agent_pet_hint">Pixie plutește peste aplicația de pornire și peste jocuri, arătând ce face agentul.</string>
     <string name="setup_agent_pet_float">Peste alte aplicații</string>
-    <string name="setup_agent_pet_float_hint">Permite ca DeeDee să plutească peste orice aplicație și să deschidă chatul acolo</string>
+    <string name="setup_agent_pet_float_hint">Permite ca Pixie să plutească peste orice aplicație și să deschidă chatul acolo</string>
     <string name="setup_agent_pet_allow">Permite</string>
-    <string name="agent_pet_open">Discută cu DeeDee</string>
+    <string name="agent_pet_open">Discută cu Pixie</string>
     <string name="library_display">Afișare</string>
     <string name="library_display_larger">Carduri mai mari</string>
     <string name="library_display_smaller">Carduri mai mici</string>

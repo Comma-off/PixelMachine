@@ -121,7 +121,7 @@ internal fun TabChip(label: String, selected: Boolean, modifier: Modifier = Modi
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(12.dp)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier.clip(shape)
@@ -217,7 +217,7 @@ private fun MovieCover(entry: BootMovieLibrary.Entry, modifier: Modifier = Modif
     val cover by androidx.compose.runtime.produceState<File?>(null, entry.id, entry.title) {
         value = withContext(Dispatchers.IO) { BootMovieLibrary.cover(app, entry) }
     }
-    Box(modifier.aspectRatio(16f / 9f).clip(RoundedCornerShape(8.dp)).background(Color(0xFF0E1218))) {
+    Box(modifier.aspectRatio(16f / 9f).clip(RoundedCornerShape(12.dp)).background(Color(0xFF0E1218))) {
         cover?.let { AsyncImage(model = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
     }
 }
@@ -532,8 +532,8 @@ private fun RepoCard(
 ) {
     val pal = LocalPalette.current
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(10.dp)
-    val thumbShape = RoundedCornerShape(7.dp)
+    val shape = RoundedCornerShape(16.dp)
+    val thumbShape = RoundedCornerShape(12.dp)
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
     val previewLabel = stringResource(R.string.boot_movie_repo_preview)
@@ -621,7 +621,7 @@ private fun PreviewDialog(
 @Composable
 private fun MoviePreview(url: String, modifier: Modifier = Modifier) {
     val pal = LocalPalette.current
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(16.dp)
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
     var state by remember(url) { mutableIntStateOf(0) }
@@ -650,7 +650,7 @@ private fun MoviePreview(url: String, modifier: Modifier = Modifier) {
                             val mp = MediaPlayer()
                             player[0] = mp
                             try {
-                                mp.setDataSource(viewContext, Uri.parse(url), mapOf("User-Agent" to "DroidDeck"))
+                                mp.setDataSource(viewContext, Uri.parse(url), mapOf("User-Agent" to "PixelMachine"))
                                 mp.setSurface(Surface(texture))
                                 mp.isLooping = true
                                 mp.setOnVideoSizeChangedListener { _, w, h -> if (w > 0 && h > 0) ratio = w.toFloat() / h }

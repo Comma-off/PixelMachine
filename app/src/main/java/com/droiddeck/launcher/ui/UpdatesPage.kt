@@ -52,7 +52,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.droiddeck.launcher.ui.GlideAlertDialog as AlertDialog
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -378,8 +377,8 @@ private fun StatusPanel(s: FrontEndState, u: UpdatesState, ua: UpdatesActions, m
             when {
                 u.stage != null -> Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(if (u.percent >= 0) stringResource(R.string.upd_stage_percent, u.stage, u.percent) else stringResource(R.string.upd_stage, u.stage), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
-                    if (u.percent >= 0) LinearProgressIndicator(progress = { u.percent / 100f }, modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape))
-                    else LinearProgressIndicator(modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape))
+                    if (u.percent >= 0) LinearProgressIndicator(progress = { u.percent / 100f }, modifier = Modifier.fillMaxWidth())
+                    else LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                 }
                 offered && installBlock != null -> Unit
                 offer == Offer.UPDATE -> PrimaryButton(stringResource(R.string.upd_update_button, button), enabled = installable, main = true, fill = true,
@@ -816,7 +815,7 @@ private fun TestRow(t: Release, selected: Boolean, tooOld: Boolean = false, stat
 }
 
 private fun buildDetails(me: AppUpdates.Installed, label: String): String = buildString {
-    append("DroidDeck ").append(me.version).append(" (versionCode ").append(me.versionCode).append(")\n")
+    append("PixelMachine ").append(me.version).append(" (versionCode ").append(me.versionCode).append(")\n")
     append(label)
     if (me.pr > 0) append("\nPR #").append(me.pr).append(" https://github.com/Comma-off/PixelMachine/pull/").append(me.pr)
     if (me.commit.length >= 7) append("\nCommit ").append(me.commit)

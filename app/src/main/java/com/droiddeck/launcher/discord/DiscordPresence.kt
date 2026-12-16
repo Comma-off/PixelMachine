@@ -18,7 +18,7 @@ object DiscordPresence {
 
     val available: Boolean get() = APPLICATION_ID != 0L
 
-    private const val ICON = "https://raw.githubusercontent.com/Droid-Deck/DroidDeck/main/artwork/discord/droiddeck-icon.png"
+    private const val ICON = "https://raw.githubusercontent.com/Comma-off/PixelMachine/main/artwork/discord/pixelmachine-icon.png"
     private const val STEAM_ART = "https://cdn.cloudflare.steamstatic.com/steam/apps/"
 
     internal data class Status(val game: String?, val activity: String?, val steamAppId: Int?)
@@ -80,15 +80,15 @@ object DiscordPresence {
         }
     }
 
-    /** The activity Discord shows: "Playing <game>" in a game, "Playing DroidDeck" with what the user is doing otherwise. */
+    /** The activity Discord shows: "Playing <game>" in a game, "Playing PixelMachine" with what the user is doing otherwise. */
     internal fun activity(status: Status, since: Long): JSONObject {
         val art = status.steamAppId?.let { "$STEAM_ART$it/header.jpg" }
         val assets = JSONObject()
             .put("large_image", art ?: ICON)
-            .put("large_text", status.game ?: "DroidDeck")
-        if (art != null) assets.put("small_image", ICON).put("small_text", "DroidDeck")
+            .put("large_text", status.game ?: "PixelMachine")
+        if (art != null) assets.put("small_image", ICON).put("small_text", "PixelMachine")
         val activity = JSONObject()
-            .put("name", "DroidDeck")
+            .put("name", "PixelMachine")
             .put("type", 0)
             .put("timestamps", JSONObject().put("start", since))
             .put("assets", assets)

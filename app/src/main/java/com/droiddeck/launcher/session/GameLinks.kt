@@ -162,7 +162,7 @@ object GameLinks {
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 10_000
         c.readTimeout = 15_000
-        c.setRequestProperty("User-Agent", "DroidDeck (bottom screen guides)")
+        c.setRequestProperty("User-Agent", "PixelMachine (bottom screen guides)")
         c.setRequestProperty("Accept", "application/sparql-results+json, application/json")
         try {
             if (c.responseCode != 200) throw java.io.IOException("HTTP ${c.responseCode}")
@@ -230,7 +230,7 @@ object GuideLibrary {
             c.instanceFollowRedirects = false
             c.connectTimeout = 10_000
             c.readTimeout = 30_000
-            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) DroidDeck")
+            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) PixelMachine")
             if (target.host.equals(home, ignoreCase = true)) cookies?.takeIf { it.isNotEmpty() }?.let { c.setRequestProperty("Cookie", it) }
             if (c.responseCode !in 300..399) return c
             val next = c.getHeaderField("Location")?.let { runCatching { URL(target, it) }.getOrNull() }

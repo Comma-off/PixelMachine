@@ -64,7 +64,7 @@ internal fun AchievementNotificationOverlay() {
 @Composable
 private fun AchievementNotificationCard(unlock: AchievementNotifications.Unlock) {
     val pal = LocalPalette.current
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(24.dp)
     Row(
         Modifier.widthIn(max = 360.dp).clip(shape).background(pal.surface.copy(alpha = 0.97f))
             .border(1.dp, pal.signal.copy(alpha = 0.65f), shape).padding(14.dp)
@@ -72,7 +72,7 @@ private fun AchievementNotificationCard(unlock: AchievementNotifications.Unlock)
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Box(Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)).background(pal.surfaceVariant), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).background(pal.surfaceVariant), contentAlignment = Alignment.Center) {
             Trophy(26.dp, description = null)
             if (unlock.icon != null) AsyncImage(unlock.icon, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }

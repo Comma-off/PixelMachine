@@ -265,7 +265,7 @@ object BattleNetInstall {
         val conn = (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 15_000
             readTimeout = 15_000
-            setRequestProperty("User-Agent", "DroidDeck")
+            setRequestProperty("User-Agent", "PixelMachine")
         }
         try {
             if (conn.responseCode != 200) throw java.io.IOException("HTTP ${conn.responseCode}")

@@ -73,7 +73,7 @@ internal fun TabMenu(
     var open by remember { mutableStateOf(false) }
     val source = remember { MutableInteractionSource() }
     val hot = source.collectIsFocusedAsState().value || source.collectIsHoveredAsState().value
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(28.dp)
     val label = labels.getOrNull(selected).orEmpty()
     val description = descriptions?.getOrNull(selected) ?: label
     val toggle = { open = !open }

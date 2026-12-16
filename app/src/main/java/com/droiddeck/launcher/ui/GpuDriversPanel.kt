@@ -57,7 +57,6 @@ import com.droiddeck.launcher.ui.GlideDropdownMenu as DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -390,7 +389,7 @@ private fun SlotsCard(slots: List<SlotSpec>, onTile: ((String, Rect) -> Unit)?, 
 private fun SlotTile(modifier: Modifier, icon: ImageVector, label: String, slot: DriverSlot, onClick: ((Rect) -> Unit)?) {
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(24.dp)
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
     var at by remember { mutableStateOf(Rect.Zero) }
@@ -408,7 +407,7 @@ private fun SlotTile(modifier: Modifier, icon: ImageVector, label: String, slot:
             .padding(14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-            Box(contentAlignment = Alignment.Center, modifier = Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(colors.surfaceVariant)) {
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.size(36.dp).clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant)) {
                 Icon(icon, contentDescription = null, tint = colors.onBackground, modifier = Modifier.size(18.dp))
             }
             Box(Modifier.weight(1f))
@@ -426,7 +425,7 @@ private fun SlotTile(modifier: Modifier, icon: ImageVector, label: String, slot:
 private fun RestartBanner(target: String, canRestart: Boolean, afterLater: FocusRequester, onRestart: () -> Unit) {
     var later by rememberSaveable(target) { mutableStateOf(false) }
     if (later) return
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(20.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier.fillMaxWidth().clip(shape).background(AttentionAmber.copy(alpha = 0.12f))
@@ -563,7 +562,7 @@ internal fun ModeChoices(
 ) {
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
-    val outer = RoundedCornerShape(14.dp)
+    val outer = RoundedCornerShape(20.dp)
     val inner = RoundedCornerShape(11.dp)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(
@@ -618,7 +617,7 @@ private fun Pill(text: String, fill: Color, ink: Color) {
     if (text.isEmpty()) return
     Text(
         text, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp, color = ink, maxLines = 1,
-        modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(fill).padding(horizontal = 7.dp, vertical = 3.dp),
+        modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(fill).padding(horizontal = 7.dp, vertical = 3.dp),
     )
 }
 
@@ -638,7 +637,7 @@ internal fun PanelRow(
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(20.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = modifier.fillMaxWidth().heightIn(min = 56.dp).clip(shape)

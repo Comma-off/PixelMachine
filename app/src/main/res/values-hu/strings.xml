@@ -771,7 +771,7 @@
     <string name="hud_temp_red_battery">Akku piros határa</string>
     <string name="hud_group_more">Több</string>
     <string name="hud_export">HUD-diagnosztika</string>
-    <string name="hud_export_hint">Jelentést ment a HUD által olvasott összes érzékelőről a Downloads/DroidDeck mappába.</string>
+    <string name="hud_export_hint">Jelentést ment a HUD által olvasott összes érzékelőről a Downloads/PixelMachine mappába.</string>
     <string name="hud_export_button">Mentés</string>
     <string name="hud_export_done">Mentve: %1$s</string>
     <string name="hud_export_failed">Nem sikerült menteni a HUD-jelentést.</string>
@@ -1640,8 +1640,8 @@
         <item quantity="other">%1$d fájl importálva innen: %2$s, ide: %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="one">%1$d fájl importálva innen: %2$s, ide: %3$s. A régi mentések mentve itt: Download/DroidDeck/Saves/backups</item>
-        <item quantity="other">%1$d fájl importálva innen: %2$s, ide: %3$s. A régi mentések mentve itt: Download/DroidDeck/Saves/backups</item>
+        <item quantity="one">%1$d fájl importálva innen: %2$s, ide: %3$s. A régi mentések mentve itt: Download/PixelMachine/Saves/backups</item>
+        <item quantity="other">%1$d fájl importálva innen: %2$s, ide: %3$s. A régi mentések mentve itt: Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Előbb zárja be a munkamenetet, hogy a játék ne használja a kiegészítőit az importálás alatt</string>
     <string name="main_addons_importing">Kiegészítők importálása ide: %1$s</string>
@@ -2148,7 +2148,7 @@
     <string name="bottom_telemetry_send_close">A módosításhoz zárja be ezt: %1$s.</string>
     <string name="bottom_telemetry_send_failed">Nem sikerült módosítani a következő beállításait: %1$s.</string>
     <string name="bottom_telemetry_send_menu">%1$s: kapcsolja be a(z) %2$s opciót a játék beállításaiban, 127.0.0.1 IP-címmel és %3$d porttal.</string>
-    <string name="bottom_shots_where">Mentés helye: Pictures/DroidDeck. A Steam-képernyőképek is itt jelennek meg.</string>
+    <string name="bottom_shots_where">Mentés helye: Pictures/PixelMachine. A Steam-képernyőképek is itt jelennek meg.</string>
     <string name="bottom_shots_take">Képernyőkép készítése</string>
     <string name="bottom_shots_saved">Képernyőkép mentve.</string>
     <string name="bottom_shots_failed">Nem sikerült képernyőképet készíteni.</string>
@@ -2816,11 +2816,11 @@
     <string name="setup_rail_labels">Oldalsáv-feliratok</string>
     <string name="setup_rail_labels_hint">Nevek megjelenítése az oldalsáv ikonjai alatt. Kapcsolja ki a keskenyebb oldalsávhoz.</string>
     <string name="setup_agent_pet">Az ügynök kisállata</string>
-    <string name="setup_agent_pet_hint">A DeeDee az indító és a játékok felett lebeg, és megmutatja, mit csinál az ügynök.</string>
+    <string name="setup_agent_pet_hint">A Pixie az indító és a játékok felett lebeg, és megmutatja, mit csinál az ügynök.</string>
     <string name="setup_agent_pet_float">Más alkalmazások felett</string>
-    <string name="setup_agent_pet_float_hint">Engedd, hogy DeeDee minden alkalmazás felett lebegjen és ott nyissa meg a csevegést</string>
+    <string name="setup_agent_pet_float_hint">Engedd, hogy Pixie minden alkalmazás felett lebegjen és ott nyissa meg a csevegést</string>
     <string name="setup_agent_pet_allow">Engedélyezés</string>
-    <string name="agent_pet_open">Csevegés DeeDee-vel</string>
+    <string name="agent_pet_open">Csevegés Pixie-vel</string>
     <string name="library_display">Megjelenítés</string>
     <string name="library_display_larger">Nagyobb kártyák</string>
     <string name="library_display_smaller">Kisebb kártyák</string>

@@ -105,7 +105,7 @@ internal object BlizzardArt {
                 instanceFollowRedirects = false
                 connectTimeout = 15_000
                 readTimeout = 20_000
-                setRequestProperty("User-Agent", "DroidDeck")
+                setRequestProperty("User-Agent", "PixelMachine")
                 cookies.get(url.toURI(), emptyMap()).forEach { (k, v) -> if (v.isNotEmpty()) setRequestProperty(k, v.joinToString("; ")) }
             }
             try {

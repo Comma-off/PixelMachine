@@ -403,7 +403,7 @@ internal class SetupDownload(private val app: Context) : DownloadQueue.DownloadJ
             connectTimeout = 20_000
             readTimeout = 30_000
             instanceFollowRedirects = true
-            setRequestProperty("User-Agent", "DroidDeck")
+            setRequestProperty("User-Agent", "PixelMachine")
         }
         connection = conn
         try {

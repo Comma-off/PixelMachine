@@ -79,14 +79,14 @@ class ComponentsPageProfileTest {
     @Test fun tabsSwitchBetweenTheSections() {
         val context = RuntimeEnvironment.getApplication()
         show()
-        compose.onNodeWithText(context.getString(R.string.setup_installed).uppercase()).assertExists()
+        compose.onNodeWithText(context.getString(R.string.setup_installed)).assertExists()
         compose.onNodeWithText(context.getString(R.string.setup_tab_overview)).performClick()
-        compose.onNodeWithText(context.getString(R.string.comp_overview_drivers).uppercase()).assertExists()
+        compose.onNodeWithText(context.getString(R.string.comp_overview_drivers)).assertExists()
         compose.onNodeWithText(context.getString(R.string.mode_drivers)).performClick()
-        compose.onNodeWithText(context.getString(R.string.gpu_mode_title).uppercase()).assertExists()
+        compose.onNodeWithText(context.getString(R.string.gpu_mode_title)).assertExists()
     }
 
-    private fun gamesHeading() = RuntimeEnvironment.getApplication().getString(R.string.comp_games_heading).uppercase()
+    private fun gamesHeading() = RuntimeEnvironment.getApplication().getString(R.string.comp_games_heading)
 
     private fun openGame(name: String) {
         val context = RuntimeEnvironment.getApplication()
@@ -190,11 +190,11 @@ class ComponentsPageProfileTest {
         val runtimeOptions = compose.onAllNodesWithText(context.getString(R.string.comp_game_runtime_options))
         runtimeOptions.assertCountEquals(2)
         repeat(2) { runtimeOptions[it].assertIsEnabled() }
-        compose.onNodeWithText(context.getString(R.string.setup_installed).uppercase()).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.setup_installed)).assertDoesNotExist()
 
         compose.onNodeWithText("Game A").performClick()
         compose.onNodeWithText(context.getString(R.string.comp_proton)).performClick()
-        compose.onNodeWithText(context.getString(R.string.setup_installed).uppercase()).assertExists()
+        compose.onNodeWithText(context.getString(R.string.setup_installed)).assertExists()
     }
 
     @Test @Config(qualifiers = "w1280dp-h1000dp")

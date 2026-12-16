@@ -129,8 +129,8 @@ internal fun HandCameraPrompt(sides: Set<String>, onAllow: (String?) -> Unit, on
                 ).forEach { (id, label, hint) ->
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
-                            .focusGlide(RoundedCornerShape(8.dp)).selectable(side == id, role = Role.RadioButton) { side = id }
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                            .focusGlide(RoundedCornerShape(12.dp)).selectable(side == id, role = Role.RadioButton) { side = id }
                             .testTag("hand-camera-$id")
                             .padding(vertical = 4.dp),
                     ) {
@@ -284,10 +284,10 @@ internal fun PlacementCheckContent(
 @Composable
 private fun CameraPreview(view: HandCamera.View?) {
     val pal = LocalPalette.current
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(24.dp)
     if (view == null) {
         Box(Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(shape).background(pal.surface), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator(color = pal.signal, modifier = Modifier.size(36.dp))
+            BusyShape()
         }
         return
     }

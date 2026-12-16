@@ -428,7 +428,7 @@ internal fun DualPanelContent(model: DualPanelModel) {
         }
         if (model.running != null) {
             Row(
-                Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(16.dp)).background(pal.good.copy(alpha = 0.18f))
+                Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(24.dp)).background(pal.good.copy(alpha = 0.18f))
                     .clickable(role = Role.Button, onClick = model.onResume).testTag("dual-resume").padding(horizontal = 18.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -447,7 +447,7 @@ private fun PanelTile(key: String, current: Boolean, badge: Boolean, count: Int,
     val pal = LocalPalette.current
     val (label, base) = railLabelIcon(key)
     val icon = if (key == NavTabs.MORE && MoreTabs.inside) Icons.AutoMirrored.Outlined.ArrowBack else base
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(28.dp)
     Box(
         modifier.fillMaxSize().clip(shape)
             .background(if (current) pal.signal.copy(alpha = 0.16f) else colors.surface)
@@ -464,7 +464,7 @@ private fun PanelTile(key: String, current: Boolean, badge: Boolean, count: Int,
         if (badge) Box(Modifier.align(Alignment.TopEnd).padding(12.dp).size(10.dp).clip(CircleShape).background(AttentionAmber))
         if (count > 0) Text(
             if (count > 9) "9+" else count.toString(), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = pal.onSignal,
-            modifier = Modifier.align(Alignment.TopEnd).padding(10.dp).clip(RoundedCornerShape(8.dp)).background(pal.signal)
+            modifier = Modifier.align(Alignment.TopEnd).padding(10.dp).clip(RoundedCornerShape(12.dp)).background(pal.signal)
                 .padding(horizontal = 6.dp, vertical = 1.dp),
         )
     }

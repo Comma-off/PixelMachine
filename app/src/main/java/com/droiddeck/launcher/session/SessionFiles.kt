@@ -701,7 +701,7 @@ object SessionFiles {
                 val selectedId = scalar(block, "MovieID")
                 val selectedPath = scalar(block, "LocalPath")
                 if (selectedPath == path && custom != null) {
-                    Log.i(TAG, "Steam startup movie is set to DroidDeck")
+                    Log.i(TAG, "Steam startup movie is set to PixelMachine")
                     return true
                 }
                 val legacyDefault = selectedId == "0" && selectedPath == legacyPath

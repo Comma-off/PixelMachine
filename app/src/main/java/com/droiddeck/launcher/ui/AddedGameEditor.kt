@@ -719,7 +719,7 @@ private fun ArtChooserDialog(
         ) {
             val opts = options
             if (opts == null) {
-                androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 8.dp))
+                LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 8.dp))
             } else {
                 var firstGiven = false
                 for (group in listOf(AddedGameArt.FOLDER, AddedGameArt.STEAM, AddedGameArt.SGDB)) {
@@ -866,7 +866,7 @@ private fun SgdbSearchDialog(
                 }
                 if (list.size > 1) PickerRow(null, stringResource(R.string.art_sgdb_other_games), null) { leaveField(); picked = null }
             }
-            if (busy) androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 8.dp))
+            if (busy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 8.dp))
         }
     }
 }
@@ -878,8 +878,8 @@ private fun ArtOption(slot: AddedGameArt.Slot, option: AddedGameArt.Option, sele
     val hot = rememberHot(src)
     val scale = when (slot) { AddedGameArt.Slot.COVER -> 1.9f; AddedGameArt.Slot.ICON -> 1.6f; else -> 1.5f }
     Box(
-        Modifier.then(if (focus != null) Modifier.focusRequester(focus) else Modifier).clip(RoundedCornerShape(8.dp))
-            .glideBorder(hot, RoundedCornerShape(8.dp), pal.signal)
+        Modifier.then(if (focus != null) Modifier.focusRequester(focus) else Modifier).clip(RoundedCornerShape(12.dp))
+            .glideBorder(hot, RoundedCornerShape(12.dp), pal.signal)
             .hoverable(src)
             .clickable(interactionSource = src, indication = androidx.compose.foundation.LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick)

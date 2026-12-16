@@ -477,7 +477,7 @@ private fun FloatingSurfaceTools(draft: SurfaceDraft, onSave: () -> Unit, onLeav
         Surface(Modifier.offset { IntOffset(x.roundToInt(), y.roundToInt()) }
             .width(panelWidth).clipToBounds()
             .heightIn(max = maxHeight - 16.dp).onSizeChanged { panelSize = it },
-            shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface,
+            shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surface,
             tonalElevation = 6.dp, shadowElevation = 10.dp) {
             Column {
                 Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("input-editor-tools")
@@ -538,7 +538,7 @@ private fun DockedElementPanel(draft: SurfaceDraft, element: InputSurfaceElement
             else -> Modifier.align(if (onRight) Alignment.CenterEnd else Alignment.CenterStart).width(minOf(380.dp, maxWidth * .48f)).fillMaxHeight()
         }
         Surface(placement.padding(8.dp).testTag("input-editor-panel"),
-            shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface, tonalElevation = 6.dp, shadowElevation = 10.dp) {
+            shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surface, tonalElevation = 6.dp, shadowElevation = 10.dp) {
             CompositionLocalProvider(LocalCompactSettings provides true, LocalNarrowPane provides false) {
             Column {
             Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

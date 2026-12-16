@@ -78,7 +78,7 @@ internal class XrPanelWindow(
     private val owner = PanelOwner()
     private val textInput = TextInputService(XrTextInput())
     private val display: VirtualDisplay = context.getSystemService(DisplayManager::class.java).createVirtualDisplay(
-        "DroidDeck XR panel", width, height, XrUnits.DPI, surface.takeUnless { paused }, DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY,
+        "PixelMachine XR panel", width, height, XrUnits.DPI, surface.takeUnless { paused }, DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY,
     )
     private val presentation = PanelPresentation(context, display.display)
     private var downTime = 0L

@@ -173,7 +173,7 @@ private class MarkFrame(size: Size, val centre: Offset) {
     val height = min(size.height * 0.3f, size.width * 0.28f * LogoShape.HEIGHT / LogoShape.WIDTH)
     val s = height / LogoShape.HEIGHT
     val halfWidth = (LogoShape.CX - LogoShape.LEFT) * s
-    val halfHeight = LogoShape.CY * s
+    val halfHeight = (LogoShape.HEIGHT - LogoShape.CY) * s
     val ball = LogoShape.BALL * s
     val k = height / 460f
     val ringFrom = ball
@@ -299,7 +299,7 @@ private fun Mark(clock: MarkClock) {
             detectTapGestures { o ->
                 if (clock.at == Offset.Unspecified || Motion.scale == 0f) return@detectTapGestures
                 val f = MarkFrame(Size(size.width.toFloat(), size.height.toFloat()), clock.at)
-                if ((o - clock.at).getDistance() <= f.ball * 1.4f) clock.poke()
+                if ((o - clock.at).getDistance() <= max(f.ball * 1.4f, 28.dp.toPx())) clock.poke()
             }
         },
     ) {
@@ -348,7 +348,7 @@ private fun Mark(clock: MarkClock) {
                 val alpha = (if (since < TRACE_DRAW_MS) 1f else 1f - (since - TRACE_DRAW_MS) / TRACE_FADE_MS).coerceIn(0f, 1f) * fade
                 if (alpha > 0f) {
                     LogoShape.left(left, 0f, f::px)
-                    LogoShape.right(right, f::px)
+                    LogoShape.right(right, 0f, f::px)
                     for (half in listOf(left, right)) {
                         measure.setPath(half, false)
                         piece.reset()
@@ -413,11 +413,12 @@ private fun DrawScope.coin(c: Offset, r: Float, thick: Float, deg: Float, face: 
     val cs = cos(a).toFloat()
     val half = thick / 2 * sin(a).toFloat()
     val rx = r * abs(cs)
+    val round = CornerRadius(rx * 0.25f, r * 0.25f)
     if (abs(half) > 0.01f) {
-        drawOval(rim, Offset(c.x - half - rx, c.y - r), Size(2 * rx, 2 * r))
-        drawOval(rim, Offset(c.x + half - rx, c.y - r), Size(2 * rx, 2 * r))
+        drawRoundRect(rim, Offset(c.x - half - rx, c.y - r), Size(2 * rx, 2 * r), round)
+        drawRoundRect(rim, Offset(c.x + half - rx, c.y - r), Size(2 * rx, 2 * r), round)
         drawRect(rim, Offset(min(c.x - half, c.x + half), c.y - r), Size(abs(2 * half), 2 * r))
     }
     val fx = c.x + if (cs >= 0f) half else -half
-    drawOval(face, Offset(fx - rx, c.y - r), Size(2 * rx, 2 * r))
+    drawRoundRect(face, Offset(fx - rx, c.y - r), Size(2 * rx, 2 * r), round)
 }

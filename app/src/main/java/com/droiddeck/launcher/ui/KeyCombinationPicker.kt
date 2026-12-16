@@ -84,7 +84,7 @@ fun KeyCombinationPicker(
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.fillMaxSize().systemBarsPadding().padding(10.dp), contentAlignment = Alignment.Center) {
             Surface(
-                Modifier.widthIn(max = 820.dp).fillMaxWidth().fillMaxHeight(), shape = RoundedCornerShape(20.dp),
+                Modifier.widthIn(max = 820.dp).fillMaxWidth().fillMaxHeight(), shape = RoundedCornerShape(28.dp),
                 color = p.background, contentColor = p.onBackground, border = BorderStroke(1.dp, p.line2),
             ) {
                 Column {
@@ -100,7 +100,7 @@ fun KeyCombinationPicker(
                             slots.take(sequenceLimit).forEachIndexed { index, arrow ->
                                 val code = picked.getOrNull(index)
                                 Surface(
-                                    shape = RoundedCornerShape(8.dp),
+                                    shape = RoundedCornerShape(12.dp),
                                     color = if (code == null) p.line2.copy(alpha = 0.2f) else p.primary.copy(alpha = 0.16f),
                                     modifier = if (code == null) Modifier else Modifier.clickable { picked = picked - code },
                                 ) {
@@ -114,7 +114,7 @@ fun KeyCombinationPicker(
                         } else {
                             picked.forEach { code ->
                                 Surface(
-                                    shape = RoundedCornerShape(8.dp), color = p.primary.copy(alpha = 0.16f),
+                                    shape = RoundedCornerShape(12.dp), color = p.primary.copy(alpha = 0.16f),
                                     modifier = Modifier.clickable { picked = picked - code },
                                 ) {
                                     Text(pcKeyLabel(LocalContext.current, code), Modifier.padding(horizontal = 8.dp, vertical = 2.dp), style = MaterialTheme.typography.labelMedium)
@@ -156,10 +156,10 @@ private fun KeyCell(key: PcKey, selected: Boolean, modifier: Modifier, onClick: 
     val p = LocalPalette.current
     val label = pcKeyLabel(LocalContext.current, key.code)
     Surface(
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(12.dp),
         color = if (selected) p.primary.copy(alpha = 0.2f) else p.surface,
         border = BorderStroke(1.dp, if (selected) p.primary else p.line),
-        modifier = modifier.height(36.dp).focusGlide(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
+        modifier = modifier.height(36.dp).focusGlide(RoundedCornerShape(12.dp)).clickable(onClick = onClick),
     ) {
         Box(Modifier.fillMaxSize().padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
             Text(

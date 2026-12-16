@@ -172,7 +172,7 @@ private fun GestureDialogFrame(onDismiss: () -> Unit,
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         CompositionLocalProvider(LocalLayoutDirection provides direction) {
             Box(Modifier.fillMaxSize().systemBarsPadding().imePadding().padding(12.dp), contentAlignment = Alignment.Center) {
-                Surface(Modifier.widthIn(max = 1040.dp).fillMaxWidth().fillMaxHeight(), shape = RoundedCornerShape(22.dp), color = p.background,
+                Surface(Modifier.widthIn(max = 1040.dp).fillMaxWidth().fillMaxHeight(), shape = RoundedCornerShape(28.dp), color = p.background,
                     contentColor = p.onBackground, border = BorderStroke(1.dp, p.line2)) {
                     Column {
                         Row(Modifier.fillMaxWidth().padding(end = 4.dp), horizontalArrangement = Arrangement.End) {
@@ -197,7 +197,7 @@ private fun GestureSection(@StringRes title: Int) {
 private fun GestureCard(@StringRes title: Int, checked: Boolean, onToggle: (Boolean) -> Unit,
                         content: @Composable ColumnScope.() -> Unit) {
     val p = LocalPalette.current
-    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = p.surface,
+    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = p.surface,
         border = BorderStroke(1.dp, if (checked) p.line2 else p.line)) {
         Column {
             Row(Modifier.fillMaxWidth().focusGlide().toggleable(checked, role = Role.Switch, onValueChange = onToggle)
@@ -216,7 +216,7 @@ private fun GestureCard(@StringRes title: Int, checked: Boolean, onToggle: (Bool
 private fun GestureActionField(id: String, @StringRes gesture: Int, selected: String, choices: List<String>, onChoose: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
     val p = LocalPalette.current
-    Surface(onClick = { open = true }, modifier = Modifier.fillMaxWidth().testTag("gesture-choice-$id").focusGlide(RoundedCornerShape(10.dp)), shape = RoundedCornerShape(10.dp),
+    Surface(onClick = { open = true }, modifier = Modifier.fillMaxWidth().testTag("gesture-choice-$id").focusGlide(RoundedCornerShape(16.dp)), shape = RoundedCornerShape(16.dp),
         color = p.surfaceVariant, contentColor = p.onBackground, border = BorderStroke(1.dp, p.line2)) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -238,8 +238,8 @@ internal fun GestureActionPicker(choices: List<String>, selected: String, onDism
     val shown = filterGestureActions(catalog, query, category)
     val p = LocalPalette.current
     GestureDialogFrame(onDismiss) {
-        OutlinedTextField(query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).testTag("gesture-action-search").focusGlide(RoundedCornerShape(12.dp)),
-            singleLine = true, shape = RoundedCornerShape(12.dp), placeholder = { Text(stringResource(R.string.gesture_search_actions)) },
+        OutlinedTextField(query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).testTag("gesture-action-search").focusGlide(RoundedCornerShape(20.dp)),
+            singleLine = true, shape = RoundedCornerShape(20.dp), placeholder = { Text(stringResource(R.string.gesture_search_actions)) },
             leadingIcon = { Icon(Icons.Default.Search, null) }, trailingIcon = {
                 if (query.isNotEmpty()) IconButton(onClick = { query = "" }, modifier = Modifier.focusGlide(CircleShape)) { Icon(Icons.Default.Close, stringResource(R.string.gesture_clear_search)) }
             })
@@ -259,7 +259,7 @@ internal fun GestureActionPicker(choices: List<String>, selected: String, onDism
                     item(key = group.name) { Text(stringResource(group.title), style = MaterialTheme.typography.labelLarge, color = p.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp, bottom = 5.dp)) }
                     items(entries, key = { it.id }) { action ->
                         val isSelected = action.id == selected
-                        Surface(shape = RoundedCornerShape(12.dp), color = if (isSelected) p.primary.copy(alpha = 0.12f) else p.surface,
+                        Surface(shape = RoundedCornerShape(20.dp), color = if (isSelected) p.primary.copy(alpha = 0.12f) else p.surface,
                             border = BorderStroke(1.dp, if (isSelected) p.primary else p.line)) {
                             Row(Modifier.fillMaxWidth().focusGlide().selectable(isSelected, role = Role.RadioButton, onClick = { onChoose(action.id) })
                                 .testTag("gesture-action-${action.id}").padding(horizontal = 14.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -303,7 +303,7 @@ private fun GestureChoiceChips(selected: String, options: List<Pair<String, Stri
 @Composable
 private fun GestureSettingsCard(@StringRes title: Int, content: @Composable ColumnScope.() -> Unit) {
     val p = LocalPalette.current
-    Surface(shape = RoundedCornerShape(16.dp), color = p.surface, border = BorderStroke(1.dp, p.line)) {
+    Surface(shape = RoundedCornerShape(24.dp), color = p.surface, border = BorderStroke(1.dp, p.line)) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             content()
@@ -323,7 +323,7 @@ private fun GestureToggle(@StringRes title: Int, checked: Boolean, change: (Bool
 private fun GestureDelay(label: String, value: Int, change: (Int) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-        Text(stringResource(R.string.gesture_ms, value), Modifier.background(LocalPalette.current.surfaceVariant, RoundedCornerShape(6.dp)).padding(horizontal = 10.dp, vertical = 5.dp), style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.gesture_ms, value), Modifier.background(LocalPalette.current.surfaceVariant, RoundedCornerShape(10.dp)).padding(horizontal = 10.dp, vertical = 5.dp), style = MaterialTheme.typography.labelLarge)
     }
     Slider(value.toFloat().coerceIn(100f, 1000f), { change((it / 50).toInt() * 50) }, valueRange = 100f..1000f, steps = 17, modifier = Modifier.focusGlide())
 }

@@ -189,7 +189,7 @@ private fun PedalBar(label: String, value: Float?, color: Color) {
     val colors = MaterialTheme.colorScheme
     Column(Modifier.fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(value?.let { "${(it * 100).roundToInt()}%" } ?: "–", fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = colors.onBackground)
-        Box(Modifier.weight(1f).width(26.dp).clip(RoundedCornerShape(6.dp)).background(pal.line)) {
+        Box(Modifier.weight(1f).width(26.dp).clip(RoundedCornerShape(10.dp)).background(pal.line)) {
             Box(Modifier.fillMaxWidth().fillMaxHeight((value ?: 0f).coerceIn(0f, 1f)).align(Alignment.BottomCenter).background(color))
         }
         Text(label, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
@@ -291,7 +291,7 @@ private fun KvRow(label: String, value: String, valueColor: Color = MaterialThem
 
 @Composable
 private fun Bar(fraction: Float, color: Color, modifier: Modifier) {
-    Box(modifier.clip(RoundedCornerShape(5.dp)).background(LocalPalette.current.line)) {
+    Box(modifier.clip(RoundedCornerShape(8.dp)).background(LocalPalette.current.line)) {
         Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).fillMaxHeight().background(color))
     }
 }
@@ -317,7 +317,7 @@ private fun TireBox(c: Float, modifier: Modifier) {
         c < 70f -> Color(0xFF1D3550)
         else -> Color(0xFF23352B)
     }
-    Box(modifier.clip(RoundedCornerShape(6.dp)).background(bg), contentAlignment = Alignment.Center) {
+    Box(modifier.clip(RoundedCornerShape(10.dp)).background(bg), contentAlignment = Alignment.Center) {
         Text("%.0f".format(c), fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onBackground)
     }
 }
@@ -433,7 +433,7 @@ private fun ArcDial(value: Float, max: Float, major: Float, label: (Float) -> St
 @Composable
 private fun Lamp(label: String, on: Boolean, color: Color) {
     val pal = LocalPalette.current
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(12.dp)
     Text(label, fontSize = 12.sp, fontFamily = FontFamily.Monospace, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
         color = if (on) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
         modifier = Modifier.clip(shape).background(if (on) color else Color.Transparent).border(1.dp, if (on) color else pal.line, shape)
@@ -460,7 +460,7 @@ private fun GlanceDash(t: Telemetry, unit: SpeedUnit) {
 
 @Composable
 private fun EdgeBar(value: Float?, color: Color) {
-    Box(Modifier.width(14.dp).fillMaxHeight().clip(RoundedCornerShape(5.dp)).background(LocalPalette.current.line)) {
+    Box(Modifier.width(14.dp).fillMaxHeight().clip(RoundedCornerShape(8.dp)).background(LocalPalette.current.line)) {
         Box(Modifier.fillMaxWidth().fillMaxHeight((value ?: 0f).coerceIn(0f, 1f)).align(Alignment.BottomCenter).background(color))
     }
 }

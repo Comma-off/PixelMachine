@@ -197,8 +197,8 @@ private fun RowScope.KeyCap(
         modifier = modifier.weight(weight).fillMaxHeight()
             .then(pointedAt)
             .graphicsLayer { scaleX = 1f + (scale - 1f) * size.height / size.width; scaleY = scale }
-            .background(fill, RoundedCornerShape(7.dp))
-            .glideBorder(if (hoverFeedback) pointed || down else focused, RoundedCornerShape(7.dp), pal.signal, if (lit) pal.signal.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.12f))
+            .background(fill, RoundedCornerShape(12.dp))
+            .glideBorder(if (hoverFeedback) pointed || down else focused, RoundedCornerShape(12.dp), pal.signal, if (lit) pal.signal.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.12f))
             .then(if (hoverFeedback) Modifier.hoverable(src) else Modifier)
             .pointerInput(Unit) {
                 awaitEachGesture {
@@ -237,8 +237,8 @@ private fun HeaderButton(text: String, onClick: () -> Unit) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.fillMaxHeight()
-            .background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(7.dp))
-            .glideBorder(focused, RoundedCornerShape(7.dp), pal.signal, Color.White.copy(alpha = 0.14f))
+            .background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(12.dp))
+            .glideBorder(focused, RoundedCornerShape(12.dp), pal.signal, Color.White.copy(alpha = 0.14f))
             .clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = src, indication = LocalIndication.current, onClick = onClick)
             .padding(horizontal = 12.dp),
     ) { Text(text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White) }

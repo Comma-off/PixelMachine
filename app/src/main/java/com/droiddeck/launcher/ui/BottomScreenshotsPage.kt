@@ -67,7 +67,7 @@ fun BottomScreenshotsPage(takeScreenshot: ((onDone: (Boolean) -> Unit) -> Unit)?
         }
     }
     open?.let { shot ->
-        Box(Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp)).background(androidx.compose.ui.graphics.Color.Black)
+        Box(Modifier.fillMaxSize().clip(RoundedCornerShape(20.dp)).background(androidx.compose.ui.graphics.Color.Black)
             .clickable(role = Role.Button) { open = null }.testTag("bottom-shot-full")) {
             AsyncImage(ImageRequest.Builder(context).data(shot.model).build(), contentDescription = null,
                 contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
@@ -100,7 +100,7 @@ fun BottomScreenshotsPage(takeScreenshot: ((onDone: (Boolean) -> Unit) -> Unit)?
                     AsyncImage(
                         ImageRequest.Builder(context).data(shot.model).size(480, 270).build(), contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(10.dp))
+                        modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(16.dp))
                             .background(LocalPalette.current.surface).clickable(role = Role.Button) { open = shot },
                     )
                 }

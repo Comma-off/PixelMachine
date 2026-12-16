@@ -130,7 +130,7 @@ object PortCatalog {
         if (!force && file.isFile && System.currentTimeMillis() - file.lastModified() < MAX_AGE_MS) return file
         val conn = (URL(feed.url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 15_000; readTimeout = 60_000
-            setRequestProperty("User-Agent", "DroidDeck")
+            setRequestProperty("User-Agent", "PixelMachine")
             if (file.isFile) etag.takeIf { it.isFile }?.readText()?.trim()?.takeIf { it.isNotEmpty() }?.let { setRequestProperty("If-None-Match", it) }
         }
         return try {

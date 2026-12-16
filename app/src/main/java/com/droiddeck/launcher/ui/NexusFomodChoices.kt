@@ -58,7 +58,7 @@ internal fun NexusFomodChoices(choice: NexusInstaller.Choice) {
             color = colors.onSurfaceVariant)
         choice.image(preview)?.let { file ->
             BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 6.dp)) {
-                Box(Modifier.width(if (maxWidth < 640.dp) maxWidth else 360.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(12.dp))
+                Box(Modifier.width(if (maxWidth < 640.dp) maxWidth else 360.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(20.dp))
                     .background(colors.surface)) {
                     AsyncImage(model = file, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.matchParentSize())
                 }

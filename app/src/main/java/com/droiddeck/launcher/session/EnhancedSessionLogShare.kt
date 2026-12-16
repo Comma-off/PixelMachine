@@ -224,7 +224,7 @@ internal object EnhancedSessionLogShare {
                 val budget = budgets.getValue(category)
                 val records = ArrayList<Record>()
                 val selected = candidates.filter { it.category == category }.sortedBy(::sharePriority)
-                val zip = File(out, "DroidDeck-${folder.name}-${category.suffix}.zip")
+                val zip = File(out, "PixelMachine-${folder.name}-${category.suffix}.zip")
                 ZipOutputStream(zip.outputStream().buffered()).use { archive ->
                     val names = HashSet<String>()
                     selected.forEachIndexed { index, candidate ->
@@ -279,7 +279,7 @@ internal object EnhancedSessionLogShare {
         val stage = stageLease.directory
         val records = ArrayList<Record>()
         val budget = Budget(limits.maxBytesTotal)
-        val zip = File(out, "DroidDeck-${folder.name}.zip")
+        val zip = File(out, "PixelMachine-${folder.name}.zip")
         return try {
             ZipOutputStream(zip.outputStream().buffered()).use { archive ->
                 val names = HashSet<String>()

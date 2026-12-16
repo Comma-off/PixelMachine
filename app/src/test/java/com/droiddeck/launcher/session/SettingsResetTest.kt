@@ -60,7 +60,7 @@ class SettingsResetTest {
 
         assertTrue(SettingsReset.resetAll(app, gameProfiles = false))
 
-        assertEquals("graphite", SessionPrefs.theme(app))
+        assertEquals("pixel", SessionPrefs.theme(app))
         assertEquals(500, SessionPrefs.backDoubleTapMs(app))
         assertFalse(SessionPrefs.diskSpill(app))
         assertEquals(SessionPrefs.Pen(), SessionPrefs.pen(app))

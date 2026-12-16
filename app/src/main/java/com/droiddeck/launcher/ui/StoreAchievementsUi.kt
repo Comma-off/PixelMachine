@@ -40,7 +40,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -131,7 +130,7 @@ internal fun AchievementsProgress(state: AchievementsState, compact: Boolean = f
         LinearProgressIndicator(
             progress = { state.done / list.size.toFloat() },
             color = pal.signal, trackColor = pal.line,
-            modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(2.dp)),
         )
     }
 }
@@ -154,7 +153,7 @@ private fun groups(list: List<Achievement>): List<Pair<Int, List<Achievement>>> 
 
 @Composable
 private fun AchievementIcon(a: Achievement, size: Dp) {
-    Box(Modifier.size(size).clip(RoundedCornerShape(8.dp)).background(LocalPalette.current.surfaceVariant)) {
+    Box(Modifier.size(size).clip(RoundedCornerShape(12.dp)).background(LocalPalette.current.surfaceVariant)) {
         val url = if (a.unlocked) a.icon else a.iconLocked ?: a.icon
         if (url != null) AsyncImage(
             model = url, contentDescription = null, contentScale = ContentScale.Crop,
@@ -169,7 +168,7 @@ internal fun AchievementRow(a: Achievement, compact: Boolean, modifier: Modifier
     val pal = LocalPalette.current
     val interaction = remember { MutableInteractionSource() }
     val hot = interaction.collectIsFocusedAsState().value
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(20.dp)
     val secret = a.hidden && !a.unlocked
     val icon = if (compact) 36.dp else 48.dp
     Row(
@@ -211,7 +210,7 @@ internal fun StoreAchievementsCardContent(label: String, state: AchievementsStat
     val pal = LocalPalette.current
     val list = state.list
     if (list.isNullOrEmpty() && !state.reading && state.reason != Reason.SIGNED_OUT && state.reason != Reason.UNREACHABLE) return
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(24.dp)
     Column(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = modifier.clip(shape).background(colors.surface).border(1.dp, pal.line, shape).padding(horizontal = 16.dp, vertical = 12.dp),
@@ -236,7 +235,7 @@ internal fun StoreAchievementsCardContent(label: String, state: AchievementsStat
         LinearProgressIndicator(
             progress = { state.done / list.size.toFloat() },
             color = pal.signal, trackColor = pal.line,
-            modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(2.dp)),
         )
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val size = 40.dp
@@ -246,7 +245,7 @@ internal fun StoreAchievementsCardContent(label: String, state: AchievementsStat
             val shown = if (ordered.size <= fit) ordered else ordered.take(fit - 1)
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
                 for (a in shown) AchievementIcon(a, size)
-                if (shown.size < ordered.size) Box(contentAlignment = Alignment.Center, modifier = Modifier.size(size).clip(RoundedCornerShape(8.dp)).background(pal.surfaceVariant)) {
+                if (shown.size < ordered.size) Box(contentAlignment = Alignment.Center, modifier = Modifier.size(size).clip(RoundedCornerShape(12.dp)).background(pal.surfaceVariant)) {
                     Text("+${ordered.size - shown.size}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant, maxLines = 1)
                 }
             }
@@ -311,8 +310,8 @@ internal fun SessionAchievementsPanel(label: String, state: AchievementsState, t
         val short = maxHeight < 440.dp
         AnimatedVisibility(slide, enter = slideInHorizontally(Motion.sp(0.8f)) { it } + fadeIn(Motion.tw(160)), label = "achievementsPanel") {
         Column(
-            (if (floating) Modifier.padding(12.dp).fillMaxHeight().width(minOf(420.dp, maxWidth * 0.92f)).clip(RoundedCornerShape(20.dp))
-                .background(pal.background).border(1.dp, pal.line2, RoundedCornerShape(20.dp))
+            (if (floating) Modifier.padding(12.dp).fillMaxHeight().width(minOf(420.dp, maxWidth * 0.92f)).clip(RoundedCornerShape(28.dp))
+                .background(pal.background).border(1.dp, pal.line2, RoundedCornerShape(28.dp))
             else Modifier.fillMaxHeight().width(minOf(420.dp, maxWidth * 0.92f)).background(pal.background.copy(alpha = 0.97f)))
                 .blockTouches()
                 .controllerBack(onClose)
@@ -336,7 +335,7 @@ internal fun SessionAchievementsPanel(label: String, state: AchievementsState, t
                 LinearProgressIndicator(
                     progress = { state.done / list.size.toFloat() },
                     color = pal.signal, trackColor = pal.line,
-                    modifier = Modifier.padding(top = if (short) 6.dp else 10.dp).fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
+                    modifier = Modifier.padding(top = if (short) 6.dp else 10.dp).fillMaxWidth().clip(RoundedCornerShape(2.dp)),
                 )
                 if (kinds.isNotEmpty()) TabStrip(
                     kinds.map { (name, group) -> if (name == R.string.stores_tab_all) stringResource(name) + " · " + group.size else stringResource(name, group.size) },
@@ -400,7 +399,7 @@ internal fun DrawerAchievementsPage(game: StoreAchievements.Game, title: String?
         }
         LinearProgressIndicator(
             progress = { state.done / list.size.toFloat() }, color = pal.signal, trackColor = pal.line,
-            modifier = Modifier.padding(top = 8.dp).fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
+            modifier = Modifier.padding(top = 8.dp).fillMaxWidth().clip(RoundedCornerShape(2.dp)),
         )
         if (kinds.isNotEmpty()) TabStrip(
             kinds.map { (name, group) -> if (name == R.string.stores_tab_all) stringResource(name) + " · " + group.size else stringResource(name, group.size) },
@@ -426,7 +425,7 @@ internal fun DrawerAchievementsRow(progress: Pair<Int, Int>?, modifier: Modifier
     val pal = LocalPalette.current
     val interaction = remember { MutableInteractionSource() }
     val hot = interaction.collectIsFocusedAsState().value
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(20.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),

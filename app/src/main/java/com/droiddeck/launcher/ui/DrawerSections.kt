@@ -101,7 +101,7 @@ internal fun DrawerSection(
     val rotation by animateFloatAsState(if (open) 180f else 0f, Motion.tw(180), label = "sectionArrow")
     val state = stringResource(if (open) R.string.widgets_expanded else R.string.widgets_collapsed)
     val toggle = { DrawerSectionState.toggle(sections.context, key) }
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(20.dp)
     Column(
         Modifier.fillMaxWidth().padding(top = 6.dp).clip(shape)
             .background(colors.surface).border(1.dp, if (open) pal.line2 else pal.line, shape),
@@ -127,7 +127,7 @@ internal fun DrawerSection(
                         modifier = Modifier.weight(1f, fill = false))
                     if (tag != null) Text(
                         tag, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, maxLines = 1,
-                        modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(pal.signal.copy(alpha = 0.14f))
+                        modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(pal.signal.copy(alpha = 0.14f))
                             .padding(horizontal = 6.dp, vertical = 2.dp),
                     )
                 }

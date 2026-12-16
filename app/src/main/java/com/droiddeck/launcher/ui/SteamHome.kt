@@ -478,7 +478,7 @@ private fun CapsuleFan(games: List<Library.SteamGame>) {
                         rotationZ = slot.lean + 2f * t
                         translationY = -12.dp.toPx() * t
                         shadowElevation = 24.dp.toPx()
-                        shape = RoundedCornerShape(14.dp)
+                        shape = RoundedCornerShape(20.dp)
                         clip = false
                     }
                     .drawBehind { drawCapsule(look, art, radius, 0f) },

@@ -771,7 +771,7 @@
     <string name="hud_temp_red_battery">Accu rood vanaf</string>
     <string name="hud_group_more">Meer</string>
     <string name="hud_export">HUD-diagnose</string>
-    <string name="hud_export_hint">Slaat een rapport van elke sensor die de HUD uitleest op in Downloads/DroidDeck.</string>
+    <string name="hud_export_hint">Slaat een rapport van elke sensor die de HUD uitleest op in Downloads/PixelMachine.</string>
     <string name="hud_export_button">Opslaan</string>
     <string name="hud_export_done">Opgeslagen in %1$s</string>
     <string name="hud_export_failed">Kan het HUD-rapport niet opslaan.</string>
@@ -1640,8 +1640,8 @@
         <item quantity="other">%1$d bestanden uit de %2$s geïmporteerd in %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="one">%1$d bestand uit de %2$s geïmporteerd in %3$s. Oude savegames als back-up bewaard in Download/DroidDeck/Saves/backups</item>
-        <item quantity="other">%1$d bestanden uit de %2$s geïmporteerd in %3$s. Oude savegames als back-up bewaard in Download/DroidDeck/Saves/backups</item>
+        <item quantity="one">%1$d bestand uit de %2$s geïmporteerd in %3$s. Oude savegames als back-up bewaard in Download/PixelMachine/Saves/backups</item>
+        <item quantity="other">%1$d bestanden uit de %2$s geïmporteerd in %3$s. Oude savegames als back-up bewaard in Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Sluit eerst de sessie, zodat de game tijdens de import geen addons gebruikt</string>
     <string name="main_addons_importing">Addons importeren in %1$s</string>
@@ -2148,7 +2148,7 @@
     <string name="bottom_telemetry_send_close">Sluit %1$s om dit te wijzigen.</string>
     <string name="bottom_telemetry_send_failed">Kan de instellingen van %1$s niet wijzigen.</string>
     <string name="bottom_telemetry_send_menu">%1$s: zet %2$s aan in de instellingen van de game met IP 127.0.0.1 en poort %3$d.</string>
-    <string name="bottom_shots_where">Opgeslagen in Pictures/DroidDeck. Steam-screenshots verschijnen hier ook.</string>
+    <string name="bottom_shots_where">Opgeslagen in Pictures/PixelMachine. Steam-screenshots verschijnen hier ook.</string>
     <string name="bottom_shots_take">Screenshot maken</string>
     <string name="bottom_shots_saved">Screenshot opgeslagen.</string>
     <string name="bottom_shots_failed">Kan geen screenshot maken.</string>
@@ -2816,11 +2816,11 @@
     <string name="setup_rail_labels">Labels in zijbalk</string>
     <string name="setup_rail_labels_hint">Toon namen onder de pictogrammen in de zijbalk. Zet uit voor een smallere zijbalk.</string>
     <string name="setup_agent_pet">Agenthuisdier</string>
-    <string name="setup_agent_pet_hint">DeeDee zweeft boven de launcher en games en laat zien wat de agent doet.</string>
+    <string name="setup_agent_pet_hint">Pixie zweeft boven de launcher en games en laat zien wat de agent doet.</string>
     <string name="setup_agent_pet_float">Boven andere apps</string>
-    <string name="setup_agent_pet_float_hint">Laat DeeDee boven elke app zweven en open daar de chat</string>
+    <string name="setup_agent_pet_float_hint">Laat Pixie boven elke app zweven en open daar de chat</string>
     <string name="setup_agent_pet_allow">Toestaan</string>
-    <string name="agent_pet_open">Chatten met DeeDee</string>
+    <string name="agent_pet_open">Chatten met Pixie</string>
     <string name="library_display">Weergave</string>
     <string name="library_display_larger">Grotere kaarten</string>
     <string name="library_display_smaller">Kleinere kaarten</string>

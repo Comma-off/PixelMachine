@@ -32,7 +32,7 @@ class BottomPageActions(
 internal fun BottomPillButton(label: String, tag: String, onClick: () -> Unit) {
     val pal = LocalPalette.current
     Box(
-        Modifier.height(40.dp).clip(RoundedCornerShape(20.dp)).background(pal.signal.copy(alpha = 0.16f))
+        Modifier.height(40.dp).clip(RoundedCornerShape(28.dp)).background(pal.signal.copy(alpha = 0.16f))
             .clickable(role = Role.Button, onClick = onClick).testTag(tag).padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center,
     ) {

@@ -141,7 +141,7 @@ class FrontEndState(
     val shortcutLibraryScanning: Boolean = false,
     val gameSyncFolder: String? = null,
     val pageKey: String? = null,
-    val theme: String = Themes.GRAPHITE,
+    val theme: String = Themes.PIXEL,
     val language: String = "",
     val appScale: Int = com.droiddeck.launcher.core.AppUiPrefs.DEFAULT_SCALE,
     val isHomeApp: Boolean = false,
@@ -357,14 +357,14 @@ internal object Motion {
             Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
         else 0f
     }
-    val Ease = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
+    val Ease = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
     fun ms(base: Int) = (base * scale).roundToInt()
     fun <T> tw(base: Int, delay: Int = 0, easing: Easing = Ease): FiniteAnimationSpec<T> = if (scale == 0f) snap() else tween(base, delay, easing)
     fun <T> sp(damping: Float = 0.7f, stiffness: Float = Spring.StiffnessMediumLow): FiniteAnimationSpec<T> =
         if (scale == 0f) snap() else spring(damping, stiffness)
 }
 
-internal val Shape12 = RoundedCornerShape(12.dp)
+internal val Shape12 = RoundedCornerShape(16.dp)
 
 internal fun hueOf(name: String) = (name.hashCode().toUInt() % 360u).toFloat()
 

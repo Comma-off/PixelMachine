@@ -118,7 +118,7 @@ private val BucketColors = mapOf(
     Bucket.DROIDDECK to Color(0xFF6FD08C),
 )
 private val OtherApps = Color(0xFF3A3F48)
-private val Shape22 = RoundedCornerShape(18.dp)
+private val Shape22 = RoundedCornerShape(28.dp)
 
 private fun gb(bytes: Long) = StorageState.format(bytes)
 private const val ONE_MB = 1024L * 1024
@@ -176,7 +176,7 @@ private fun Measuring() {
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp).clip(Shape14).background(MaterialTheme.colorScheme.surface)
             .border(1.dp, LocalPalette.current.line, Shape14).padding(18.dp),
     ) {
-        CircularProgressIndicator(strokeWidth = 3.dp, modifier = Modifier.size(28.dp), color = LocalPalette.current.signal)
+        BusyShape()
         Column {
             Text(stringResource(R.string.storage_measuring), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
             Text(stringResource(R.string.storage_measuring_hint), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -453,7 +453,7 @@ private fun bucketLabel(bucket: Bucket) = stringResource(when (bucket) {
 private fun UsageBar(report: StorageSummary, modifier: Modifier) {
     val total = report.total.coerceAtLeast(1).toFloat()
     val other = (report.total - report.free - report.droiddeck).coerceAtLeast(0)
-    Row(modifier.fillMaxWidth().height(14.dp).clip(RoundedCornerShape(7.dp)).background(Color(0xFF0A0C0F))) {
+    Row(modifier.fillMaxWidth().height(14.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF0A0C0F))) {
         Bucket.entries.forEach { b ->
             val v = report.buckets.getValue(b)
             if (v > 0) Box(Modifier.weight(v / total).fillMaxHeight().background(BucketColors.getValue(b)))
@@ -475,7 +475,7 @@ private fun Legend(color: Color, label: String) {
 private fun Pill(text: String, color: Color) {
     Text(
         text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = color, maxLines = 1,
-        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(color.copy(alpha = 0.16f)).padding(horizontal = 7.dp, vertical = 2.dp),
+        modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(color.copy(alpha = 0.16f)).padding(horizontal = 7.dp, vertical = 2.dp),
     )
 }
 
@@ -504,7 +504,7 @@ private fun BucketCard(
             .heightIn(min = 64.dp)
             .padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(tint)) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(36.dp).clip(RoundedCornerShape(16.dp)).background(tint)) {
             Icon(icon, contentDescription = null, tint = Color(0xFF0B0D10), modifier = Modifier.size(20.dp))
         }
         Column(Modifier.weight(1f)) {
@@ -610,7 +610,7 @@ private fun ToggleRow(title: String, detail: String, bytes: Long, on: Boolean, m
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = src.collectIsFocusedAsState().value || src.collectIsHoveredAsState().value
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(20.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = modifier.fillMaxWidth().clip(shape)
@@ -622,9 +622,9 @@ private fun ToggleRow(title: String, detail: String, bytes: Long, on: Boolean, m
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(22.dp).clip(RoundedCornerShape(6.dp))
+            modifier = Modifier.size(22.dp).clip(RoundedCornerShape(10.dp))
                 .background(if (on) pal.signal else Color.Transparent)
-                .border(2.dp, if (on) pal.signal else colors.onSurfaceVariant, RoundedCornerShape(6.dp)),
+                .border(2.dp, if (on) pal.signal else colors.onSurfaceVariant, RoundedCornerShape(10.dp)),
         ) { if (on) Icon(Icons.Filled.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp)) }
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -679,7 +679,7 @@ private fun GamesView(report: StorageReport, sessionRunning: Boolean, a: FrontEn
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
             ) {
-                Box(Modifier.size(42.dp).clip(RoundedCornerShape(8.dp)).background(artBrush(hueOf(g.name)))) {
+                Box(Modifier.size(42.dp).clip(RoundedCornerShape(12.dp)).background(artBrush(hueOf(g.name)))) {
                     if (g.art != null) AsyncImage(model = g.art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(42.dp))
                 }
                 Column(Modifier.weight(1.3f)) {
@@ -948,7 +948,7 @@ private fun SelectBox(on: Boolean, enabled: Boolean, onToggle: () -> Unit) {
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = enabled && (src.collectIsFocusedAsState().value || src.collectIsHoveredAsState().value)
-    val shape = RoundedCornerShape(6.dp)
+    val shape = RoundedCornerShape(10.dp)
     val edge = when {
         on || hot -> pal.signal
         enabled -> colors.onSurfaceVariant
@@ -956,7 +956,7 @@ private fun SelectBox(on: Boolean, enabled: Boolean, onToggle: () -> Unit) {
     }
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.size(40.dp).clip(RoundedCornerShape(10.dp))
+        modifier = Modifier.size(40.dp).clip(RoundedCornerShape(16.dp))
             .background(if (hot) pal.signal.copy(alpha = 0.12f) else Color.Transparent)
             .then(if (enabled) Modifier.hoverable(src)
                 .clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Checkbox, onClick = onToggle)

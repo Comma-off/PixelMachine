@@ -238,7 +238,7 @@ internal fun PetFigure(state: PetState, modifier: Modifier) {
 
 @Composable
 internal fun PetPreview(text: String, modifier: Modifier, onTap: () -> Unit) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(24.dp)
     Text(
         text, fontSize = 14.sp, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis,
         modifier = modifier.widthIn(max = 260.dp).clip(shape).background(Color(0xF0171D25)).border(1.dp, Color(0x33FFFFFF), shape)

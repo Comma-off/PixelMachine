@@ -227,7 +227,7 @@ object AgentSetup {
             Step.SIGN_IN -> harness.signIn
             Step.GITHUB -> listOf("dd-gh-login")
             Step.BUILD_TOOLS -> listOf("sh", "-c", "set -e; [ -d $CHECKOUT/.git ] || git clone --filter=blob:none $REPO $CHECKOUT; " +
-                "cd $CHECKOUT; [ -x tools/agent/setup ] || { echo 'This DroidDeck version has no tools/agent/setup yet'; exit 1; }; tools/agent/setup")
+                "cd $CHECKOUT; [ -x tools/agent/setup ] || { echo 'This PixelMachine version has no tools/agent/setup yet'; exit 1; }; tools/agent/setup")
             Step.PREPARE -> listOf("sh", "-c", "cd $CHECKOUT && DD_LAB_DETACHED=1 dd-lab-build --prepare")
         }
         set(step, Status.WORKING)
@@ -375,7 +375,7 @@ object AgentSetup {
             if (dir.exists() && !File(dir, SKILL_MARK).exists()) return@runCatching
             dir.mkdirs()
             // Marked before copying, so a copy that fails part way is retried next turn, not taken for the user's.
-            File(dir, SKILL_MARK).writeText("Installed by DroidDeck and replaced on every turn. Delete this file to keep your own edits.\n")
+            File(dir, SKILL_MARK).writeText("Installed by PixelMachine and replaced on every turn. Delete this file to keep your own edits.\n")
             for (file in files) open("$name/$file").use { replaceFile(it, File(dir, file), executable = false) }
         }.onFailure {
             android.util.Log.w("AgentSetup", "could not install skill $name for ${harness.name}", it)
@@ -402,8 +402,8 @@ object AgentSetup {
         return current
     }
 
-    internal const val BLOCK_BEGIN = "<!-- BEGIN DroidDeck: replaced on every turn. Write your own rules outside this block. -->"
-    internal const val BLOCK_END = "<!-- END DroidDeck -->"
+    internal const val BLOCK_BEGIN = "<!-- BEGIN PixelMachine: replaced on every turn. Write your own rules outside this block. -->"
+    internal const val BLOCK_END = "<!-- END PixelMachine -->"
 
     /**
      * Puts DroidDeck's [rules] in a marked block of every harness's global instructions file,

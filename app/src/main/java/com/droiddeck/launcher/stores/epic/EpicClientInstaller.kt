@@ -31,7 +31,7 @@ internal object EpicClientSources {
     const val GLES_SHA256 = "e12c18aa77939d122ee1dea520ba0440b97dc19200b7396e03dff03a3ece74c1"
     const val DEBIAN = "https://deb.debian.org/debian/"
     const val SNAPSHOT = "https://snapshot.debian.org/archive/debian/20261101T000000Z/"
-    const val USER_AGENT = "DroidDeck"
+    const val USER_AGENT = "PixelMachine"
     private val VERSION = Regex("[A-Za-z0-9._+-]{1,64}")
     private val SUM = Regex("^([0-9a-fA-F]{64})\\s+\\*?(.+)$")
 

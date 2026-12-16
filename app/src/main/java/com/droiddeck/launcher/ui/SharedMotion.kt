@@ -115,20 +115,13 @@ internal fun BoxScope.ChipGlide(
     }
 }
 
+/** Fills the chosen chip behind its content; [color] is the chip's own accent. */
 @Composable
-internal fun Modifier.shownBar(on: Boolean, color: Color, vertical: Boolean = false): Modifier {
-    val shown = androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, Motion.tw(if (on) 140 else 100), label = "shownBar").value
+internal fun Modifier.shownFill(on: Boolean, color: Color): Modifier {
+    val shown = androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, Motion.tw(if (on) 180 else 120), label = "shownFill").value
     return drawWithContent {
+        if (shown > 0.01f) drawRect(color, alpha = 0.26f * shown)
         drawContent()
-        if (shown <= 0.01f) return@drawWithContent
-        val t = 3.dp.toPx()
-        if (vertical) {
-            val l = size.height * 0.5f
-            drawRect(color, Offset(0f, (size.height - l) / 2f), Size(t, l), alpha = shown)
-        } else {
-            val w = size.width * 0.36f
-            drawRect(color, Offset((size.width - w) / 2f, size.height - t), Size(w, t), alpha = shown)
-        }
     }
 }
 

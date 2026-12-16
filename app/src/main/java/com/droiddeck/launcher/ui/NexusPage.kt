@@ -26,7 +26,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -182,7 +181,7 @@ internal fun NexusPage(s: FrontEndState, modifier: Modifier) {
             // Until a first match comes in, the page waits rather than saying none of the games are on Nexus.
             current == null && !targets.done -> {
                 Note(stringResource(R.string.nexus_finding_games))
-                LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 12.dp).height(3.dp))
+                LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 12.dp))
             }
             current == null -> Column(Modifier.verticalScroll(rememberScrollState())) {
                 NexusStatus(-1)
@@ -268,7 +267,7 @@ private fun NexusBrowser(targets: List<NexusTarget>, current: NexusTarget, insta
             items(mods, key = { it.modId }) { mod ->
                 NexusTile(mod, installed = mine.any { it.modId == mod.modId }, first = mod === mods.first()) { NexusView.open = mod to current.target.key }
             }
-            if (loading) item(key = "loading", span = { GridItemSpan(maxLineSpan) }) { LinearProgressIndicator(Modifier.fillMaxWidth().height(3.dp)) }
+            if (loading) item(key = "loading", span = { GridItemSpan(maxLineSpan) }) { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             else if (total > mods.size) item(key = "more", span = { GridItemSpan(maxLineSpan) }) {
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     SecondaryButton(stringResource(R.string.nexus_more), modifier = Modifier.testTag("nexus-more")) { load() }
@@ -304,8 +303,8 @@ internal fun NexusStatus(game: Long) {
         Note(text)
         if (busy != null) {
             val p = NexusInstaller.progress
-            if (p >= 0f) LinearProgressIndicator({ p }, Modifier.fillMaxWidth().padding(top = 6.dp).height(3.dp))
-            else LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 6.dp).height(3.dp))
+            if (p >= 0f) LinearProgressIndicator({ p }, Modifier.fillMaxWidth().padding(top = 6.dp))
+            else LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 6.dp))
             if (NexusInstaller.cancellable) Box(Modifier.fillMaxWidth().padding(top = 6.dp), contentAlignment = Alignment.CenterEnd) {
                 SecondaryButton(stringResource(R.string.common_cancel), compact = true, modifier = Modifier.testTag("nexus-cancel")) { NexusInstaller.cancel() }
             }
@@ -322,15 +321,15 @@ private fun NexusTile(mod: NexusMods.Mod, installed: Boolean, first: Boolean, on
     val hot = rememberHot(src)
     Column(
         Modifier.fillMaxWidth().testTag("nexus-mod-${mod.modId}").paneItem("nexus:${mod.modId}").then(if (first) Modifier.paneEntry() else Modifier)
-            .clip(RoundedCornerShape(10.dp)).glideBorder(hot, RoundedCornerShape(10.dp), pal.signal, pal.line)
+            .clip(RoundedCornerShape(16.dp)).glideBorder(hot, RoundedCornerShape(16.dp), pal.signal, pal.line)
             .hoverable(src).clickable(role = Role.Button, interactionSource = src, indication = LocalIndication.current, onClick = onOpen)
             .controllerConfirm(onClick = onOpen),
     ) {
         ArtCard(
             mod.name, wide = mod.thumbnail, tall = null, download = null, hot = hot, capsule = false, chip = null, showDetail = true,
             badge = if (!installed) null else ({
-                Box(Modifier.align(Alignment.TopStart).padding(6.dp).clip(RoundedCornerShape(6.dp)).background(Color.Black.copy(alpha = 0.7f))) {
-                    StateChip(headingUppercase(stringResource(R.string.nexus_section_installed)), ChipTone.OK, small = true)
+                Box(Modifier.align(Alignment.TopStart).padding(6.dp).clip(RoundedCornerShape(10.dp)).background(Color.Black.copy(alpha = 0.7f))) {
+                    StateChip(stringResource(R.string.nexus_section_installed), ChipTone.OK, small = true)
                 }
             }),
         ) {
@@ -443,7 +442,7 @@ private fun NexusModDetail(summary: NexusMods.Mod, current: NexusTarget, install
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp).testTag("nexus-detail-${mod.modId}")) {
             Box(Modifier.testTag("nexus-back")) { BackLink(stringResource(R.string.rail_nexus)) { NexusView.open = null } }
             Row(horizontalArrangement = Arrangement.spacedBy(if (stacked) 14.dp else 22.dp), modifier = Modifier.padding(top = 8.dp)) {
-                Box(Modifier.width(if (stacked) 150.dp else 300.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(12.dp)).background(artBrush(hueOf(mod.name)))) {
+                Box(Modifier.width(if (stacked) 150.dp else 300.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(20.dp)).background(artBrush(hueOf(mod.name)))) {
                     (mod.picture ?: mod.thumbnail)?.takeUnless { veiled }?.let { AsyncImage(model = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize()) }
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -461,7 +460,7 @@ private fun NexusModDetail(summary: NexusMods.Mod, current: NexusTarget, install
             if (NexusAccount.user.value == null) NexusAccountGroup()
             failed?.let { Box(Modifier.padding(top = 8.dp)) { Note(stringResource(R.string.nexus_offline, it)) } }
             val files = detail?.files
-            if (files == null && failed == null) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 12.dp).height(3.dp))
+            if (files == null && failed == null) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 12.dp))
             if (files != null) {
                 val (now, older) = files.partition { it.current }
                 SettingsGroup(stringResource(R.string.nexus_section_files), detail = stringResource(R.string.nexus_installs_in, current.target.name)) {

@@ -118,7 +118,7 @@ private fun SwitchRow(label: String, checked: Boolean, tag: String, onChange: (B
     val colors = MaterialTheme.colorScheme
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().focusGlide(RoundedCornerShape(12.dp)).toggleable(checked, role = Role.Switch, onValueChange = onChange).padding(vertical = 4.dp).testTag(tag),
+        modifier = Modifier.fillMaxWidth().focusGlide(RoundedCornerShape(20.dp)).toggleable(checked, role = Role.Switch, onValueChange = onChange).padding(vertical = 4.dp).testTag(tag),
     ) {
         Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface, modifier = Modifier.weight(1f))
         Switch(checked = checked, onCheckedChange = null)

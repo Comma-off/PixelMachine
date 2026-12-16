@@ -214,11 +214,11 @@ internal fun FileItemRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 3.dp)
-            .focusGlide(RoundedCornerShape(10.dp)).combinedClickable(role = androidx.compose.ui.semantics.Role.Button,
+            .focusGlide(RoundedCornerShape(16.dp)).combinedClickable(role = androidx.compose.ui.semantics.Role.Button,
                 onClick = { if (selectionMode) onToggleSelect() else onTap() },
                 onLongClick = onLongPress,
             ),
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
             else MaterialTheme.colorScheme.surfaceContainer,
@@ -262,7 +262,7 @@ internal fun FileItemRow(
                     error = rememberVectorPainter(Icons.Filled.InsertDriveFile),
                     modifier = Modifier
                         .size(36.dp)
-                        .clip(RoundedCornerShape(6.dp)),
+                        .clip(RoundedCornerShape(10.dp)),
                 )
                 else -> Icon(
                     imageVector = Icons.Filled.InsertDriveFile,
@@ -324,8 +324,8 @@ internal fun ParentFolderRow(compact: Boolean = false, onTap: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 3.dp)
-            .focusGlide(RoundedCornerShape(10.dp)).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onTap),
-        shape = RoundedCornerShape(10.dp),
+            .focusGlide(RoundedCornerShape(16.dp)).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onTap),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
@@ -445,8 +445,8 @@ private fun FavoriteCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 3.dp)
-            .focusGlide(RoundedCornerShape(10.dp)).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onJump),
-        shape = RoundedCornerShape(10.dp),
+            .focusGlide(RoundedCornerShape(16.dp)).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onJump),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
@@ -550,11 +550,11 @@ internal fun FileGridTile(
         Card(
             modifier = Modifier
                 .padding(4.dp)
-                .focusGlide(RoundedCornerShape(10.dp)).combinedClickable(role = androidx.compose.ui.semantics.Role.Button,
+                .focusGlide(RoundedCornerShape(16.dp)).combinedClickable(role = androidx.compose.ui.semantics.Role.Button,
                     onClick = { if (selectionMode) onToggleSelect() else onTap() },
                     onLongClick = onLongPress,
                 ),
-            shape = RoundedCornerShape(10.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
                 containerColor = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
                 else MaterialTheme.colorScheme.surfaceContainer,
@@ -582,7 +582,7 @@ internal fun FileGridTile(
                             contentScale = ContentScale.Crop,
                             placeholder = rememberVectorPainter(Icons.Filled.InsertDriveFile),
                             error = rememberVectorPainter(Icons.Filled.InsertDriveFile),
-                            modifier = Modifier.size(56.dp).clip(RoundedCornerShape(6.dp)),
+                            modifier = Modifier.size(56.dp).clip(RoundedCornerShape(10.dp)),
                         )
                         else -> Icon(
                             Icons.Filled.InsertDriveFile, null,

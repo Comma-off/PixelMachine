@@ -266,7 +266,7 @@ class PortsTest {
         val root = tmp.newFolder("sd")
         val port = ports()[0]
         val bad = PortCatalog.DataNeed("x", "x", "", PortCatalog.Delivery.SHARED_FOLDER, "../escape", null, true)
-        assertEquals(File(root, "Download/DroidDeckPorts/Sonic CD"), PortData.defaultTarget(port, bad, root))
+        assertEquals(File(root, "Download/PixelMachinePorts/Sonic CD"), PortData.defaultTarget(port, bad, root))
         val src = tmp.newFolder("src2")
         File(tmp.root, "secret.txt").writeText("s")
         assertNull(PortMatch.locate(src, "../secret.txt"))
@@ -413,13 +413,13 @@ class PortsTest {
         val root = tmp.newFolder("sd")
         val download = File(root, "Download").apply { mkdirs() }
         File(download, "notes.txt").writeText("keep")
-        val ports = File(download, "DroidDeckPorts").apply { mkdirs() }
+        val ports = File(download, "PixelMachinePorts").apply { mkdirs() }
         val port = PortCatalog.fromRecompa(JSONObject(updates), listOf("arm64-v8a")).single()
         val name = PortData.safeName(port.game.ifBlank { port.name })
         java.nio.file.Files.createSymbolicLink(File(ports, name).toPath(), download.toPath())
-        java.nio.file.Files.createSymbolicLink(File(ports, "$name (DroidDeck)").toPath(), download.toPath())
+        java.nio.file.Files.createSymbolicLink(File(ports, "$name (PixelMachine)").toPath(), download.toPath())
         val target = PortData.defaultTarget(port, null, root)
-        assertEquals(File(ports, "$name (DroidDeck 2)"), target)
+        assertEquals(File(ports, "$name (PixelMachine 2)"), target)
         assertTrue(PortData.inside(target, ports))
     }
 
@@ -658,9 +658,9 @@ class PortsTest {
         val balatro = ports()[1]
         val root = tmp.newFolder("out")
         val target = PortData.defaultTarget(balatro, balatro.needs[0], root)
-        assertEquals(File(root, "Download/DroidDeckPorts/Balatro"), target)
+        assertEquals(File(root, "Download/PixelMachinePorts/Balatro"), target)
         val out = PortData.copy(PortData.plan(balatro, balatro.needs[0], src, target, PortData.Shape.ZIP))
-        assertEquals(File(root, "Download/DroidDeckPorts/Balatro.zip"), out)
+        assertEquals(File(root, "Download/PixelMachinePorts/Balatro.zip"), out)
         ZipFile(out).use { z -> assertEquals(listOf("Balatro.exe", "sub/a.txt"), z.entries().asSequence().map { it.name }.toList()) }
     }
 

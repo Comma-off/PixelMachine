@@ -617,7 +617,7 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
     private var bootMovieCustomName by mutableStateOf<String?>(null)
     private var bootMovieImporting by mutableStateOf(false)
     private var bootMovieProgress by mutableStateOf(-1)
-    private var theme by mutableStateOf("graphite")
+    private var theme by mutableStateOf("pixel")
     private var appScale by mutableStateOf(com.droiddeck.launcher.core.AppUiPrefs.DEFAULT_SCALE)
     private var hdrOn by mutableStateOf(false)
     private var zeroCopyOn by mutableStateOf(true)
@@ -1813,7 +1813,7 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
                         },
                         onSaveSessionLog = { folder ->
                             pendingSessionLogExport = folder
-                            pickSessionLogExport.launch("DroidDeck-${folder.name}.zip")
+                            pickSessionLogExport.launch("PixelMachine-${folder.name}.zip")
                         },
                         onDeleteSessionLog = { folder, done ->
                             Thread({

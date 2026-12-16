@@ -38,7 +38,7 @@ object SteamGuides {
         val connection = URL(listUrl(appId, tag, language)).openConnection() as HttpURLConnection
         connection.connectTimeout = 10_000
         connection.readTimeout = 15_000
-        connection.setRequestProperty("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) DroidDeck")
+        connection.setRequestProperty("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) PixelMachine")
         cookies?.takeIf { it.isNotEmpty() }?.let { connection.setRequestProperty("Cookie", it) }
         try {
             if (connection.responseCode != 200) return null

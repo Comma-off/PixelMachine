@@ -271,7 +271,7 @@ class SoundtrackService : MediaSessionService() {
         override fun onAddMediaItems(
             mediaSession: MediaSession, controller: MediaSession.ControllerInfo, mediaItems: MutableList<MediaItem>,
         ): ListenableFuture<MutableList<MediaItem>> {
-            if (!isOwner(controller)) return Futures.immediateFailedFuture(SecurityException("Only DroidDeck can queue soundtrack files"))
+            if (!isOwner(controller)) return Futures.immediateFailedFuture(SecurityException("Only PixelMachine can queue soundtrack files"))
             val resolved = mediaItems.mapNotNull { item ->
                 val file = File(item.mediaId)
                 if (Soundtrack.isAudio(file)) item.buildUpon().setUri(Uri.fromFile(file)).build() else null

@@ -319,7 +319,7 @@ private fun row(label: String, color: Color, value: AnnotatedString) = (label to
 @Composable
 private fun RowScope.Tile(key: String, keyColor: Color, value: AnnotatedString, sub: String, glow: Color? = null) {
     Column(
-        Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(9.dp)).background(HudInk.tile).padding(horizontal = 11.dp, vertical = 6.dp),
+        Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(14.dp)).background(HudInk.tile).padding(horizontal = 11.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.Center,
     ) {
         Small(key, 12.sp, keyColor)
@@ -486,9 +486,9 @@ private fun ColumnScope.Cores(d: HudData, accent: Color) {
                 val mhz = s?.perCoreClockMhz?.getOrNull(core)?.takeIf { it > 0 }
                 Row(Modifier.fillMaxWidth().height(20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Small("C$core", 14.sp, StatsColors.cpu, Modifier.width(40.dp))
-                    Box(Modifier.weight(1f).height(14.dp).clip(RoundedCornerShape(7.dp)).background(Color.White.copy(alpha = 0.07f))) {
+                    Box(Modifier.weight(1f).height(14.dp).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.07f))) {
                         if (p != null && p > 0) Box(
-                            Modifier.fillMaxHeight().fillMaxWidth(p / 100f).clip(RoundedCornerShape(7.dp))
+                            Modifier.fillMaxHeight().fillMaxWidth(p / 100f).clip(RoundedCornerShape(12.dp))
                                 .background(Brush.horizontalGradient(listOf(Color(0xFF2B6FC9), if (p >= 80) HudInk.amber else StatsColors.cpu))),
                         )
                     }
@@ -517,8 +517,8 @@ private fun ColumnScope.Heat(d: HudData) {
         val red = d.redC(sensor)
         Row(Modifier.fillMaxWidth().height(28.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Small(label, 15.sp, color, Modifier.width(48.dp))
-            BoxWithConstraints(Modifier.weight(1f).height(20.dp).clip(RoundedCornerShape(10.dp)).background(Color.White.copy(alpha = 0.07f))) {
-                if (c != null && c > 0) Box(Modifier.fillMaxHeight().fillMaxWidth((c / 100f).coerceIn(0f, 1f)).clip(RoundedCornerShape(10.dp))
+            BoxWithConstraints(Modifier.weight(1f).height(20.dp).clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = 0.07f))) {
+                if (c != null && c > 0) Box(Modifier.fillMaxHeight().fillMaxWidth((c / 100f).coerceIn(0f, 1f)).clip(RoundedCornerShape(16.dp))
                     .background(Brush.horizontalGradient(listOf(color.copy(alpha = 0.55f), color))))
                 if (red != null && red in 1..99) Box(Modifier.offset(x = maxWidth * (red / 100f)).width(2.dp).fillMaxHeight().background(Color(0xFFEF5350)))
             }
@@ -544,7 +544,7 @@ private fun ColumnScope.Heat(d: HudData) {
 private fun ColumnScope.GameCard(d: HudData, accent: Color) {
     Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
         Box(
-            Modifier.width(150.dp).fillMaxHeight().clip(RoundedCornerShape(10.dp))
+            Modifier.width(150.dp).fillMaxHeight().clip(RoundedCornerShape(16.dp))
                 .background(Brush.linearGradient(listOf(lerp(accent, Color.Black, 0.55f), Color(0xFF0B0D10)))),
             contentAlignment = Alignment.BottomStart,
         ) {

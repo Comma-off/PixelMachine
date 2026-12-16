@@ -167,7 +167,7 @@ fun CollapsibleRail(
                 Box(
                     modifier = Modifier
                         .size(22.dp)
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.primary)
                 )
             }
@@ -240,7 +240,7 @@ fun CollapsibleRail(
             }
             section.items.forEach { item ->
                 val active = item.selected
-                val shape = RoundedCornerShape(9.dp)
+                val shape = RoundedCornerShape(14.dp)
                 val base = Modifier.fillMaxWidth()
                 val styled = if (outlinedItems) {
                     base

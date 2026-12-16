@@ -105,7 +105,7 @@ private fun PanelContent(
             Choice("Frame generation", XboxNativeVideo.modes(lsfg).map { it to XboxNativeVideo.modeName(it) }, settings.frameGen) {
                 onChange(settings.copy(frameGen = it))
             }
-            Text("Native engine (experimental): Google's WebRTC and DroidDeck's own compositor, so DroidDeck frame generation " +
+            Text("Native engine (experimental): Google's WebRTC and PixelMachine's own compositor, so PixelMachine frame generation " +
                 "(DDFG), ZeroFG or LSFG can add frames. LSFG requires Lossless Scaling installed through Steam. Screen effects " +
                 "apply to the web engine.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 8.dp, bottom = 6.dp))
@@ -206,7 +206,7 @@ private fun SettingRow(
     var focused by remember { mutableStateOf(false) }
     val currentSelect by rememberUpdatedState(onSelect)
     val cs = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(16.dp)
     Row(
         Modifier.fillMaxWidth().padding(vertical = 1.dp).clip(shape)
             .background(if (focused) cs.primary.copy(alpha = 0.16f) else Color.Transparent)
@@ -283,7 +283,7 @@ private fun Toggle(label: String, note: String, checked: Boolean, needsRestart: 
 internal fun XboxMenuEntry(title: String, note: String?, focus: FocusRequester? = null, onFocused: () -> Unit = {}, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(16.dp)
     androidx.compose.material3.Surface(
         onClick = onClick, color = if (focused) cs.primary.copy(alpha = 0.2f) else cs.surfaceContainerHigh, shape = shape,
         border = null,

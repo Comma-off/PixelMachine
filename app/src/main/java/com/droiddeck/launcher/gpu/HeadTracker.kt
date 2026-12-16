@@ -107,6 +107,6 @@ class HeadTracker(context: Context, private val glasses: Boolean = false, val ce
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
-        Log.d("DroidDeck", "head tracker accuracy $accuracy")
+        Log.d("PixelMachine", "head tracker accuracy $accuracy")
     }
 }

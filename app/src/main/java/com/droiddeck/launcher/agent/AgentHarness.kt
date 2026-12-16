@@ -439,7 +439,7 @@ object Codex : AgentHarness {
             initializing = next++
             return listOf(
                 JSONObject().put("id", initializing).put("method", "initialize")
-                    .put("params", JSONObject().put("clientInfo", JSONObject().put("name", "droiddeck").put("title", "DroidDeck").put("version", "1"))
+                    .put("params", JSONObject().put("clientInfo", JSONObject().put("name", "droiddeck").put("title", "PixelMachine").put("version", "1"))
                         .put("capabilities", JSONObject.NULL)).toString(),
             )
         }
@@ -503,7 +503,7 @@ object Codex : AgentHarness {
                 }
                 // Everything else asks for something DroidDeck has no screen for; refusing keeps the turn going.
                 else -> AgentEvent(reply = listOf(JSONObject(payload)
-                    .put("error", JSONObject().put("code", -32601).put("message", "DroidDeck cannot answer $method")).toString()))
+                    .put("error", JSONObject().put("code", -32601).put("message", "PixelMachine cannot answer $method")).toString()))
             }
         }
 
@@ -742,7 +742,7 @@ object OpenCode : AgentHarness {
     }
 
     override fun useFree(rootfs: File) {
-        File(rootfs, FREE).apply { parentFile?.mkdirs() }.writeText("Free OpenCode Zen models, chosen in DroidDeck's agent setup.\n")
+        File(rootfs, FREE).apply { parentFile?.mkdirs() }.writeText("Free OpenCode Zen models, chosen in PixelMachine's agent setup.\n")
     }
 
     private class Listed(val modified: Long, val models: List<AgentHarness.Model>, val windows: Map<String, Long>)
@@ -939,7 +939,7 @@ object OpenCode : AgentHarness {
             if (method != "session/request_permission") {
                 // File writes and terminals stay with OpenCode, which does them itself when the client declines.
                 return AgentEvent(reply = listOf(JSONObject(payload).put("jsonrpc", "2.0")
-                    .put("error", JSONObject().put("code", -32601).put("message", "DroidDeck cannot answer $method")).toString()))
+                    .put("error", JSONObject().put("code", -32601).put("message", "PixelMachine cannot answer $method")).toString()))
             }
             val call = params.optJSONObject("toolCall") ?: JSONObject()
             val raw = call.optJSONObject("rawInput") ?: JSONObject()

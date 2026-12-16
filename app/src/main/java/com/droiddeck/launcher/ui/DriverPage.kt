@@ -34,7 +34,6 @@ import androidx.compose.material.icons.outlined.Refresh
 import com.droiddeck.launcher.ui.GlideAlertDialog as AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -104,9 +103,9 @@ fun DriverPage(
         action = {
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(10.dp))
+                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(16.dp))
                     .background(if (refreshHot) pal.signal.copy(alpha = 0.16f) else Color.Transparent)
-                    .glideBorder(refreshHot, RoundedCornerShape(10.dp), pal.signal, pal.line)
+                    .glideBorder(refreshHot, RoundedCornerShape(16.dp), pal.signal, pal.line)
                     .focusRequester(refreshFocus)
                     .hoverable(refreshSrc)
                     .clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = refreshSrc, indication = null, enabled = !checking, onClick = onRefresh),
@@ -176,7 +175,7 @@ private fun InstalledRow(row: DriverRow, selected: Boolean, onSelect: () -> Unit
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = src.collectIsFocusedAsState().value || src.collectIsHoveredAsState().value
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(16.dp)
     val mainFocus = remember { FocusRequester() }
     val delFocus = remember { FocusRequester() }
     Row(
@@ -205,7 +204,7 @@ private fun InstalledRow(row: DriverRow, selected: Boolean, onSelect: () -> Unit
                     )
                     if (row.tag.isNotEmpty()) Text(
                         driverTagLabel(row.tag), fontSize = 11.5.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp, color = colors.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(5.dp)).background(Color.White.copy(alpha = 0.07f))
+                        modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(8.dp)).background(Color.White.copy(alpha = 0.07f))
                             .padding(horizontal = 6.dp, vertical = 2.dp),
                     )
                 }
@@ -217,9 +216,9 @@ private fun InstalledRow(row: DriverRow, selected: Boolean, onSelect: () -> Unit
             val delHot = delSrc.collectIsFocusedAsState().value || delSrc.collectIsHoveredAsState().value
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.padding(end = 8.dp).size(40.dp).clip(RoundedCornerShape(10.dp))
+                modifier = Modifier.padding(end = 8.dp).size(40.dp).clip(RoundedCornerShape(16.dp))
                     .background(if (delHot) colors.error.copy(alpha = 0.16f) else Color.Transparent)
-                    .glideBorder(delHot, RoundedCornerShape(10.dp), colors.error)
+                    .glideBorder(delHot, RoundedCornerShape(16.dp), colors.error)
                     .focusRequester(delFocus)
                     .focusProperties { left = mainFocus }
                     .hoverable(delSrc).clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = delSrc, indication = null, onClick = onDelete),
@@ -233,7 +232,7 @@ private fun InstalledRow(row: DriverRow, selected: Boolean, onSelect: () -> Unit
 internal fun FocusText(text: String, color: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val src = remember { MutableInteractionSource() }
     val hot = src.collectIsFocusedAsState().value || src.collectIsHoveredAsState().value
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(12.dp)
     Text(
         text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = color,
         modifier = modifier.clip(shape)

@@ -170,7 +170,7 @@ internal fun SteamInstallWhereDialog(item: CatalogItem, onDismiss: () -> Unit) {
         }
         Rise(1) {
             when {
-                list == null -> androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth().height(3.dp))
+                list == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
                 list.isEmpty() -> Note(stringResource(R.string.game_sync_err_steam_library))
                 else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     list.forEachIndexed { i, t ->

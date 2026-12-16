@@ -470,7 +470,7 @@ object UpscaleComponent {
     "library_path": "${library.absolutePath}",
     "api_version": "1.3.275",
     "implementation_version": "1",
-    "description": "DroidDeck in-game upscaler (FSR 4, XeSS 3, Hexagon NPU)",
+    "description": "PixelMachine in-game upscaler (FSR 4, XeSS 3, Hexagon NPU)",
     "enable_environment": { "DROIDDECK_UPSCALE": "1" },
     "disable_environment": { "DROIDDECK_UPSCALE_DISABLE": "1" }
   }

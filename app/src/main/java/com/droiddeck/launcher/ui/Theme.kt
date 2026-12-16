@@ -1,7 +1,11 @@
 package com.droiddeck.launcher.ui
 
 import androidx.annotation.StringRes
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MotionScheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
@@ -26,7 +30,9 @@ import android.content.Context
 import android.os.Build
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import com.droiddeck.launcher.R
@@ -60,6 +66,8 @@ data class CustomThemeColors(
 )
 
 object Themes {
+    const val PIXEL = "pixel"
+    const val MATERIAL_YOU = "material_you"
     const val GRAPHITE = "graphite"
     const val PAPER = "paper"
     const val ICON_BLUE = "blue"
@@ -82,6 +90,9 @@ object Themes {
 
     var customColors by mutableStateOf(CustomThemeColors())
         private set
+
+    /** The wallpaper's dark colours; null below Android 12, where the theme falls back to [PIXEL]'s. */
+    private var wallpaper by mutableStateOf<Palette?>(null)
 
     const val RGB_SPEEDS = 10
     const val DEFAULT_RGB_SPEED = 3
@@ -124,11 +135,28 @@ object Themes {
         gradientFromSystem = SessionPrefs.gradientFromSystem(context)
         systemColors = if (Build.VERSION.SDK_INT < 31) null
             else context.getColor(android.R.color.system_accent1_400) to context.getColor(android.R.color.system_accent3_400)
+        wallpaper = if (Build.VERSION.SDK_INT < 31) null else wallpaperPalette(context)
         rgbSpeed = SessionPrefs.rgbSpeed(context)
         customRgbEnabled = SessionPrefs.customRgbEnabled(context)
         trueBlackHighlight = SessionPrefs.trueBlackHighlight(context)
         customColors = SessionPrefs.customThemeColors(context)
     }
+
+    @androidx.annotation.RequiresApi(31)
+    private fun wallpaperPalette(context: Context): Palette {
+        fun tone(id: Int) = Color(context.getColor(id))
+        val primary = tone(android.R.color.system_accent1_200)
+        return Palette(
+            MATERIAL_YOU, R.string.theme_material_you, R.string.theme_material_you_detail,
+            background = tone(android.R.color.system_neutral1_900).darker(0.72f), surface = tone(android.R.color.system_neutral1_900),
+            surfaceVariant = tone(android.R.color.system_neutral1_800), line = tone(android.R.color.system_neutral1_800), line2 = tone(android.R.color.system_neutral2_600),
+            onBackground = tone(android.R.color.system_neutral1_100), onSurfaceVariant = tone(android.R.color.system_neutral2_200),
+            primary = primary, primary2 = primary, onPrimary = tone(android.R.color.system_accent1_800), signal = primary,
+            good = Color(0xFF7FDBA4), error = Color(0xFFFF7A90), warning = Color(0xFFFFCB6B),
+        )
+    }
+
+    private fun Color.darker(by: Float) = Color(red * by, green * by, blue * by, alpha)
 
     fun setTrueBlackHighlight(context: Context, highlight: Int) {
         SessionPrefs.setTrueBlackHighlight(context, highlight)
@@ -201,11 +229,25 @@ object Themes {
 
     fun current(context: Context): Palette {
         val id = SessionPrefs.theme(context)
-        if (id == GRADIENT || id == INNER_GAMER || id == TRUE_BLACK || id == CUSTOM) loadGradient(context)
+        if (id == MATERIAL_YOU || id == GRADIENT || id == INNER_GAMER || id == TRUE_BLACK || id == CUSTOM) loadGradient(context)
         return byId(id)
     }
 
     val all: List<Palette> = listOf(
+        Palette(
+            PIXEL, R.string.theme_pixel, R.string.theme_pixel_detail,
+            background = Color(0xFF0D1317), surface = Color(0xFF172026), surfaceVariant = Color(0xFF232E35), line = Color(0xFF232E35), line2 = Color(0xFF46545E),
+            onBackground = Color(0xFFF4F1EA), onSurfaceVariant = Color(0xFFB6C1C8),
+            primary = Color(0xFFFF8B6E), primary2 = Color(0xFFFF8B6E), onPrimary = Color(0xFF3A0B00), signal = Color(0xFFFF8B6E),
+            good = Color(0xFF7FDBA4), error = Color(0xFFFF6F91), warning = Color(0xFFFFCB6B),
+        ),
+        Palette(
+            MATERIAL_YOU, R.string.theme_material_you, R.string.theme_material_you_detail,
+            background = Color(0xFF0D1317), surface = Color(0xFF172026), surfaceVariant = Color(0xFF232E35), line = Color(0xFF232E35), line2 = Color(0xFF46545E),
+            onBackground = Color(0xFFF4F1EA), onSurfaceVariant = Color(0xFFB6C1C8),
+            primary = Color(0xFFFF8B6E), primary2 = Color(0xFFFF8B6E), onPrimary = Color(0xFF3A0B00), signal = Color(0xFFFF8B6E),
+            good = Color(0xFF7FDBA4), error = Color(0xFFFF6F91), warning = Color(0xFFFFCB6B),
+        ),
         Palette(
             GRAPHITE, R.string.theme_graphite, R.string.theme_graphite_detail,
             background = Color(0xFF0A0B0D), surface = Color(0xFF121417), surfaceVariant = Color(0xFF1A1D22), line = Color(0xFF262A31), line2 = Color(0xFF343A43),
@@ -249,6 +291,7 @@ object Themes {
 
     fun byId(id: String): Palette {
         if (id == INNER_GAMER) return innerGamer(rgbHue)
+        if (id == MATERIAL_YOU) wallpaper?.let { return it }
         if (id == TRUE_BLACK) return ThemeColors.trueBlack(trueBlackHighlight)
         if (id == CUSTOM) return if (customRgbEnabled) customPalette(customColors, rgbHue) else customPalette(customColors)
         if (id == GRADIENT) {
@@ -259,7 +302,7 @@ object Themes {
     }
 }
 
-val LocalPalette = staticCompositionLocalOf { Themes.byId(Themes.GRAPHITE) }
+val LocalPalette = staticCompositionLocalOf { Themes.byId(Themes.PIXEL) }
 
 val Palette.onSignal: Color get() = if (signal.luminance() > 0.18f) Color(0xFF03111F) else Color.White
 
@@ -318,18 +361,42 @@ private fun DroidDeckThemePalette(solid: Palette, appScale: Int, frost: FrostCho
         LocalDensity provides density,
         LocalConfiguration provides configuration,
     ) {
-        MaterialTheme(colorScheme = p.scheme(), typography = ContentDirected) {
+        ExpressiveTheme(p) {
             FocusGlideHost { ProvideTextStyle(TextStyle(textDirection = TextDirection.Content), content) }
         }
     }
 }
 
+/** Material 3 Expressive, with every colour role taken from the app's palette. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun ExpressiveTheme(palette: Palette, content: @Composable () -> Unit) = MaterialExpressiveTheme(
+    colorScheme = palette.scheme(), motionScheme = MotionScheme.expressive(), shapes = ExpressiveShapes, typography = ContentDirected, content = content,
+)
+
+private val ExpressiveShapes = Shapes(
+    extraSmall = RoundedCornerShape(10.dp), small = RoundedCornerShape(14.dp), medium = RoundedCornerShape(20.dp),
+    large = RoundedCornerShape(28.dp), extraLarge = RoundedCornerShape(32.dp),
+)
+
+/** Behind a chosen item that is not the page's main action. */
+internal val Palette.selected: Color get() = lerp(surfaceVariant.copy(alpha = 1f), signal, 0.24f)
+
 private fun Palette.scheme() = darkColorScheme(
-    primary = primary, onPrimary = onPrimary, secondary = onSurfaceVariant,
+    primary = primary, onPrimary = onPrimary,
+    primaryContainer = lerp(surfaceVariant, primary, 0.34f), onPrimaryContainer = onBackground, inversePrimary = primary2,
+    secondary = onSurfaceVariant, onSecondary = background,
+    secondaryContainer = selected, onSecondaryContainer = onBackground,
+    tertiary = primary2, onTertiary = onPrimary, tertiaryContainer = lerp(surfaceVariant, primary2, 0.34f), onTertiaryContainer = onBackground,
     background = background, onBackground = onBackground,
     surface = surface, onSurface = onBackground,
-    surfaceVariant = surfaceVariant, onSurfaceVariant = onSurfaceVariant,
-    error = error,
+    surfaceVariant = surfaceVariant, onSurfaceVariant = onSurfaceVariant, surfaceTint = primary,
+    surfaceDim = background, surfaceBright = surfaceVariant,
+    surfaceContainerLowest = background, surfaceContainerLow = surface, surfaceContainer = surface,
+    surfaceContainerHigh = surfaceVariant, surfaceContainerHighest = surfaceVariant,
+    inverseSurface = onBackground, inverseOnSurface = background,
+    outline = line2, outlineVariant = line,
+    error = error, onError = background, errorContainer = lerp(surfaceVariant, error, 0.34f), onErrorContainer = onBackground,
 )
 
 @Composable
@@ -337,7 +404,7 @@ internal fun SolidSurfaces(content: @Composable () -> Unit) {
     val solid = LocalSolidPalette.current
     if (solid == null) content()
     else CompositionLocalProvider(LocalPalette provides solid, LocalSolidPalette provides null, LocalFrost provides null) {
-        MaterialTheme(colorScheme = solid.scheme(), typography = MaterialTheme.typography, content = content)
+        ExpressiveTheme(solid, content)
     }
 }
 

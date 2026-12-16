@@ -117,7 +117,7 @@ private fun FrozenRow(
 ) {
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
-    val tileShape = RoundedCornerShape(10.dp)
+    val tileShape = RoundedCornerShape(16.dp)
     val shatter = remember { Animatable(0f) }
     val fold = remember { Animatable(1f) }
     val done by rememberUpdatedState(onShattered)

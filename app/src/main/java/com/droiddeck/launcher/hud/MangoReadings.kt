@@ -88,7 +88,7 @@ internal class MangoReadings(
 
     /** Optional ADB helper feed: /sdcard/DroidDeck/cpu-temp, written from the host while a session runs. */
     private fun externalCpuTemp(): Int? {
-        val file = File(Environment.getExternalStorageDirectory(), "DroidDeck/cpu-temp")
+        val file = File(Environment.getExternalStorageDirectory(), "PixelMachine/cpu-temp")
         if (!file.isFile || System.currentTimeMillis() - file.lastModified() > CPU_TEMP_FRESH_MS) return null
         return readFloat(file)?.takeIf { it.isFinite() && it in -20f..150f }?.roundToInt()
     }

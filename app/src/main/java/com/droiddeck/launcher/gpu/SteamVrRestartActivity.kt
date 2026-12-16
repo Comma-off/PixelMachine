@@ -30,7 +30,7 @@ class SteamVrRestartActivity : Activity() {
             val manager = getSystemService(ACTIVITY_SERVICE) as ActivityManager
             val main = manager.runningAppProcesses?.firstOrNull {
                 it.processName == packageName && it.uid == Process.myUid() && it.pid != Process.myPid()
-            } ?: error("DroidDeck process is unavailable")
+            } ?: error("PixelMachine process is unavailable")
             val uri = Uri.parse("content://$packageName.agent")
             contentResolver.call(uri, "stop", null, null)
             val shutdown = SteamVrRecoveryPolicy.awaitShutdown({
@@ -43,11 +43,11 @@ class SteamVrRestartActivity : Activity() {
             Process.killProcess(main.pid)
             val exited = SystemClock.elapsedRealtime() + 5000
             while (java.io.File("/proc/${main.pid}").exists() && SystemClock.elapsedRealtime() < exited) SystemClock.sleep(50)
-            check(!java.io.File("/proc/${main.pid}").exists()) { "DroidDeck process did not exit" }
+            check(!java.io.File("/proc/${main.pid}").exists()) { "PixelMachine process did not exit" }
             val settings = java.io.File(com.droiddeck.launcher.runtime.LinuxRuntime.rootDir(this),
                 "root/.local/share/Steam/config/steamvr.vrsettings")
             runCatching { SteamVrRecoverySettings.unblockHeadset(settings) }
-                .onSuccess { if (it) android.util.Log.i("SteamVrRecovery", "Cleared the DroidDeck HMD crash block before restarting SteamVR") }
+                .onSuccess { if (it) android.util.Log.i("SteamVrRecovery", "Cleared the PixelMachine HMD crash block before restarting SteamVR") }
                 .onFailure { android.util.Log.w("SteamVrRecovery", "Could not read the SteamVR settings; restarting with them unchanged", it) }
             runOnUiThread {
                 startActivity(Intent(this, SessionActivity::class.java)
@@ -57,7 +57,7 @@ class SteamVrRestartActivity : Activity() {
                 finishAndRemoveTask()
             }
         } catch (e: Exception) {
-            android.util.Log.e("SteamVrRecovery", "Could not restart DroidDeck", e)
+            android.util.Log.e("SteamVrRecovery", "Could not restart PixelMachine", e)
             runOnUiThread {
                 setContentView(TextView(this).apply {
                     setText(R.string.steamvr_recovery_failed)

@@ -67,7 +67,7 @@ internal fun AdbTextField(
     val onDoneLatest = rememberUpdatedState(onDone)
     val onFocusChangeLatest = rememberUpdatedState(onFocusChange)
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(12.dp)
     val inputHeight = if (compact) 44.dp else 52.dp
     val colors = MaterialTheme.colorScheme
     val bottomTyping = LocalBottomTyping.current

@@ -471,7 +471,7 @@ object AppUpdates {
         c.connectTimeout = 15_000
         c.readTimeout = 20_000
         c.setRequestProperty("Accept", "application/json")
-        c.setRequestProperty("User-Agent", "DroidDeck-app")
+        c.setRequestProperty("User-Agent", "PixelMachine-app")
         c.setRequestProperty("Cache-Control", "no-cache")
         try {
             val code = c.responseCode

@@ -253,9 +253,9 @@ private fun <T> Looked(lookup: Lookup<T>, exit: ExitTransition, content: @Compos
     AnimatedVisibility(visible = lookup != Lookup.None, enter = fadeIn(), exit = fadeOut() + exit) { content(shown) }
 }
 
-private val StatShape = RoundedCornerShape(12.dp)
+private val StatShape = RoundedCornerShape(20.dp)
 private val CapsuleStatShape = RoundedCornerShape(99.dp)
-private val LinkShape = RoundedCornerShape(10.dp)
+private val LinkShape = RoundedCornerShape(16.dp)
 private val BadgeHeight = 32.dp
 
 @Composable
@@ -301,7 +301,7 @@ private fun Placeholder(width: Dp) {
     val pulse by rememberInfiniteTransition(label = "fact").animateFloat(
         0.35f, 0.8f, infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "pulse",
     )
-    Box(Modifier.width(width).height(16.dp).alpha(pulse).clip(RoundedCornerShape(5.dp)).background(LocalPalette.current.line2))
+    Box(Modifier.width(width).height(16.dp).alpha(pulse).clip(RoundedCornerShape(8.dp)).background(LocalPalette.current.line2))
 }
 
 

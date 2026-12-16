@@ -775,7 +775,7 @@
     <string name="hud_temp_red_battery">Bateria na czerwono od</string>
     <string name="hud_group_more">Więcej</string>
     <string name="hud_export">Diagnostyka HUD</string>
-    <string name="hud_export_hint">Zapisuje w Downloads/DroidDeck raport ze wszystkich czujników odczytywanych przez HUD.</string>
+    <string name="hud_export_hint">Zapisuje w Downloads/PixelMachine raport ze wszystkich czujników odczytywanych przez HUD.</string>
     <string name="hud_export_button">Zapisz</string>
     <string name="hud_export_done">Zapisano w %1$s</string>
     <string name="hud_export_failed">Nie udało się zapisać raportu HUD.</string>
@@ -1660,10 +1660,10 @@
         <item quantity="other">Zaimportowano %1$d pliku z %2$s do %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="one">Zaimportowano %1$d plik z %2$s do %3$s. Kopię starych zapisów umieszczono w Download/DroidDeck/Saves/backups</item>
-        <item quantity="few">Zaimportowano %1$d pliki z %2$s do %3$s. Kopię starych zapisów umieszczono w Download/DroidDeck/Saves/backups</item>
-        <item quantity="many">Zaimportowano %1$d plików z %2$s do %3$s. Kopię starych zapisów umieszczono w Download/DroidDeck/Saves/backups</item>
-        <item quantity="other">Zaimportowano %1$d pliku z %2$s do %3$s. Kopię starych zapisów umieszczono w Download/DroidDeck/Saves/backups</item>
+        <item quantity="one">Zaimportowano %1$d plik z %2$s do %3$s. Kopię starych zapisów umieszczono w Download/PixelMachine/Saves/backups</item>
+        <item quantity="few">Zaimportowano %1$d pliki z %2$s do %3$s. Kopię starych zapisów umieszczono w Download/PixelMachine/Saves/backups</item>
+        <item quantity="many">Zaimportowano %1$d plików z %2$s do %3$s. Kopię starych zapisów umieszczono w Download/PixelMachine/Saves/backups</item>
+        <item quantity="other">Zaimportowano %1$d pliku z %2$s do %3$s. Kopię starych zapisów umieszczono w Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Najpierw zamknij sesję, aby gra nie używała dodatków podczas importu</string>
     <string name="main_addons_importing">Importowanie dodatków do %1$s</string>
@@ -2200,7 +2200,7 @@
     <string name="bottom_telemetry_send_close">Zamknij %1$s, aby to zmienić.</string>
     <string name="bottom_telemetry_send_failed">Nie udało się zmienić ustawień %1$s.</string>
     <string name="bottom_telemetry_send_menu">%1$s: włącz %2$s w ustawieniach gry, podając IP 127.0.0.1 i port %3$d.</string>
-    <string name="bottom_shots_where">Zapisywane w Pictures/DroidDeck. Zrzuty ekranu ze Steam też się tu pojawiają.</string>
+    <string name="bottom_shots_where">Zapisywane w Pictures/PixelMachine. Zrzuty ekranu ze Steam też się tu pojawiają.</string>
     <string name="bottom_shots_take">Zrób zrzut ekranu</string>
     <string name="bottom_shots_saved">Zapisano zrzut ekranu.</string>
     <string name="bottom_shots_failed">Nie udało się zrobić zrzutu ekranu.</string>
@@ -2870,11 +2870,11 @@
     <string name="setup_rail_labels">Etykiety paska bocznego</string>
     <string name="setup_rail_labels_hint">Pokazuj nazwy pod ikonami paska bocznego. Wyłącz, aby pasek był węższy.</string>
     <string name="setup_agent_pet">Maskotka agenta</string>
-    <string name="setup_agent_pet_hint">DeeDee wyświetla się nad launcherem i grami oraz pokazuje, co robi agent.</string>
+    <string name="setup_agent_pet_hint">Pixie wyświetla się nad launcherem i grami oraz pokazuje, co robi agent.</string>
     <string name="setup_agent_pet_float">Nad innymi aplikacjami</string>
-    <string name="setup_agent_pet_float_hint">Pozwól DeeDee wyświetlać się nad każdą aplikacją i otwierać tam jej czat</string>
+    <string name="setup_agent_pet_float_hint">Pozwól Pixie wyświetlać się nad każdą aplikacją i otwierać tam jej czat</string>
     <string name="setup_agent_pet_allow">Zezwól</string>
-    <string name="agent_pet_open">Czat z DeeDee</string>
+    <string name="agent_pet_open">Czat z Pixie</string>
     <string name="library_display">Wyświetlanie</string>
     <string name="library_display_larger">Większe karty</string>
     <string name="library_display_smaller">Mniejsze karty</string>

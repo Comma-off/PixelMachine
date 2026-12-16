@@ -771,7 +771,7 @@
     <string name="hud_temp_red_battery">Batteri rødt ved</string>
     <string name="hud_group_more">Mer</string>
     <string name="hud_export">HUD-diagnostikk</string>
-    <string name="hud_export_hint">Lagrer en rapport over alle sensorer HUD-en leser, i Downloads/DroidDeck.</string>
+    <string name="hud_export_hint">Lagrer en rapport over alle sensorer HUD-en leser, i Downloads/PixelMachine.</string>
     <string name="hud_export_button">Lagre</string>
     <string name="hud_export_done">Lagret i %1$s</string>
     <string name="hud_export_failed">Kunne ikke lagre HUD-rapporten.</string>
@@ -1640,8 +1640,8 @@
         <item quantity="other">Importerte %1$d filer fra %2$s til %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="one">Importerte %1$d fil fra %2$s til %3$s. Gamle lagringer sikkerhetskopiert til Download/DroidDeck/Saves/backups</item>
-        <item quantity="other">Importerte %1$d filer fra %2$s til %3$s. Gamle lagringer sikkerhetskopiert til Download/DroidDeck/Saves/backups</item>
+        <item quantity="one">Importerte %1$d fil fra %2$s til %3$s. Gamle lagringer sikkerhetskopiert til Download/PixelMachine/Saves/backups</item>
+        <item quantity="other">Importerte %1$d filer fra %2$s til %3$s. Gamle lagringer sikkerhetskopiert til Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Lukk sesjonen først, så spillet ikke bruker tilleggene under importen</string>
     <string name="main_addons_importing">Importerer tillegg til %1$s</string>
@@ -2148,7 +2148,7 @@
     <string name="bottom_telemetry_send_close">Lukk %1$s for å endre dette.</string>
     <string name="bottom_telemetry_send_failed">Kunne ikke endre innstillingene for %1$s.</string>
     <string name="bottom_telemetry_send_menu">%1$s: slå på %2$s i spillets innstillinger med IP 127.0.0.1 og port %3$d.</string>
-    <string name="bottom_shots_where">Lagret i Pictures/DroidDeck. Skjermbilder fra Steam vises også her.</string>
+    <string name="bottom_shots_where">Lagret i Pictures/PixelMachine. Skjermbilder fra Steam vises også her.</string>
     <string name="bottom_shots_take">Ta skjermbilde</string>
     <string name="bottom_shots_saved">Skjermbildet er lagret.</string>
     <string name="bottom_shots_failed">Kunne ikke ta et skjermbilde.</string>
@@ -2816,11 +2816,11 @@
     <string name="setup_rail_labels">Etiketter i sidepanelet</string>
     <string name="setup_rail_labels_hint">Vis navn under ikonene i sidepanelet. Slå av for et smalere sidepanel.</string>
     <string name="setup_agent_pet">Agentkjæledyr</string>
-    <string name="setup_agent_pet_hint">DeeDee flyter over startskjermen og spill og viser hva agenten gjør.</string>
+    <string name="setup_agent_pet_hint">Pixie flyter over startskjermen og spill og viser hva agenten gjør.</string>
     <string name="setup_agent_pet_float">Over andre apper</string>
-    <string name="setup_agent_pet_float_hint">La DeeDee flyte over alle apper og åpne chatten sin der</string>
+    <string name="setup_agent_pet_float_hint">La Pixie flyte over alle apper og åpne chatten sin der</string>
     <string name="setup_agent_pet_allow">Tillat</string>
-    <string name="agent_pet_open">Chat med DeeDee</string>
+    <string name="agent_pet_open">Chat med Pixie</string>
     <string name="library_display">Visning</string>
     <string name="library_display_larger">Større kort</string>
     <string name="library_display_smaller">Mindre kort</string>

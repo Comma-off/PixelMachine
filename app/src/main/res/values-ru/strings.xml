@@ -775,7 +775,7 @@
     <string name="hud_temp_red_battery">Батарея: красный от</string>
     <string name="hud_group_more">Еще</string>
     <string name="hud_export">Диагностика HUD</string>
-    <string name="hud_export_hint">Сохраняет в Downloads/DroidDeck отчет по всем датчикам, которые считывает HUD.</string>
+    <string name="hud_export_hint">Сохраняет в Downloads/PixelMachine отчет по всем датчикам, которые считывает HUD.</string>
     <string name="hud_export_button">Сохранить</string>
     <string name="hud_export_done">Сохранено: %1$s</string>
     <string name="hud_export_failed">Не удалось сохранить отчет HUD.</string>
@@ -1660,10 +1660,10 @@
         <item quantity="other">Импортировано %1$d файла (%2$s) в %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="one">Импортирован %1$d файл (%2$s) в %3$s. Старые сохранения скопированы в Download/DroidDeck/Saves/backups</item>
-        <item quantity="few">Импортировано %1$d файла (%2$s) в %3$s. Старые сохранения скопированы в Download/DroidDeck/Saves/backups</item>
-        <item quantity="many">Импортировано %1$d файлов (%2$s) в %3$s. Старые сохранения скопированы в Download/DroidDeck/Saves/backups</item>
-        <item quantity="other">Импортировано %1$d файла (%2$s) в %3$s. Старые сохранения скопированы в Download/DroidDeck/Saves/backups</item>
+        <item quantity="one">Импортирован %1$d файл (%2$s) в %3$s. Старые сохранения скопированы в Download/PixelMachine/Saves/backups</item>
+        <item quantity="few">Импортировано %1$d файла (%2$s) в %3$s. Старые сохранения скопированы в Download/PixelMachine/Saves/backups</item>
+        <item quantity="many">Импортировано %1$d файлов (%2$s) в %3$s. Старые сохранения скопированы в Download/PixelMachine/Saves/backups</item>
+        <item quantity="other">Импортировано %1$d файла (%2$s) в %3$s. Старые сохранения скопированы в Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Сначала закройте сессию, чтобы игра не использовала аддоны во время импорта</string>
     <string name="main_addons_importing">Импорт аддонов в %1$s</string>
@@ -2201,7 +2201,7 @@
     <string name="bottom_telemetry_send_close">Закройте %1$s, чтобы изменить это.</string>
     <string name="bottom_telemetry_send_failed">Не удалось изменить настройки %1$s.</string>
     <string name="bottom_telemetry_send_menu">%1$s: включите %2$s в настройках игры, указав IP 127.0.0.1 и порт %3$d.</string>
-    <string name="bottom_shots_where">Сохраняются в Pictures/DroidDeck. Скриншоты Steam тоже отображаются здесь.</string>
+    <string name="bottom_shots_where">Сохраняются в Pictures/PixelMachine. Скриншоты Steam тоже отображаются здесь.</string>
     <string name="bottom_shots_take">Сделать скриншот</string>
     <string name="bottom_shots_saved">Скриншот сохранен.</string>
     <string name="bottom_shots_failed">Не удалось сделать скриншот.</string>
@@ -2871,11 +2871,11 @@
     <string name="setup_rail_labels">Подписи боковой панели</string>
     <string name="setup_rail_labels_hint">Показывать названия под значками боковой панели. Отключите, чтобы сделать панель уже.</string>
     <string name="setup_agent_pet">Питомец агента</string>
-    <string name="setup_agent_pet_hint">DeeDee отображается поверх лаунчера и игр и показывает, что делает агент.</string>
+    <string name="setup_agent_pet_hint">Pixie отображается поверх лаунчера и игр и показывает, что делает агент.</string>
     <string name="setup_agent_pet_float">Поверх других приложений</string>
-    <string name="setup_agent_pet_float_hint">Разрешить DeeDee отображаться поверх всех приложений и открывать там чат с DeeDee</string>
+    <string name="setup_agent_pet_float_hint">Разрешить Pixie отображаться поверх всех приложений и открывать там чат с Pixie</string>
     <string name="setup_agent_pet_allow">Разрешить</string>
-    <string name="agent_pet_open">Чат с DeeDee</string>
+    <string name="agent_pet_open">Чат с Pixie</string>
     <string name="library_display">Вид</string>
     <string name="library_display_larger">Крупные карточки</string>
     <string name="library_display_smaller">Мелкие карточки</string>

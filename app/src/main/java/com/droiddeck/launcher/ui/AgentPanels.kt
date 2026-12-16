@@ -19,7 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -321,7 +320,7 @@ private fun UsageRow(label: String, value: String, fraction: Float) {
         }
         LinearProgressIndicator(
             progress = { fraction }, color = if (fraction >= 0.8f) AttentionAmber else pal.primary, trackColor = pal.surfaceVariant,
-            modifier = Modifier.fillMaxWidth().height(5.dp).clip(CircleShape),
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }

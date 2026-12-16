@@ -30,6 +30,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -121,8 +125,8 @@ import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 
 
-private val RowShape = RoundedCornerShape(12.dp)
-private val GroupShape = RoundedCornerShape(14.dp)
+private val RowShape = RoundedCornerShape(20.dp)
+private val GroupShape = RoundedCornerShape(24.dp)
 
 internal object HeldKeys {
     @Volatile var confirm = false
@@ -204,7 +208,7 @@ internal fun TabStrip(
 ) {
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = CircleShape
     val scroll = rememberScrollState()
     var tight by remember(tabs) { mutableStateOf(false) }
     LaunchedEffect(scroll.maxValue) { if (scroll.maxValue in 1 until Int.MAX_VALUE) tight = true }
@@ -214,7 +218,7 @@ internal fun TabStrip(
         // Centred, the bumpers sit at the edges and the tabs in the middle, as in the bottom bar.
         Box(if (centered) Modifier.weight(1f) else Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) { androidx.compose.foundation.layout.BoxWithConstraints {
         if (tabsAsMenu(maxWidth, tabs.size)) TabMenu(tabs, selected, onSelect, focus = focusRequesters) else Row(
-            modifier = Modifier.clip(shape).background(colors.surfaceVariant).border(1.dp, pal.line2, shape)
+            modifier = Modifier.clip(shape).background(colors.surfaceVariant)
                 .horizontalScroll(scroll).selectableGroup().padding(3.dp),
         ) {
             tabs.forEachIndexed { i, label ->
@@ -222,7 +226,7 @@ internal fun TabStrip(
                 val src = remember { MutableInteractionSource() }
                 val hot = src.collectIsFocusedAsState().value || src.collectIsHoveredAsState().value
                 val pick = { onSelect(i) }
-                val tabShape = RoundedCornerShape(9.dp)
+                val tabShape = CircleShape
                 val reveal = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
                 if (on) LaunchedEffect(Unit) { reveal.bringIntoView() }
                 Text(
@@ -249,7 +253,7 @@ internal fun TabStrip(
 internal fun BumperKey(label: String, description: String, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
-    val cap = RoundedCornerShape(7.dp)
+    val cap = RoundedCornerShape(12.dp)
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.size(44.dp)
@@ -446,9 +450,9 @@ fun MenuItem(
             .bringIntoViewRequester(reveal)
             .graphicsLayer { translationX = shift.dp.toPx() }
             .then(focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(if (hot && enabled) Color.White.copy(alpha = 0.07f) else Color.Transparent)
-            .glideBorder(hot && enabled, RoundedCornerShape(8.dp), pal.signal)
+            .glideBorder(hot && enabled, RoundedCornerShape(12.dp), pal.signal)
             .alpha(if (enabled) 1f else 0.4f)
             .semantics { selected = checked }
             .hoverable(src).clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = src, indication = LocalIndication.current, enabled = enabled, onClick = onClick)
@@ -482,13 +486,13 @@ fun ValueChip(text: String, open: Boolean, enabled: Boolean = true, modifier: Mo
         modifier = modifier
             .widthIn(min = LocalChipMinWidth.current)
             .heightIn(min = 44.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(colors.surfaceVariant)
-            .glideBorder(hot, RoundedCornerShape(10.dp), pal.signal, if (open) pal.signal else pal.line2)
+            .clip(CircleShape)
+            .background(if (open) pal.selected else colors.surfaceVariant)
+            .glideBorder(hot, CircleShape, pal.signal)
             .alpha(if (enabled) 1f else 0.5f)
             .hoverable(src).clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = src, indication = LocalIndication.current, enabled = enabled, onClick = onClick)
             .controllerConfirm(enabled = enabled, onClick = onClick)
-            .padding(horizontal = if (compact) 10.dp else 12.dp, vertical = if (compact) 6.dp else 8.dp),
+            .padding(start = if (compact) 14.dp else 18.dp, end = 12.dp, top = if (compact) 6.dp else 8.dp, bottom = if (compact) 6.dp else 8.dp),
     ) {
         AnimatedContent(
             targetState = text,
@@ -498,7 +502,7 @@ fun ValueChip(text: String, open: Boolean, enabled: Boolean = true, modifier: Mo
             lineHeight = if (compact) 16.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
             fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         Spacer(Modifier.width(8.dp))
-        Text("▾", fontSize = 10.sp, color = colors.onSurfaceVariant, modifier = Modifier.rotate(rot))
+        androidx.compose.material3.Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp).rotate(rot))
     }
 }
 
@@ -517,13 +521,16 @@ fun SettingsGroup(title: String, compact: Boolean = false, detail: String? = nul
         horizontalArrangement = Arrangement.spacedBy(if (tight) 6.dp else 10.dp),
         modifier = Modifier.fillMaxWidth().padding(top = if (tight) 4.dp else 16.dp, bottom = if (tight) 3.dp else 6.dp),
     ) {
-        Text(title.uppercase(), fontSize = if (tight) 11.sp else 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp, color = colors.onSurfaceVariant)
-        Box(modifier = Modifier.weight(1f).height(1.dp).background(pal.line))
+        Text(title, fontSize = if (tight) 12.sp else 14.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, modifier = Modifier.padding(start = 4.dp).weight(1f))
         if (detail != null) Text(detail, fontSize = if (tight) 11.sp else 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant)
     }
-    Column(modifier = Modifier.fillMaxWidth().clip(GroupShape).background(colors.surface).border(1.dp, pal.line, GroupShape)) { content() }
+    Column(modifier = Modifier.fillMaxWidth().clip(GroupShape).background(colors.surface)) { content() }
     }
 }
+
+/** The page showing through between a group's rows, so each reads as a segment of one card. */
+@Composable
+private fun RowGap() = Box(Modifier.fillMaxWidth().height(2.dp).background(LocalPalette.current.background))
 
 @Composable
 fun SettingsRow(label: String, hint: String?, highlighted: Boolean = false, hintLines: Int? = null, stacked: Boolean = false, tightControlSpacing: Boolean = false, sideBySide: Boolean = false, control: @Composable () -> Unit) {
@@ -565,7 +572,7 @@ fun SettingsRow(label: String, hint: String?, highlighted: Boolean = false, hint
         }
         control()
     }
-    Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+    RowGap()
 }
 
 @Composable
@@ -625,7 +632,9 @@ fun ToggleSwitch(checked: Boolean, enabled: Boolean = true, label: String? = nul
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = src.collectIsFocusedAsState().value || src.collectIsHoveredAsState().value
+    val pressed by src.collectIsPressedAsState()
     val track by animateColorAsState(if (checked) pal.signal else colors.surfaceVariant, Motion.tw(180), label = "switchTrack")
+    val thumb by animateDpAsState(if (pressed) 28.dp else if (checked) 24.dp else 16.dp, Motion.sp(0.6f, 800f), label = "switchThumb")
     val knob by animateFloatAsState(if (checked) 1f else 0f, Motion.sp(0.7f), label = "switchKnob")
     val flip = { onChange(!checked) }
     val onLabel = stringResource(R.string.widgets_on)
@@ -642,15 +651,16 @@ fun ToggleSwitch(checked: Boolean, enabled: Boolean = true, label: String? = nul
             .semantics { stateDescription = if (checked) onLabel else offLabel; if (label != null) contentDescription = label },
     ) {
         Box(
-            Modifier.size(width = 52.dp, height = 30.dp).clip(shape).background(track)
-                .glideBorder(hot, shape, if (checked) colors.onBackground else pal.signal, if (checked) pal.signal else pal.line2),
+            Modifier.size(width = 52.dp, height = 32.dp).clip(shape).background(track)
+                .glideBorder(hot, shape, if (checked) colors.onBackground else pal.signal, if (checked) pal.signal else pal.line2, restWidth = 2.dp),
         ) {
             Box(
-                Modifier.padding(4.dp).size(22.dp)
-                    .graphicsLayer { translationX = knob * 22.dp.toPx() }
-                    .clip(CircleShape)
-                    .background(if (checked) pal.onSignal else colors.onSurfaceVariant),
-            )
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.padding(2.dp).size(28.dp).graphicsLayer { translationX = knob * 20.dp.toPx() },
+            ) {
+                Box(Modifier.size(thumb).clip(CircleShape).background(if (checked) pal.onSignal else pal.line2))
+                if (checked) androidx.compose.material3.Icon(Icons.Filled.Check, contentDescription = null, tint = pal.signal, modifier = Modifier.size(16.dp))
+            }
         }
     }
 }
@@ -667,7 +677,7 @@ fun SliderRow(
             modifier = modifier.padding(horizontal = 6.dp, vertical = 3.dp), onChange = onChange)
         if (hint != null) Text(hint, fontSize = 12.5.sp, color = colors.onSurfaceVariant,
             modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 8.dp))
-        Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+        RowGap()
     }
 }
 
@@ -687,7 +697,7 @@ fun ValueSlider(
     val thumbInset = with(LocalDensity.current) { 8.dp.toPx() }
     var trackPx by remember { mutableIntStateOf(0) }
     val text = format(value)
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(12.dp)
     fun stepped(v: Int) = (((v - range.first).toFloat() / step).roundToInt() * step + range.first).coerceIn(range.first, range.last)
     fun fromX(x: Float) {
         val width = trackPx - 2 * thumbInset
@@ -738,13 +748,27 @@ fun ValueSlider(
                     if (enabled) detectHorizontalDragGestures { change, _ -> fromX(change.position.x); change.consume() }
                 },
         ) {
-            val start = Offset(thumbInset, size.height / 2f)
-            val end = Offset(size.width - thumbInset, start.y)
-            val thumb = Offset(start.x + (end.x - start.x) * fraction, start.y)
-            val fill = if (hot) pal.signal else colors.onBackground
-            drawLine(colors.onSurfaceVariant.copy(alpha = 0.35f), start, end, strokeWidth = 4.dp.toPx(), cap = StrokeCap.Round)
-            if (fraction > 0) drawLine(fill, start, thumb, strokeWidth = 4.dp.toPx(), cap = StrokeCap.Round)
-            drawCircle(fill, radius = 7.dp.toPx(), center = thumb)
+            val middle = size.height / 2f
+            val thick = minOf(16.dp.toPx(), size.height * 0.5f)
+            val at = thumbInset + (size.width - 2 * thumbInset) * fraction
+            val gap = 6.dp.toPx()
+            fun part(from: Float, to: Float, startRound: Float, endRound: Float, color: Color) {
+                if (to - from < 1f) return
+                val path = androidx.compose.ui.graphics.Path()
+                path.addRoundRect(androidx.compose.ui.geometry.RoundRect(
+                    from, middle - thick / 2, to, middle + thick / 2,
+                    topLeftCornerRadius = CornerRadius(startRound), topRightCornerRadius = CornerRadius(endRound),
+                    bottomRightCornerRadius = CornerRadius(endRound), bottomLeftCornerRadius = CornerRadius(startRound),
+                ))
+                drawPath(path, color)
+            }
+            val inner = 2.dp.toPx()
+            part(0f, at - gap, thick / 2, inner, pal.signal)
+            part(at + gap, size.width, inner, thick / 2, pal.selected)
+            if (size.width - at > gap + thick) drawCircle(pal.signal, 2.dp.toPx(), Offset(size.width - thick / 2, middle))
+            val handle = 4.dp.toPx()
+            val tall = minOf(36.dp.toPx(), size.height)
+            drawRoundRect(pal.signal, Offset(at - handle / 2, middle - tall / 2), Size(handle, tall), CornerRadius(handle / 2))
         }
     }
 }
@@ -897,8 +921,8 @@ fun <T> SegmentedTabs(options: List<Pair<T, String>>, selected: T?, modifier: Mo
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
     val index = options.indexOfFirst { it.first == selected }
-    val shape = RoundedCornerShape(12.dp)
-    val pillShape = RoundedCornerShape(9.dp)
+    val shape = CircleShape
+    val pillShape = CircleShape
     BoxWithConstraints(modifier) {
         val segment = minOf(92.dp, (maxWidth - 8.dp) / options.size)
         val slide by animateDpAsState(segment * index.coerceAtLeast(0), Motion.sp(0.75f), label = "tabPill")
@@ -907,7 +931,7 @@ fun <T> SegmentedTabs(options: List<Pair<T, String>>, selected: T?, modifier: Mo
             modifier = Modifier
                 .height(48.dp).width(segment * options.size + 8.dp)
                 .alpha(if (enabled) 1f else 0.5f)
-                .clip(shape).background(colors.surfaceVariant).border(1.dp, pal.line2, shape)
+                .clip(shape).background(colors.surfaceVariant)
                 .padding(4.dp),
         ) {
             Box(

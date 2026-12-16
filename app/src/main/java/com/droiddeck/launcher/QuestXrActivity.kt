@@ -31,7 +31,7 @@ class QuestXrActivity : NativeActivity(), XrLayerSource {
     fun onXrActive(active: Boolean) {
         XrPanels.setDrawing(active)
         if (active) {
-            check(CompositorHost.isStarted) { "DroidDeck compositor is not running" }
+            check(CompositorHost.isStarted) { "PixelMachine compositor is not running" }
             SessionService.resume(this)
             WaylandCompositor.nativeSetCardboard(false, 1, 0.064f, 3f, 4f, 0f, 0f, 90f, 0f, 0f, false, 0f)
             WaylandCompositor.nativeSetFrameGenArmed(false, 0, 0)

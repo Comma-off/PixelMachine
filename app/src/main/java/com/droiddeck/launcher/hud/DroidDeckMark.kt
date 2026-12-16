@@ -1,51 +1,50 @@
 package com.droiddeck.launcher.hud
 
 import android.graphics.Canvas
-import android.graphics.Matrix
 import android.graphics.Paint
-import android.graphics.Path
+
+/** The PixelMachine mark: a letter P in six rows of pixels, with a lit core in its bowl. */
+internal object PixelMark {
+    const val CELL = 40f
+    const val COLUMNS = 5
+    const val ROWS = 6
+    /** A pixel's side and corner, as parts of its cell. */
+    const val SIDE = 0.88f
+    const val CORNER = 0.11f
+    private val MAP = listOf("####.", "#...#", "#.o.#", "####.", "#....", "#....")
+
+    /** Cells as column to row: the stem, then the bowl. */
+    val stem: List<Pair<Int, Int>> = cells('#').filter { it.first == 0 }
+    val bowl: List<Pair<Int, Int>> = cells('#').filter { it.first > 0 }
+    val core: Pair<Int, Int> = cells('o').single()
+
+    private fun cells(mark: Char) = MAP.flatMapIndexed { y, row -> row.indices.filter { row[it] == mark }.map { it to y } }
+}
 
 internal object DroidDeckMark {
-    private const val VIEW_X = -55.98f
-    const val VIEW_W = 239.92f
-    const val VIEW_H = 223.72f
-
-    private val body: Path by lazy {
-        val d = Path().apply {
-            moveTo(-31.98f, 0f)
-            lineTo(63.97f, 0f)
-            cubicTo(125.81f, 0f, 175.93f, 50.08f, 175.93f, 111.86f)
-            cubicTo(175.93f, 173.64f, 125.81f, 223.72f, 63.97f, 223.72f)
-            lineTo(-31.98f, 223.72f)
-            close()
-        }
-        val cut = Path().apply {
-            addCircle(63.98f, 111.86f, 71.81f, Path.Direction.CW)
-            addRect(56.055f, 0f, 71.885f, 45f, Path.Direction.CW)
-            addRect(56.055f, 178.72f, 71.885f, 223.72f, Path.Direction.CW)
-        }
-        d.op(cut, Path.Op.DIFFERENCE)
-        d.offset(-VIEW_X, 0f)
-        d
-    }
-
-    private val scaled = Path()
-    private val matrix = Matrix()
+    const val VIEW_W = PixelMark.CELL * PixelMark.COLUMNS
+    const val VIEW_H = PixelMark.CELL * PixelMark.ROWS
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
 
     fun widthFor(height: Float): Float = height * VIEW_W / VIEW_H
 
-    fun inkLeftFor(height: Float): Float = (-31.98f - VIEW_X) * height / VIEW_H
-    fun inkRightFor(height: Float): Float = (175.93f - VIEW_X) * height / VIEW_H
+    fun inkLeftFor(height: Float): Float = 0f
+    fun inkRightFor(height: Float): Float = widthFor(height)
 
     fun draw(canvas: Canvas, left: Float, top: Float, height: Float, bodyColor: Int, orbColor: Int) {
-        val s = height / VIEW_H
-        matrix.setScale(s, s)
-        matrix.postTranslate(left, top)
-        body.transform(matrix, scaled)
+        val cell = height / PixelMark.ROWS
+        // Gaps thinner than a screen pixel only blur a small mark.
+        val inset = cell * (1f - PixelMark.SIDE) / 2f * ((cell - 2f) / 3f).coerceIn(0f, 1f)
+        val round = cell * PixelMark.CORNER
+        fun pixel(at: Pair<Int, Int>) {
+            val x = left + at.first * cell
+            val y = top + at.second * cell
+            canvas.drawRoundRect(x + inset, y + inset, x + cell - inset, y + cell - inset, round, round, paint)
+        }
         paint.color = bodyColor
-        canvas.drawPath(scaled, paint)
+        PixelMark.stem.forEach(::pixel)
+        PixelMark.bowl.forEach(::pixel)
         paint.color = orbColor
-        canvas.drawCircle(left + (63.98f - VIEW_X) * s, top + 111.86f * s, 55.98f * s, paint)
+        pixel(PixelMark.core)
     }
 }

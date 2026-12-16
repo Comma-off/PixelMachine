@@ -769,7 +769,7 @@
     <string name="hud_temp_red_battery">Pin đỏ từ</string>
     <string name="hud_group_more">Thêm</string>
     <string name="hud_export">Chẩn đoán HUD</string>
-    <string name="hud_export_hint">Lưu báo cáo về mọi cảm biến mà HUD đọc vào Downloads/DroidDeck.</string>
+    <string name="hud_export_hint">Lưu báo cáo về mọi cảm biến mà HUD đọc vào Downloads/PixelMachine.</string>
     <string name="hud_export_button">Lưu</string>
     <string name="hud_export_done">Đã lưu vào %1$s</string>
     <string name="hud_export_failed">Không thể lưu báo cáo HUD.</string>
@@ -1631,7 +1631,7 @@
         <item quantity="other">Đã nhập %1$d tệp từ %2$s vào %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="other">Đã nhập %1$d tệp từ %2$s vào %3$s. Tệp lưu cũ đã được sao lưu vào Download/DroidDeck/Saves/backups</item>
+        <item quantity="other">Đã nhập %1$d tệp từ %2$s vào %3$s. Tệp lưu cũ đã được sao lưu vào Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Hãy đóng phiên trước, để game không dùng addon trong lúc nhập</string>
     <string name="main_addons_importing">Đang nhập addon vào %1$s</string>
@@ -2123,7 +2123,7 @@
     <string name="bottom_telemetry_send_close">Hãy đóng %1$s để thay đổi mục này.</string>
     <string name="bottom_telemetry_send_failed">Không thể thay đổi thiết lập của %1$s.</string>
     <string name="bottom_telemetry_send_menu">%1$s: hãy bật %2$s trong thiết lập của game với IP 127.0.0.1 và cổng %3$d.</string>
-    <string name="bottom_shots_where">Được lưu vào Pictures/DroidDeck. Ảnh chụp màn hình Steam cũng hiện ở đây.</string>
+    <string name="bottom_shots_where">Được lưu vào Pictures/PixelMachine. Ảnh chụp màn hình Steam cũng hiện ở đây.</string>
     <string name="bottom_shots_take">Chụp màn hình</string>
     <string name="bottom_shots_saved">Đã lưu ảnh chụp màn hình.</string>
     <string name="bottom_shots_failed">Không thể chụp màn hình.</string>
@@ -2790,11 +2790,11 @@
     <string name="setup_rail_labels">Nhãn thanh bên</string>
     <string name="setup_rail_labels_hint">Hiện tên dưới các biểu tượng thanh bên. Tắt để thanh bên gọn hơn.</string>
     <string name="setup_agent_pet">Thú cưng của trợ lý</string>
-    <string name="setup_agent_pet_hint">DeeDee nổi trên trình khởi chạy và các trò chơi, cho thấy điều trợ lý đang làm.</string>
+    <string name="setup_agent_pet_hint">Pixie nổi trên trình khởi chạy và các trò chơi, cho thấy điều trợ lý đang làm.</string>
     <string name="setup_agent_pet_float">Trên các ứng dụng khác</string>
-    <string name="setup_agent_pet_float_hint">Cho DeeDee nổi trên mọi ứng dụng và mở khung trò chuyện của DeeDee ngay tại đó</string>
+    <string name="setup_agent_pet_float_hint">Cho Pixie nổi trên mọi ứng dụng và mở khung trò chuyện của Pixie ngay tại đó</string>
     <string name="setup_agent_pet_allow">Cho phép</string>
-    <string name="agent_pet_open">Trò chuyện với DeeDee</string>
+    <string name="agent_pet_open">Trò chuyện với Pixie</string>
     <string name="library_display">Hiển thị</string>
     <string name="library_display_larger">Thẻ lớn hơn</string>
     <string name="library_display_smaller">Thẻ nhỏ hơn</string>

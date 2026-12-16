@@ -30,8 +30,8 @@ import kotlin.math.PI
 
 internal enum class PetState { IDLE, WORKING, QUESTION, DONE, ERROR, SLEEP }
 
-private val White = Color(0xFFFFFFFF)
-private val Blue = Color(0xFF1A9FFF)
+private val White = Color(0xFFF4F1EA)
+private val Core = Color(0xFFFF6B4A)
 private val Ink = Color(0xFF0E141B)
 private val Amber = Color(0xFFFFB627)
 private val Red = Color(0xFFFF5A5F)
@@ -72,22 +72,17 @@ private fun mix(a: Color, b: Color, t: Float) = Color(
     a.red + (b.red - a.red) * t, a.green + (b.green - a.green) * t, a.blue + (b.blue - a.blue) * t, a.alpha + (b.alpha - a.alpha) * t,
 )
 
-/** The DroidDeck mark the head is drawn from, in its own 128 by 223.72 space. */
+/** The head: a pixel-cornered block around the core, in a 128 by 223.72 space. */
 private val headMark: Path by lazy {
-    val d = Path().apply {
-        moveTo(-31.98f, 0f)
-        lineTo(63.97f, 0f)
-        cubicTo(125.81f, 0f, 175.93f, 50.08f, 175.93f, 111.86f)
-        cubicTo(175.93f, 173.64f, 125.81f, 223.72f, 63.97f, 223.72f)
-        lineTo(-31.98f, 223.72f)
-        close()
+    val c = Offset(63.98f, 111.86f)
+    val half = 111.86f
+    val step = 28f
+    val block = Path().apply {
+        addRect(Rect(c.x - half + step, c.y - half, c.x + half - step, c.y + half))
+        addRect(Rect(c.x - half, c.y - half + step, c.x + half, c.y + half - step))
     }
-    val cut = Path().apply {
-        addOval(Rect(Offset(63.98f, 111.86f), 71.81f))
-        addRect(Rect(56.055f, 0f, 56.055f + 15.83f, 45f))
-        addRect(Rect(56.055f, 178.72f, 56.055f + 15.83f, 223.72f))
-    }
-    Path.combine(PathOperation.Difference, d, cut)
+    val cut = Path().apply { addOval(Rect(c, 71.81f)) }
+    Path.combine(PathOperation.Difference, block, cut)
 }
 
 private fun star(x: Float, y: Float, a: Float) = Path().apply {
@@ -102,7 +97,7 @@ private fun star(x: Float, y: Float, a: Float) = Path().apply {
 private class Spark(val x: Float, val y: Float, val size: Float, val color: Color, val lead: Float)
 
 private val sparks = listOf(
-    Spark(90f, 120f, 14f, White, 0f), Spark(318f, 110f, 12f, Blue, 0.4f), Spark(104f, 210f, 9f, Blue, 0.8f),
+    Spark(90f, 120f, 14f, White, 0f), Spark(318f, 110f, 12f, Core, 0.4f), Spark(104f, 210f, 9f, Core, 0.8f),
     Spark(312f, 200f, 10f, White, 0.4f), Spark(250f, 40f, 8f, White, 0f),
 ).map { it to star(it.x, it.y, it.size) }
 
@@ -194,13 +189,13 @@ private fun DrawScope.body(state: PetState, t: Float, alarm: Float) {
         PetState.SLEEP -> track(loop(t, 4f), EaseInOut, 0f, 0.35f, 0.5f, 0.8f, 1f, 0.35f)
         else -> 1f
     }
-    drawCircle(mix(Blue, Red, alarm).copy(alpha = glow), 11f, Offset(200f, 251f))
+    drawCircle(mix(Core, Red, alarm).copy(alpha = glow), 11f, Offset(200f, 251f))
 }
 
 private fun DrawScope.terminal(t: Float) {
     drawRoundRect(Term, Offset(150f, 256f), Size(100f, 40f), CornerRadius(8f))
-    drawRoundRect(Blue, Offset(150f, 256f), Size(100f, 40f), CornerRadius(8f), style = Stroke(3f))
-    drawRoundRect(Blue, Offset(160f, 266f), Size(44f, 5f), CornerRadius(2.5f))
+    drawRoundRect(Core, Offset(150f, 256f), Size(100f, 40f), CornerRadius(8f), style = Stroke(3f))
+    drawRoundRect(Core, Offset(160f, 266f), Size(44f, 5f), CornerRadius(2.5f))
     val grow = track(loop(t, 1.6f), EaseOut, 0f, 0.1f, 0.7f, 1f, 1f, 1f)
     scale(grow, 1f, Offset(160f, 278f)) { drawRoundRect(TermLine, Offset(160f, 276f), Size(60f, 5f), CornerRadius(2.5f)) }
     val cursor = track(loop(t, 0.7f), Step, 0f, 1f, 0.5f, 0.2f, 1f, 0.2f)
@@ -266,13 +261,13 @@ private fun DrawScope.head(state: PetState, t: Float, alarm: Float) {
             translate(-64f, -111.86f)
         }) {
             drawPath(headMark, White)
-            drawCircle(mix(Blue, Red, alarm).copy(alpha = if (state == PetState.SLEEP) 0.6f else 1f), 55.98f, Offset(63.98f, 111.86f))
+            drawCircle(mix(Core, Red, alarm).copy(alpha = if (state == PetState.SLEEP) 0.6f else 1f), 55.98f, Offset(63.98f, 111.86f))
         }
         eye(state, t)
         if (state == PetState.WORKING) {
             val sweep = 46f / (2f * PI.toFloat() * 39.6f) * 360f
             rotate(360f * loop(t, 1.1f), Offset(200f, 150f)) {
-                drawArc(Blue, 0f, sweep, false, Offset(160.4f, 110.4f), Size(79.2f, 79.2f), style = Stroke(5f, cap = StrokeCap.Round))
+                drawArc(Core, 0f, sweep, false, Offset(160.4f, 110.4f), Size(79.2f, 79.2f), style = Stroke(5f, cap = StrokeCap.Round))
             }
         }
     }
@@ -288,14 +283,14 @@ private fun DrawScope.antenna(state: PetState, t: Float) {
         drawLine(White, Offset(200f, 100f), Offset(200f, 52f), 7f, StrokeCap.Round)
         var radius = 10f
         val (color, alpha) = when (state) {
-            PetState.IDLE -> Blue to track(loop(t, 3f), EaseInOut, 0f, 1f, 0.5f, 0.45f, 1f, 1f)
-            PetState.WORKING -> Blue to track(loop(t, 0.5f), Step, 0f, 1f, 0.5f, 0.2f, 1f, 0.2f)
+            PetState.IDLE -> Core to track(loop(t, 3f), EaseInOut, 0f, 1f, 0.5f, 0.45f, 1f, 1f)
+            PetState.WORKING -> Core to track(loop(t, 0.5f), Step, 0f, 1f, 0.5f, 0.2f, 1f, 0.2f)
             PetState.QUESTION -> {
                 val p = loop(t, 1f)
                 radius = track(p, EaseInOut, 0f, 10f, 0.5f, 13f, 1f, 10f)
                 Amber to track(p, EaseInOut, 0f, 1f, 0.5f, 0.5f, 1f, 1f)
             }
-            PetState.DONE -> Blue to 1f
+            PetState.DONE -> Core to 1f
             PetState.ERROR -> Red to track(loop(t, 1f), Step, 0f, 1f, 0.5f, 0.25f, 1f, 0.25f)
             PetState.SLEEP -> Slate to 1f
         }

@@ -766,7 +766,7 @@ private fun SheetChip(label: String, on: Boolean, modifier: Modifier, onClick: (
         contentAlignment = Alignment.Center,
         modifier = modifier.heightIn(min = 44.dp).clip(shape)
             .background(if (under) Color.Transparent else colors.surfaceVariant.copy(alpha = 0.5f))
-            .shownBar(on, pal.signal)
+            .shownFill(on, pal.signal)
             .glideBorder(hot, shape, pal.signal, if (under) Color.Transparent else pal.line)
             .hoverable(src).selectable(selected = on, interactionSource = src, indication = LocalIndication.current, role = Role.Tab, onClick = onClick)
             .controllerConfirm(onClick = onClick)
@@ -782,7 +782,7 @@ internal fun LinkRow(title: String, value: String, link: String, id: String, arr
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(20.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().paneItem(id).hopSource(id).heightIn(min = 56.dp).clip(shape)

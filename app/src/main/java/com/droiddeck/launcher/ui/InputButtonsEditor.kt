@@ -59,7 +59,7 @@ internal data class InputEditorTarget(
 @Composable
 internal fun InputEditorWindow(target: InputEditorTarget, onDismiss: () -> Unit, onChanged: () -> Unit) {
     if (target.role == InputRole.PHYSICAL) Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(Modifier.fillMaxSize().systemBarsPadding().padding(8.dp), color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(18.dp)) {
+        Surface(Modifier.fillMaxSize().systemBarsPadding().padding(8.dp), color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(28.dp)) {
             val library by rememberInputLibrary()
             val base = library.profiles.firstOrNull { it.id == target.profile }?.binding(InputRole.PHYSICAL)
                 ?.takeIf { it != target.bindings }
@@ -172,8 +172,8 @@ internal fun InputButtonsPane(bindingsId: String, scope: String, baseId: String?
             Text(stringResource(R.string.flow_steam_remap_hint), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         val drawing: @Composable (Modifier) -> Unit = { modifier ->
-            Box(modifier.clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.background)
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp))) {
+            Box(modifier.clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.background)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(20.dp))) {
                 ControllerDrawing(selected, Modifier.fillMaxSize()) { selected = it }
             }
         }
@@ -236,7 +236,7 @@ internal fun editingLabel(scope: String, aspect: Float): String = stringResource
 @Composable
 internal fun ScopePill(text: String) {
     Text(text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = .14f)).padding(horizontal = 8.dp, vertical = 4.dp))
+        modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = .14f)).padding(horizontal = 8.dp, vertical = 4.dp))
 }
 
 /** The standard pad, drawn with the selected virtual controller's art; tapping a control picks it. */

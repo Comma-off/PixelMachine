@@ -773,7 +773,7 @@
     <string name="hud_temp_red_battery">Batería en rojo a partir de</string>
     <string name="hud_group_more">Más</string>
     <string name="hud_export">Diagnóstico del HUD</string>
-    <string name="hud_export_hint">Guarda en Downloads/DroidDeck un informe de cada sensor que lee el HUD.</string>
+    <string name="hud_export_hint">Guarda en Downloads/PixelMachine un informe de cada sensor que lee el HUD.</string>
     <string name="hud_export_button">Guardar</string>
     <string name="hud_export_done">Guardado en %1$s</string>
     <string name="hud_export_failed">No se pudo guardar el informe del HUD.</string>
@@ -1720,9 +1720,9 @@
         <item quantity="many">Se importaron %1$d archivos del %2$s en %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="one">Se importó %1$d archivo del %2$s en %3$s. Copia de las partidas anteriores en Download/DroidDeck/Saves/backups</item>
-        <item quantity="other">Se importaron %1$d archivos del %2$s en %3$s. Copia de las partidas anteriores en Download/DroidDeck/Saves/backups</item>
-        <item quantity="many">Se importaron %1$d archivos del %2$s en %3$s. Copia de las partidas anteriores en Download/DroidDeck/Saves/backups</item>
+        <item quantity="one">Se importó %1$d archivo del %2$s en %3$s. Copia de las partidas anteriores en Download/PixelMachine/Saves/backups</item>
+        <item quantity="other">Se importaron %1$d archivos del %2$s en %3$s. Copia de las partidas anteriores en Download/PixelMachine/Saves/backups</item>
+        <item quantity="many">Se importaron %1$d archivos del %2$s en %3$s. Copia de las partidas anteriores en Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Cierra primero la sesión para que el juego no use sus addons durante la importación</string>
     <string name="main_addons_importing">Importando addons en %1$s</string>
@@ -2244,7 +2244,7 @@
     <string name="bottom_telemetry_send_close">Cierra %1$s para cambiar esto.</string>
     <string name="bottom_telemetry_send_failed">No se pudieron cambiar los ajustes de %1$s.</string>
     <string name="bottom_telemetry_send_menu">%1$s: activa %2$s en los ajustes del juego con la IP 127.0.0.1 y el puerto %3$d.</string>
-    <string name="bottom_shots_where">Se guardan en Pictures/DroidDeck. Las capturas de Steam también aparecen aquí.</string>
+    <string name="bottom_shots_where">Se guardan en Pictures/PixelMachine. Las capturas de Steam también aparecen aquí.</string>
     <string name="bottom_shots_take">Hacer captura de pantalla</string>
     <string name="bottom_shots_saved">Captura de pantalla guardada.</string>
     <string name="bottom_shots_failed">No se pudo hacer la captura de pantalla.</string>
@@ -2879,11 +2879,11 @@
     <string name="setup_rail_labels">Etiquetas de la barra lateral</string>
     <string name="setup_rail_labels_hint">Muestra los nombres debajo de los íconos de la barra lateral. Desactívalo para una barra lateral más estrecha.</string>
     <string name="setup_agent_pet">Mascota del agente</string>
-    <string name="setup_agent_pet_hint">DeeDee flota sobre el lanzador y los juegos y muestra lo que hace el agente.</string>
+    <string name="setup_agent_pet_hint">Pixie flota sobre el lanzador y los juegos y muestra lo que hace el agente.</string>
     <string name="setup_agent_pet_float">Sobre otras aplicaciones</string>
-    <string name="setup_agent_pet_float_hint">Permite que DeeDee flote sobre todas las aplicaciones y abra su chat allí</string>
+    <string name="setup_agent_pet_float_hint">Permite que Pixie flote sobre todas las aplicaciones y abra su chat allí</string>
     <string name="setup_agent_pet_allow">Permitir</string>
-    <string name="agent_pet_open">Chatear con DeeDee</string>
+    <string name="agent_pet_open">Chatear con Pixie</string>
     <string name="library_display">Vista</string>
     <string name="library_display_larger">Tarjetas más grandes</string>
     <string name="library_display_smaller">Tarjetas más pequeñas</string>

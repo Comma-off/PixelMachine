@@ -54,7 +54,7 @@ internal fun ColorCube(color: Color, description: String, focus: FocusRequester?
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(16.dp)
     Box(
         Modifier.then(if (focus != null) Modifier.focusRequester(focus) else Modifier).size(44.dp).clip(shape).background(color)
             .border(1.dp, pal.line2, shape).glideBorder(hot, shape, pal.signal)
@@ -147,13 +147,13 @@ internal fun ColorPickerDialog(title: String, initial: Int, onDismiss: () -> Uni
 
 @Composable
 private fun Swatch(color: Color) {
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(16.dp)
     Box(Modifier.size(48.dp).clip(shape).background(color).border(1.dp, LocalPalette.current.line2, shape))
 }
 
 @Composable
 private fun BeforeAfter(before: Color, after: Color, modifier: Modifier) {
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(16.dp)
     Row(modifier.clip(shape).border(1.dp, LocalPalette.current.line2, shape)) {
         Box(Modifier.weight(1f).fillMaxHeight().background(before))
         Box(Modifier.weight(1f).fillMaxHeight().background(after))

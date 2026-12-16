@@ -201,7 +201,7 @@ internal fun BarButton(
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
     val hot = interactionSource.collectIsFocusedAsState().value || interactionSource.collectIsHoveredAsState().value
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(28.dp)
     val accent = if (danger) colors.error else pal.signal
     val tint = when {
         active -> pal.onSignal
@@ -262,7 +262,7 @@ internal fun ScreenPickerChip(picker: ScreenPicker, modifier: Modifier = Modifie
     var open by remember { mutableStateOf(false) }
     val source = remember { MutableInteractionSource() }
     val hot = source.collectIsFocusedAsState().value || source.collectIsHoveredAsState().value
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(28.dp)
     val label = if (picker.menuShown) stringResource(R.string.touch_droiddeck_menu) else stringResource(picker.current.label)
     val description = stringResource(R.string.screen_picker_description, label)
     val toggle = { open = !open }

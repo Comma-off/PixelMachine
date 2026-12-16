@@ -771,7 +771,7 @@
     <string name="hud_temp_red_battery">Batteri rött vid</string>
     <string name="hud_group_more">Mer</string>
     <string name="hud_export">HUD-diagnostik</string>
-    <string name="hud_export_hint">Sparar en rapport över alla sensorer som HUD:en läser i Downloads/DroidDeck.</string>
+    <string name="hud_export_hint">Sparar en rapport över alla sensorer som HUD:en läser i Downloads/PixelMachine.</string>
     <string name="hud_export_button">Spara</string>
     <string name="hud_export_done">Sparad i %1$s</string>
     <string name="hud_export_failed">Det gick inte att spara HUD-rapporten.</string>
@@ -1640,8 +1640,8 @@
         <item quantity="other">Importerade %1$d filer från %2$s till %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="one">Importerade %1$d fil från %2$s till %3$s. Gamla sparfiler säkerhetskopierades till Download/DroidDeck/Saves/backups</item>
-        <item quantity="other">Importerade %1$d filer från %2$s till %3$s. Gamla sparfiler säkerhetskopierades till Download/DroidDeck/Saves/backups</item>
+        <item quantity="one">Importerade %1$d fil från %2$s till %3$s. Gamla sparfiler säkerhetskopierades till Download/PixelMachine/Saves/backups</item>
+        <item quantity="other">Importerade %1$d filer från %2$s till %3$s. Gamla sparfiler säkerhetskopierades till Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Stäng sessionen först, så att spelet inte använder sina tillägg under importen</string>
     <string name="main_addons_importing">Importerar tillägg till %1$s</string>
@@ -2148,7 +2148,7 @@
     <string name="bottom_telemetry_send_close">Stäng %1$s för att ändra detta.</string>
     <string name="bottom_telemetry_send_failed">Det gick inte att ändra inställningarna för %1$s.</string>
     <string name="bottom_telemetry_send_menu">%1$s: slå på %2$s i spelets inställningar med IP 127.0.0.1 och port %3$d.</string>
-    <string name="bottom_shots_where">Sparas i Pictures/DroidDeck. Steam-skärmbilder visas också här.</string>
+    <string name="bottom_shots_where">Sparas i Pictures/PixelMachine. Steam-skärmbilder visas också här.</string>
     <string name="bottom_shots_take">Ta skärmbild</string>
     <string name="bottom_shots_saved">Skärmbilden har sparats.</string>
     <string name="bottom_shots_failed">Det gick inte att ta en skärmbild.</string>
@@ -2816,11 +2816,11 @@
     <string name="setup_rail_labels">Sidofältets etiketter</string>
     <string name="setup_rail_labels_hint">Visa namn under ikonerna i sidofältet. Stäng av för ett smalare sidofält.</string>
     <string name="setup_agent_pet">Agentens husdjur</string>
-    <string name="setup_agent_pet_hint">DeeDee svävar över startprogrammet och spel och visar vad agenten gör.</string>
+    <string name="setup_agent_pet_hint">Pixie svävar över startprogrammet och spel och visar vad agenten gör.</string>
     <string name="setup_agent_pet_float">Över andra appar</string>
-    <string name="setup_agent_pet_float_hint">Låt DeeDee sväva över alla appar och öppna chatten där</string>
+    <string name="setup_agent_pet_float_hint">Låt Pixie sväva över alla appar och öppna chatten där</string>
     <string name="setup_agent_pet_allow">Tillåt</string>
-    <string name="agent_pet_open">Chatta med DeeDee</string>
+    <string name="agent_pet_open">Chatta med Pixie</string>
     <string name="library_display">Visning</string>
     <string name="library_display_larger">Större kort</string>
     <string name="library_display_smaller">Mindre kort</string>

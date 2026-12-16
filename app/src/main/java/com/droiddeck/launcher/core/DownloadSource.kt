@@ -28,7 +28,7 @@ object DownloadSource {
     private const val PROBE = "https://raw.githubusercontent.com/Droid-Deck/DroidDeck/main/README.md"
     private const val PROBE_TIMEOUT_MS = 4_000
     private const val PROBE_COOLDOWN_MS = 30_000L
-    private const val UA = "DroidDeck-Android"
+    private const val UA = "PixelMachine-Android"
 
     private val MODES = listOf(MODE_AUTO, MODE_DIRECT, MODE_MIRROR, MODE_CUSTOM)
 

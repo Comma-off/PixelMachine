@@ -61,7 +61,7 @@ internal fun layerStep(current: String, by: Int): String {
     return PAGE_TABS[((i + by) % PAGE_TABS.size + PAGE_TABS.size) % PAGE_TABS.size]
 }
 
-private val CARD_SHAPE = RoundedCornerShape(16.dp)
+private val CARD_SHAPE = RoundedCornerShape(24.dp)
 
 private val PAGE_TAB_LABELS = mapOf(
     COMP_OVERVIEW_TAB to R.string.setup_tab_overview, GPU_TAB to R.string.mode_drivers,
@@ -211,7 +211,7 @@ internal fun ComponentLine(
     val pal = LocalPalette.current
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(20.dp)
     Column(modifier.fillMaxWidth()) {
         if (divider) Box(Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(1.dp).background(pal.line))
         Row(

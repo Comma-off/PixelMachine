@@ -111,7 +111,7 @@ private enum class AddSource(val label: Int, val hint: Int) {
 }
 
 private val ICON_TYPES = listOf("png", "jpg", "jpeg", "webp")
-private val FieldShape = RoundedCornerShape(8.dp)
+private val FieldShape = RoundedCornerShape(12.dp)
 
 private fun iconModel(ref: String): Any = if (ref.startsWith("https://")) ref else File(ref)
 

@@ -769,7 +769,7 @@
     <string name="hud_temp_red_battery">배터리 빨간색 기준</string>
     <string name="hud_group_more">기타</string>
     <string name="hud_export">HUD 진단</string>
-    <string name="hud_export_hint">HUD가 읽는 모든 센서의 보고서를 Downloads/DroidDeck에 저장합니다.</string>
+    <string name="hud_export_hint">HUD가 읽는 모든 센서의 보고서를 Downloads/PixelMachine에 저장합니다.</string>
     <string name="hud_export_button">저장</string>
     <string name="hud_export_done">%1$s에 저장됨</string>
     <string name="hud_export_failed">HUD 보고서를 저장할 수 없습니다.</string>
@@ -1631,7 +1631,7 @@
         <item quantity="other">%2$s에서 %3$s(으)로 파일 %1$d개를 가져왔습니다</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="other">%2$s에서 %3$s(으)로 파일 %1$d개를 가져왔습니다. 이전 저장 데이터는 Download/DroidDeck/Saves/backups에 백업되었습니다</item>
+        <item quantity="other">%2$s에서 %3$s(으)로 파일 %1$d개를 가져왔습니다. 이전 저장 데이터는 Download/PixelMachine/Saves/backups에 백업되었습니다</item>
     </plurals>
     <string name="main_addons_close_session">가져오는 동안 게임이 애드온을 사용하지 않도록 먼저 세션을 종료하세요</string>
     <string name="main_addons_importing">%1$s(으)로 애드온 가져오는 중</string>
@@ -2123,7 +2123,7 @@
     <string name="bottom_telemetry_send_close">이 설정을 변경하려면 %1$s을(를) 종료하세요.</string>
     <string name="bottom_telemetry_send_failed">%1$s의 설정을 변경할 수 없습니다.</string>
     <string name="bottom_telemetry_send_menu">%1$s: 게임 설정에서 IP 127.0.0.1, 포트 %3$d(으)로 %2$s을(를) 켜세요.</string>
-    <string name="bottom_shots_where">Pictures/DroidDeck에 저장됩니다. Steam 스크린샷도 여기에 표시됩니다.</string>
+    <string name="bottom_shots_where">Pictures/PixelMachine에 저장됩니다. Steam 스크린샷도 여기에 표시됩니다.</string>
     <string name="bottom_shots_take">스크린샷 찍기</string>
     <string name="bottom_shots_saved">스크린샷이 저장되었습니다.</string>
     <string name="bottom_shots_failed">스크린샷을 찍을 수 없습니다.</string>
@@ -2790,11 +2790,11 @@
     <string name="setup_rail_labels">사이드바 레이블</string>
     <string name="setup_rail_labels_hint">사이드바 아이콘 아래에 이름을 표시합니다. 끄면 사이드바가 더 슬림해집니다.</string>
     <string name="setup_agent_pet">에이전트 펫</string>
-    <string name="setup_agent_pet_hint">DeeDee가 런처와 게임 위에 표시되며 에이전트가 무엇을 하고 있는지 보여 줍니다.</string>
+    <string name="setup_agent_pet_hint">Pixie가 런처와 게임 위에 표시되며 에이전트가 무엇을 하고 있는지 보여 줍니다.</string>
     <string name="setup_agent_pet_float">다른 앱 위에 표시</string>
-    <string name="setup_agent_pet_float_hint">DeeDee가 모든 앱 위에 표시되도록 허용하고 해당 앱에서 채팅을 열 수 있게 합니다.</string>
+    <string name="setup_agent_pet_float_hint">Pixie가 모든 앱 위에 표시되도록 허용하고 해당 앱에서 채팅을 열 수 있게 합니다.</string>
     <string name="setup_agent_pet_allow">허용</string>
-    <string name="agent_pet_open">DeeDee와 채팅하기</string>
+    <string name="agent_pet_open">Pixie와 채팅하기</string>
     <string name="library_display">표시</string>
     <string name="library_display_larger">카드 크게</string>
     <string name="library_display_smaller">카드 작게</string>

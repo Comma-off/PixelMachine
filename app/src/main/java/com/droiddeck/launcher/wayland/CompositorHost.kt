@@ -151,7 +151,7 @@ object CompositorHost {
 
     @Synchronized
     fun attachXr() {
-        check(started) { "DroidDeck compositor is not running" }
+        check(started) { "PixelMachine compositor is not running" }
         pauseVsync()
         attached = null
         WaylandCompositor.nativeSetSurface(null)

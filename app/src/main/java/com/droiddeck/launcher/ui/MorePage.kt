@@ -73,7 +73,7 @@ private fun MoreTile(s: FrontEndState, key: String, first: Boolean, modifier: Mo
     val (label, icon) = railLabelIcon(key)
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(28.dp)
     val count = railCount(s, key)
     Box(
         contentAlignment = Alignment.Center,

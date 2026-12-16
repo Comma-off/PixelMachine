@@ -1275,7 +1275,7 @@ object SessionPrefs {
     fun allowStockProot(context: Context): Boolean =
         context.getExternalFilesDir(null)?.let { File(it, "droiddeck-stock-proot").isFile } == true
 
-    const val DEFAULT_GUEST_HOSTNAME = "DroidDeck"
+    const val DEFAULT_GUEST_HOSTNAME = "PixelMachine"
 
     @JvmStatic
     fun guestHostname(context: Context): String =
@@ -1934,7 +1934,7 @@ object SessionPrefs {
             ?: first.also { p.edit().putLong("addedAppId:$folderPath", it).apply() }
     }
 
-    fun theme(context: Context): String = prefs(context).getString("theme", "graphite") ?: "graphite"
+    fun theme(context: Context): String = prefs(context).getString("theme", "pixel") ?: "pixel"
 
     fun setTheme(context: Context, id: String) {
         prefs(context).edit().putString("theme", id).apply()

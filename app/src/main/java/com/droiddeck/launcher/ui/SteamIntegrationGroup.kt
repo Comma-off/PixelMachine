@@ -56,7 +56,7 @@ import com.droiddeck.launcher.R
 import com.droiddeck.launcher.core.SteamIntegration
 import com.droiddeck.launcher.core.SteamIntegration.Feature
 
-private val BadgeShape = RoundedCornerShape(10.dp)
+private val BadgeShape = RoundedCornerShape(16.dp)
 
 internal fun SteamIntegration.State.enabled(feature: Feature) = when (feature) {
     Feature.WIFI -> wifi && locationPermission && locationOn

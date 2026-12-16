@@ -769,7 +769,7 @@
     <string name="hud_temp_red_battery">バッテリーを赤にする温度</string>
     <string name="hud_group_more">その他</string>
     <string name="hud_export">HUD診断</string>
-    <string name="hud_export_hint">HUDが読み取るすべてのセンサーのレポートをDownloads/DroidDeckに保存します。</string>
+    <string name="hud_export_hint">HUDが読み取るすべてのセンサーのレポートをDownloads/PixelMachineに保存します。</string>
     <string name="hud_export_button">保存</string>
     <string name="hud_export_done">%1$s に保存しました</string>
     <string name="hud_export_failed">HUDレポートを保存できませんでした。</string>
@@ -1631,7 +1631,7 @@
         <item quantity="other">%2$sから%1$d個のファイルを%3$sにインポートしました</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="other">%2$sから%1$d個のファイルを%3$sにインポートしました。以前のセーブデータはDownload/DroidDeck/Saves/backupsにバックアップされました</item>
+        <item quantity="other">%2$sから%1$d個のファイルを%3$sにインポートしました。以前のセーブデータはDownload/PixelMachine/Saves/backupsにバックアップされました</item>
     </plurals>
     <string name="main_addons_close_session">インポート中にゲームがアドオンを使用しないよう、先にセッションを終了してください</string>
     <string name="main_addons_importing">%1$sにアドオンをインポート中</string>
@@ -2123,7 +2123,7 @@
     <string name="bottom_telemetry_send_close">変更するには%1$sを終了してください。</string>
     <string name="bottom_telemetry_send_failed">%1$sの設定を変更できませんでした。</string>
     <string name="bottom_telemetry_send_menu">%1$s：ゲームの設定で%2$sをオンにし、IP 127.0.0.1、ポート%3$dを指定してください。</string>
-    <string name="bottom_shots_where">Pictures/DroidDeckに保存されます。Steamのスクリーンショットもここに表示されます。</string>
+    <string name="bottom_shots_where">Pictures/PixelMachineに保存されます。Steamのスクリーンショットもここに表示されます。</string>
     <string name="bottom_shots_take">スクリーンショットを撮る</string>
     <string name="bottom_shots_saved">スクリーンショットを保存しました。</string>
     <string name="bottom_shots_failed">スクリーンショットを撮れませんでした。</string>
@@ -2790,11 +2790,11 @@
     <string name="setup_rail_labels">サイドバーのラベル</string>
     <string name="setup_rail_labels_hint">サイドバーのアイコンの下に名前を表示します。オフにするとサイドバーが細くなります。</string>
     <string name="setup_agent_pet">エージェントのペット</string>
-    <string name="setup_agent_pet_hint">DeeDee はランチャーやゲームの上に浮かんで表示され、エージェントが何をしているかを示します。</string>
+    <string name="setup_agent_pet_hint">Pixie はランチャーやゲームの上に浮かんで表示され、エージェントが何をしているかを示します。</string>
     <string name="setup_agent_pet_float">他のアプリの上に表示</string>
-    <string name="setup_agent_pet_float_hint">DeeDee をすべてのアプリの上に表示し、そこでチャットを開けるようにします</string>
+    <string name="setup_agent_pet_float_hint">Pixie をすべてのアプリの上に表示し、そこでチャットを開けるようにします</string>
     <string name="setup_agent_pet_allow">許可</string>
-    <string name="agent_pet_open">DeeDee とチャット</string>
+    <string name="agent_pet_open">Pixie とチャット</string>
     <string name="library_display">表示</string>
     <string name="library_display_larger">大きいカード</string>
     <string name="library_display_smaller">小さいカード</string>

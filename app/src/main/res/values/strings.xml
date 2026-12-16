@@ -901,7 +901,7 @@
     <string name="hud_temp_red_battery">Battery red at</string>
     <string name="hud_group_more">More</string>
     <string name="hud_export">HUD diagnostics</string>
-    <string name="hud_export_hint">Saves a report of every sensor the HUD reads to Downloads/DroidDeck.</string>
+    <string name="hud_export_hint">Saves a report of every sensor the HUD reads to Downloads/PixelMachine.</string>
     <string name="hud_export_button">Save</string>
     <string name="hud_export_done">Saved to %1$s</string>
     <string name="hud_export_failed">Couldn\'t save the HUD report.</string>
@@ -2016,8 +2016,8 @@
         <item quantity="other">Imported %1$d files from the %2$s into %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="one">Imported %1$d file from the %2$s into %3$s. Old saves backed up to Download/DroidDeck/Saves/backups</item>
-        <item quantity="other">Imported %1$d files from the %2$s into %3$s. Old saves backed up to Download/DroidDeck/Saves/backups</item>
+        <item quantity="one">Imported %1$d file from the %2$s into %3$s. Old saves backed up to Download/PixelMachine/Saves/backups</item>
+        <item quantity="other">Imported %1$d files from the %2$s into %3$s. Old saves backed up to Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Close the session first, so the game isn\'t using its addons during the import</string>
     <string name="main_addons_importing">Importing addons into %1$s</string>
@@ -2234,6 +2234,10 @@
     <string name="store_updates_check_failed">Could not check Flathub for updates</string>
     <string name="content_rom_installed">installed</string>
     <string name="content_rom_folder">folder</string>
+    <string name="theme_pixel" translatable="false">PixelMachine</string>
+    <string name="theme_pixel_detail" translatable="false">Deep ink surfaces with the logo\'s coral for everything selected, focused or pressed.</string>
+    <string name="theme_material_you" translatable="false">Material You</string>
+    <string name="theme_material_you_detail" translatable="false">Colors from your wallpaper, on Android 12 and newer.</string>
     <string name="theme_graphite">Graphite</string>
     <string name="theme_graphite_detail">Graphite surfaces, with the logo\'s own orb blue for everything selected, focused or pressed.</string>
     <string name="theme_paper">Paper on black</string>
@@ -2580,7 +2584,7 @@
     <string name="bottom_telemetry_send_close">Close %1$s to change this.</string>
     <string name="bottom_telemetry_send_failed">Could not change the settings of %1$s.</string>
     <string name="bottom_telemetry_send_menu">%1$s: turn on %2$s in the game\'s settings with IP 127.0.0.1 and port %3$d.</string>
-    <string name="bottom_shots_where">Saved to Pictures/DroidDeck. Steam screenshots show here too.</string>
+    <string name="bottom_shots_where">Saved to Pictures/PixelMachine. Steam screenshots show here too.</string>
     <string name="bottom_shots_take">Take screenshot</string>
     <string name="bottom_shots_saved">Screenshot saved.</string>
     <string name="bottom_shots_failed">Could not take a screenshot.</string>
@@ -3313,11 +3317,11 @@
     <string name="setup_rail_labels">Sidebar labels</string>
     <string name="setup_rail_labels_hint">Show names under the sidebar icons. Turn off for a slimmer sidebar.</string>
     <string name="setup_agent_pet">Agent pet</string>
-    <string name="setup_agent_pet_hint">DeeDee floats over the launcher and games and shows what the agent is doing.</string>
+    <string name="setup_agent_pet_hint">Pixie floats over the launcher and games and shows what the agent is doing.</string>
     <string name="setup_agent_pet_float">Over other apps</string>
-    <string name="setup_agent_pet_float_hint">Let DeeDee float over every app and open its chat there</string>
+    <string name="setup_agent_pet_float_hint">Let Pixie float over every app and open its chat there</string>
     <string name="setup_agent_pet_allow">Allow</string>
-    <string name="agent_pet_open">Chat with DeeDee</string>
+    <string name="agent_pet_open">Chat with Pixie</string>
     <string name="library_display">Display</string>
     <string name="library_display_larger">Larger cards</string>
     <string name="library_display_smaller">Smaller cards</string>

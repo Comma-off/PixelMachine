@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 internal fun Modifier.outlinedMenuCard(): Modifier {
     val cs = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(16.dp)
     return this
         .clip(shape)
         .background(cs.surfaceContainer)

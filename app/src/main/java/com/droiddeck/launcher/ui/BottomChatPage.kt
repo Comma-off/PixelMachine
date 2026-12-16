@@ -124,7 +124,7 @@ fun BottomChatPage() {
         } else {
             VoiceRow(context, onClose = { chatOpen = false },
                 note = if (fromSteam == false) stringResource(R.string.bottom_chat_not_signed_in) else "")
-            Box(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(14.dp))) {
+            Box(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(20.dp))) {
                 if (fromSteam != null) SteamChatView(onStopped = {
                     stopped = true
                     chatOpen = false

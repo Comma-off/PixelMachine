@@ -356,7 +356,7 @@ class GpuStatsComponent(
         private val MANGOHUD_FILES = listOf("gpu_busy_percentage", "clock_mhz", "temp")
         private val PASSTHROUGH_FILES = listOf("gpu_model", "gpu_chipid")
         const val GUEST_LOAD_DIR = "/run/droiddeck-hud/gpu-load"
-        private const val LAYER_SOURCE = "Vulkan timing: games ($GUEST_LOAD_DIR) + DroidDeck compositor"
+        private const val LAYER_SOURCE = "Vulkan timing: games ($GUEST_LOAD_DIR) + PixelMachine compositor"
 
         /** Where the running session's GPU feeds come from, for the HUD diagnostics export. */
         @Volatile var sources = ""

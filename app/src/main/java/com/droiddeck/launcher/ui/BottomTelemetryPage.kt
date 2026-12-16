@@ -482,7 +482,7 @@ private fun SwitchRow(title: String, hint: String?, checked: Boolean, enabled: B
 @Composable
 private fun TelemetryCard(title: String, content: @Composable () -> Unit) {
     val pal = LocalPalette.current
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(pal.surface).padding(12.dp),
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(pal.surface).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = pal.signal)
         content()

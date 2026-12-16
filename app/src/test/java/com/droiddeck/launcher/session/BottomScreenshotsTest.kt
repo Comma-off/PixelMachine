@@ -12,7 +12,7 @@ class BottomScreenshotsTest {
 
     @Test fun fileNamesSortByTime() {
         val name = BottomScreenshots.fileName(0L)
-        assertTrue(name, name.startsWith("DroidDeck_") && name.endsWith(".jpg"))
+        assertTrue(name, name.startsWith("PixelMachine_") && name.endsWith(".jpg"))
         assertEquals(29, name.length)
     }
 

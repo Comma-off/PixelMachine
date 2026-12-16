@@ -773,7 +773,7 @@
     <string name="hud_temp_red_battery">Bateria em vermelho a partir de</string>
     <string name="hud_group_more">Mais</string>
     <string name="hud_export">Diagnóstico do HUD</string>
-    <string name="hud_export_hint">Salva em Downloads/DroidDeck um relatório de cada sensor que o HUD lê.</string>
+    <string name="hud_export_hint">Salva em Downloads/PixelMachine um relatório de cada sensor que o HUD lê.</string>
     <string name="hud_export_button">Salvar</string>
     <string name="hud_export_done">Salvo em %1$s</string>
     <string name="hud_export_failed">Não foi possível salvar o relatório do HUD.</string>
@@ -1649,9 +1649,9 @@
         <item quantity="other">%1$d arquivos importados de %2$s para %3$s</item>
     </plurals>
     <plurals name="main_saves_imported_backup">
-        <item quantity="one">%1$d arquivo importado de %2$s para %3$s. Backup dos saves antigos em Download/DroidDeck/Saves/backups</item>
-        <item quantity="many">%1$d arquivos importados de %2$s para %3$s. Backup dos saves antigos em Download/DroidDeck/Saves/backups</item>
-        <item quantity="other">%1$d arquivos importados de %2$s para %3$s. Backup dos saves antigos em Download/DroidDeck/Saves/backups</item>
+        <item quantity="one">%1$d arquivo importado de %2$s para %3$s. Backup dos saves antigos em Download/PixelMachine/Saves/backups</item>
+        <item quantity="many">%1$d arquivos importados de %2$s para %3$s. Backup dos saves antigos em Download/PixelMachine/Saves/backups</item>
+        <item quantity="other">%1$d arquivos importados de %2$s para %3$s. Backup dos saves antigos em Download/PixelMachine/Saves/backups</item>
     </plurals>
     <string name="main_addons_close_session">Feche a sessão primeiro, para que o jogo não use os addons durante a importação</string>
     <string name="main_addons_importing">Importando addons para %1$s</string>
@@ -2188,7 +2188,7 @@
     <string name="bottom_telemetry_send_close">Feche %1$s para alterar isso.</string>
     <string name="bottom_telemetry_send_failed">Não foi possível alterar as configurações de %1$s.</string>
     <string name="bottom_telemetry_send_menu">%1$s: ative %2$s nas configurações do jogo com o IP 127.0.0.1 e a porta %3$d.</string>
-    <string name="bottom_shots_where">Salvas em Pictures/DroidDeck. As capturas de tela da Steam também aparecem aqui.</string>
+    <string name="bottom_shots_where">Salvas em Pictures/PixelMachine. As capturas de tela da Steam também aparecem aqui.</string>
     <string name="bottom_shots_take">Fazer captura de tela</string>
     <string name="bottom_shots_saved">Captura de tela salva.</string>
     <string name="bottom_shots_failed">Não foi possível fazer a captura de tela.</string>
@@ -2859,11 +2859,11 @@
     <string name="setup_rail_labels">Rótulos da barra lateral</string>
     <string name="setup_rail_labels_hint">Mostra os nomes sob os ícones da barra lateral. Desative para uma barra lateral mais estreita.</string>
     <string name="setup_agent_pet">Mascote do agente</string>
-    <string name="setup_agent_pet_hint">DeeDee flutua sobre o launcher e os jogos e mostra o que o agente está fazendo.</string>
+    <string name="setup_agent_pet_hint">Pixie flutua sobre o launcher e os jogos e mostra o que o agente está fazendo.</string>
     <string name="setup_agent_pet_float">Sobre outros apps</string>
-    <string name="setup_agent_pet_float_hint">Permita que DeeDee flutue sobre todos os apps e abra o chat dela ali</string>
+    <string name="setup_agent_pet_float_hint">Permita que Pixie flutue sobre todos os apps e abra o chat dela ali</string>
     <string name="setup_agent_pet_allow">Permitir</string>
-    <string name="agent_pet_open">Conversar com DeeDee</string>
+    <string name="agent_pet_open">Conversar com Pixie</string>
     <string name="library_display">Exibição</string>
     <string name="library_display_larger">Cards maiores</string>
     <string name="library_display_smaller">Cards menores</string>

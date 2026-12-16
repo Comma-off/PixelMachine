@@ -198,7 +198,7 @@ object CoverArt {
             connectTimeout = 10_000
             readTimeout = 20_000
             instanceFollowRedirects = true
-            setRequestProperty("User-Agent", "DroidDeck")
+            setRequestProperty("User-Agent", "PixelMachine")
         }
 
     private fun <T> through(url: String, attempt: (String, Boolean) -> T?): T? {

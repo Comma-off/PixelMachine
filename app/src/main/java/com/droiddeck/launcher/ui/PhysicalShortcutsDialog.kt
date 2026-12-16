@@ -125,7 +125,7 @@ internal fun PhysicalShortcutsDialog(
         }
         CompositionLocalProvider(LocalFrontFocus provides null) {
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(24.dp),
                 modifier = Modifier.padding(12.dp).widthIn(max = 560.dp).fillMaxWidth()
                     .heightIn(max = (LocalConfiguration.current.screenHeightDp - 24).dp),
             ) {

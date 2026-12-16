@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 
 /** A row that shows focus and answers the controller's A button, like the rest of the settings widgets. */
 @Composable
-internal fun Modifier.focusRow(shape: Shape = RoundedCornerShape(10.dp), role: Role = Role.Button, enabled: Boolean = true, checked: Boolean? = null, onClick: () -> Unit): Modifier {
+internal fun Modifier.focusRow(shape: Shape = RoundedCornerShape(16.dp), role: Role = Role.Button, enabled: Boolean = true, checked: Boolean? = null, onClick: () -> Unit): Modifier {
     val source = remember { MutableInteractionSource() }
     val hot = source.collectIsFocusedAsState().value || source.collectIsHoveredAsState().value
     return clip(shape)

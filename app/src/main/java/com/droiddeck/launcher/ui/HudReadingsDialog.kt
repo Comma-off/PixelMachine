@@ -124,12 +124,12 @@ internal fun KeyHint(key: String, label: String, fill: Float = 0f) {
         )
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(HINT_KEY_SIZE).clip(RoundedCornerShape(5.dp))
+            modifier = Modifier.size(HINT_KEY_SIZE).clip(RoundedCornerShape(8.dp))
                 .background(
                     if (fill > 0f) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f + 0.55f * fill)
                     else MaterialTheme.colorScheme.surfaceVariant,
                 )
-                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(5.dp)),
+                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp)),
         ) {
             Text(
                 key,

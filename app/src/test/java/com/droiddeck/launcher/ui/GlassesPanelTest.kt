@@ -357,7 +357,7 @@ class GlassesPanelTest {
 
     @Test fun experimentalJoyConsAreOffAndRequirePositionalTracking() {
         show(supportsSpatial = true, tab = GlassesTab.TRACKING)
-        compose.onNodeWithText(text(R.string.glasses_experimental).uppercase()).assertExists()
+        compose.onNodeWithText(text(R.string.glasses_experimental)).assertExists()
         compose.onNodeWithTag("setting-glasses-joycons").assertIsNotEnabled().assert(
             SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, text(R.string.widgets_off)))
     }
@@ -366,7 +366,7 @@ class GlassesPanelTest {
         show(supportsSpatial = true, settings = GlassesSettings(positionalTracking = true), tab = GlassesTab.TRACKING)
         compose.onNodeWithTag("setting-glasses-joycons").performScrollTo().assertIsEnabled()
         val ordinary = compose.onNodeWithTag("setting-glasses-tracking").fetchSemanticsNode().positionInRoot.y
-        val experimental = compose.onNodeWithText(text(R.string.glasses_experimental).uppercase()).fetchSemanticsNode().positionInRoot.y
+        val experimental = compose.onNodeWithText(text(R.string.glasses_experimental)).fetchSemanticsNode().positionInRoot.y
         org.junit.Assert.assertTrue(experimental > ordinary)
         compose.onNodeWithTag("setting-glasses-hands").assertExists()
         compose.onNodeWithTag("setting-glasses-steady-hand-aim").assertDoesNotExist()
