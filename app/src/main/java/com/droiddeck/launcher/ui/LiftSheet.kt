@@ -740,6 +740,7 @@ internal fun LinkRow(title: String, value: String, link: String, id: String, arr
             Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)
             Text(value, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Text("$link $arrow", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, maxLines = 1)
+        Text(if (arrow == "›") link else "$link $arrow", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, maxLines = 1)
+        if (arrow == "›") RowChevron(pal.signal)
     }
 }

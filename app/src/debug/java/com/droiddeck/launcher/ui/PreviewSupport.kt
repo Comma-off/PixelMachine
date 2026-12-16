@@ -26,6 +26,8 @@ internal annotation class DroidDeckPreviews
 
 @Composable
 internal fun PreviewHost(content: @Composable () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    androidx.compose.runtime.remember { NavTabs.reset(context) }
     DroidDeckTheme {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { content() }
     }

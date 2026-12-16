@@ -1317,11 +1317,11 @@ private fun DrawerActionButton(text: String, icon: androidx.compose.ui.graphics.
     val pal = LocalPalette.current
     val source = remember { MutableInteractionSource() }
     val hot = source.collectIsFocusedAsState().value || source.collectIsHoveredAsState().value
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(28.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = modifier.fillMaxWidth().heightIn(min = 52.dp).clip(shape)
+        modifier = modifier.fillMaxWidth().heightIn(min = 56.dp).clip(shape)
             .background(if (hot) pal.signal.copy(alpha = 0.16f) else colors.surfaceVariant)
             .glideBorder(hot, shape, pal.signal)
             .hoverable(source).clickable(role = androidx.compose.ui.semantics.Role.Button, interactionSource = source, indication = LocalIndication.current, onClick = onClick)
@@ -1436,7 +1436,7 @@ private fun DrawerPageTabs(page: SessionDrawerPage, pages: List<SessionDrawerPag
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .then(if (scrolling) Modifier else Modifier.offset(x = ((index - middle) * spacing + lean).dp))
-                        .size(tab.dp)
+                        .size(width = (if (scrolling) tab else minOf(tab, spacing + 2f)).dp, height = minOf(tab, 36f).dp)
                         .graphicsLayer { scaleX = scale; scaleY = scale; this.alpha = alpha }
                         .clip(RoundedCornerShape(24.dp))
                         .background(pal.signal.copy(alpha = glow))

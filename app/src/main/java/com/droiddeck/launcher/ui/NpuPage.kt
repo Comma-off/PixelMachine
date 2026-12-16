@@ -468,7 +468,7 @@ private fun LiveTile(value: String, caption: String, modifier: Modifier) {
         modifier = modifier.clip(RoundedCornerShape(20.dp)).background(colors.surfaceVariant).padding(vertical = 8.dp, horizontal = 6.dp),
     ) {
         Text(value, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1)
-        Text(caption, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, maxLines = 1)
+        Text(caption, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = LocalPalette.current.signal, maxLines = 1)
     }
 }
 

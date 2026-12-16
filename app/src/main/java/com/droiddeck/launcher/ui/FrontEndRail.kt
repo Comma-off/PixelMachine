@@ -120,7 +120,7 @@ internal fun BottomBar(
         BoxWithConstraints(Modifier.weight(1f)) {
             val itemWidth = (maxWidth / keys.size).coerceIn(56.dp, 88.dp)
             Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).onPlaced { content[0] = it }) {
-                if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Horizontal, fill = 1f)
+                if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Horizontal, fill = 1f, always = true)
                 Row(Modifier.selectableGroup().padding(vertical = 4.dp), horizontalArrangement = Arrangement.Center) {
                     NavigationItems(s, shown, compact = true, iconOnly = iconOnly, height = 56.dp, width = itemWidth,
                         place = { key -> Modifier.onGloballyPositioned { item -> Hops.railBounds[key] = item.boundsInRoot() } },
@@ -176,7 +176,7 @@ internal fun SideRail(
         val tint = androidx.compose.runtime.rememberUpdatedState(LocalPalette.current.selected)
         val content = remember { arrayOfNulls<LayoutCoordinates>(1) }
         Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).onPlaced { content[0] = it }) {
-        if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Vertical, fill = 1f)
+        if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Vertical, fill = 1f, always = true)
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -318,7 +318,7 @@ private fun RailItem(
             .selectable(selected = current, interactionSource = src, indication = LocalIndication.current, role = Role.Tab, onClick = onClick)
             .then(if (iconOnly) Modifier.semantics { contentDescription = label } else Modifier),
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Box(indicator.size(width = 56.dp, height = if (iconOnly) 40.dp else 32.dp).clip(CircleShape).background(fill), contentAlignment = Alignment.Center) {
                 androidx.compose.animation.Crossfade(icon, animationSpec = Motion.tw(220), label = "railIcon") { Icon(it, contentDescription = null, tint = fg, modifier = Modifier.size(24.dp)) }
                 if (badge) Box(Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 12.dp).size(8.dp).clip(CircleShape).background(pal.warning))

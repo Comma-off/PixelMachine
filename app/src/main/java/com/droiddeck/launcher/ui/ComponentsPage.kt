@@ -1265,7 +1265,7 @@ private fun RowGroup(title: String, content: @Composable ColumnScope.() -> Unit)
     val pal = LocalPalette.current
     Column(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
-            Text(title, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, maxLines = 1)
+            Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, maxLines = 1)
         }
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(colors.surface), content = content)
     }

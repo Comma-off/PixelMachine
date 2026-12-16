@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.ui
 
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -133,8 +134,8 @@ internal fun ModePill(mode: String?) {
 internal fun SectionLabel(text: String, modifier: Modifier = Modifier, trailing: String? = null) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 6.dp)) {
         Text(
-            text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, modifier = Modifier.weight(1f),
+            text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+            color = LocalPalette.current.signal, maxLines = 1, modifier = Modifier.weight(1f),
         )
         if (trailing != null) Text(trailing, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
     }
@@ -248,7 +249,7 @@ internal fun SettingChip(text: String) {
     )
 }
 
-/** A dashed-looking outline button, used for "add" actions. */
+/** A tonal button for "add" actions. */
 @Composable
 internal fun AddButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val pal = LocalPalette.current
@@ -257,12 +258,17 @@ internal fun AddButton(text: String, modifier: Modifier = Modifier, onClick: () 
     val shape = RoundedCornerShape(99.dp)
     Box(
         contentAlignment = Alignment.Center,
-        modifier = modifier.fillMaxWidth().heightIn(min = 46.dp).clip(shape)
-            .then(if (hot) Modifier.background(pal.signal.copy(alpha = 0.12f)) else Modifier)
+        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp).clip(shape)
+            .background(pal.selected)
             .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = null, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick),
-    ) { Text("+  $text", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = pal.signal) }
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(androidx.compose.material.icons.Icons.Filled.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onBackground, modifier = Modifier.size(20.dp))
+            Text(text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+        }
+    }
 }
 
 @Composable

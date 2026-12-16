@@ -337,7 +337,7 @@ private fun StepOutPanel(
                 .focusGroup()
                 .verticalScroll(rememberScrollState())
                 .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 12.dp),
-        ) { StepOutScope(pieces, first, open, availableHeight).content() }
+        ) { androidx.compose.runtime.CompositionLocalProvider(LocalRowGapShown provides false) { StepOutScope(pieces, first, open, availableHeight).content() } }
     }
 }
 

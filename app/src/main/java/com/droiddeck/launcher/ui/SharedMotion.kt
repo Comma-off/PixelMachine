@@ -50,13 +50,14 @@ internal fun BoxScope.ChipGlide(
     fill: Float = 0.36f,
     outline: Float = 0f,
     visible: Boolean = true,
+    always: Boolean = false,
 ) {
     val density = androidx.compose.ui.platform.LocalDensity.current
     val start = remember { Animatable(Float.NaN) }
     val end = remember { Animatable(0f) }
     val pinch = remember { Animatable(0f) }
     val pad = androidx.compose.ui.platform.LocalInputModeManager.current.inputMode == androidx.compose.ui.input.InputMode.Keyboard
-    @Suppress("NAME_SHADOWING") val visible = visible && !pad
+    @Suppress("NAME_SHADOWING") val visible = visible && (always || !pad)
     val shown = remember { Animatable(if (visible) 1f else 0f) }
     val visibleNow = rememberUpdatedState(visible)
     LaunchedEffect(visible) { shown.animateTo(if (visible) 1f else 0f, Motion.tw(if (visible) 160 else 120)) }

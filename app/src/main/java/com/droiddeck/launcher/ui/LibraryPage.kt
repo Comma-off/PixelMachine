@@ -893,9 +893,7 @@ internal suspend fun LazyGridState.revealRow(currentIndex: Int, targetIndex: Int
 
 private fun LazyGridScope.libraryGrid(entries: List<LibraryEntry>, empty: Int, tile: @Composable (LibraryEntry) -> Unit) {
     if (entries.isEmpty()) item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
-        Box(Modifier.padding(vertical = 32.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            Text(stringResource(empty), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+        EmptyState(Icons.Filled.GridView, stringResource(empty))
     }
     else items(entries, key = { it.key }, contentType = { "game" }) { tile(it) }
 }

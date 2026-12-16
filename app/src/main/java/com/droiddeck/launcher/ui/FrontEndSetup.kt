@@ -442,7 +442,7 @@ internal fun SetupPanel(
                             SectionTitle(stringResource(R.string.setup_needs_you), null)
                             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                 needsAttention.forEach { check ->
-                                    Column(Modifier.fillMaxWidth().clip(Shape14).background(colors.surface).background(AttentionAmber.copy(alpha = 0.12f))) { check(false) }
+                                    Column(Modifier.fillMaxWidth().clip(Shape14).background(colors.surface)) { check(false) }
                                 }
                             }
                         }
@@ -1321,7 +1321,7 @@ internal fun GameSettingsMenus(host: MenuHost, game: com.droiddeck.launcher.fron
         if (noSteam) MenuItem(
             stringResource(R.string.game_res_title), checked = false, enabled = ready,
             detail = resolutionLabel(resolution),
-            trailing = { Text("›", fontSize = 16.sp, color = colors.onSurfaceVariant) },
+            trailing = { RowChevron() },
         ) { host.open = resKey }
         if (!launcher) {
             val chosen = com.droiddeck.launcher.core.FexPreset.all.firstOrNull { it.id == fex }
@@ -1332,7 +1332,7 @@ internal fun GameSettingsMenus(host: MenuHost, game: com.droiddeck.launcher.fron
                     chosen == null -> custom
                     else -> stringResource(chosen.label)
                 },
-                trailing = { Text("›", fontSize = 16.sp, color = colors.onSurfaceVariant) },
+                trailing = { RowChevron() },
             ) { host.open = fexKey }
             MenuItem(
                 stringResource(R.string.sync_backend_title), checked = false, enabled = ready,
@@ -1341,29 +1341,29 @@ internal fun GameSettingsMenus(host: MenuHost, game: com.droiddeck.launcher.fron
                     com.droiddeck.launcher.core.GameEnvironment.CUSTOM_SYNC -> customSync
                     else -> syncLabels[sync]
                 },
-                trailing = { Text("›", fontSize = 16.sp, color = colors.onSurfaceVariant) },
+                trailing = { RowChevron() },
             ) { host.open = syncKey }
             MenuItem(
                 stringResource(R.string.game_upscaler_title), checked = false, enabled = ready,
                 detail = upscale?.let { modeLabels[it.mode] } ?: upOff,
-                trailing = { Text("›", fontSize = 16.sp, color = colors.onSurfaceVariant) },
+                trailing = { RowChevron() },
             ) { host.open = upKey }
             if (upscale != null) {
                 MenuItem(
                     stringResource(R.string.game_upscaler_engine), checked = false, enabled = ready,
                     detail = if (upscale.engine.npu && npuOff) "${engineLabels[upscale.engine]} · $npuOffLabel"
                         else engineLabels[com.droiddeck.launcher.core.GameUpscaler.effectiveEngine(upscale.engine, npuHere)],
-                    trailing = { Text("›", fontSize = 16.sp, color = colors.onSurfaceVariant) },
+                    trailing = { RowChevron() },
                 ) { host.open = upEngineKey }
                 MenuItem(
                     stringResource(R.string.game_upscaler_sharpness), checked = false, enabled = ready,
                     detail = stringResource(R.string.game_upscaler_sharpness_value, upscale.sharpness),
-                    trailing = { Text("›", fontSize = 16.sp, color = colors.onSurfaceVariant) },
+                    trailing = { RowChevron() },
                 ) { host.open = upSharpKey }
                 MenuItem(
                     stringResource(R.string.game_upscaler_render), checked = false, enabled = ready,
                     detail = renderLabel(upscale.render),
-                    trailing = { Text("›", fontSize = 16.sp, color = colors.onSurfaceVariant) },
+                    trailing = { RowChevron() },
                 ) { host.open = upRenderKey }
                 if (upscale.mode == com.droiddeck.launcher.core.GameUpscaler.Mode.DLSS || upscale.mode == com.droiddeck.launcher.core.GameUpscaler.Mode.AUTO) {
                     MenuItem(stringResource(R.string.game_upscaler_sigfix), checked = upscale.signatureFix, enabled = ready) {
@@ -1387,7 +1387,7 @@ internal fun GameSettingsMenus(host: MenuHost, game: com.droiddeck.launcher.fron
         if (companions.isNotEmpty()) MenuItem(
             stringResource(R.string.companion_game_setting), checked = false, enabled = companionBusy == null,
             detail = companionBusy ?: companions.firstOrNull { it.manifest.id == companionOn }?.manifest?.name ?: stringResource(R.string.companion_off),
-            trailing = { Text("›", fontSize = 16.sp, color = colors.onSurfaceVariant) },
+            trailing = { RowChevron() },
         ) { host.open = companionKey }
         MenuItem(stringResource(R.string.game_settings_default), checked = false, enabled = ready,
             detail = stringResource(R.string.game_settings_default_detail)) {
@@ -1471,7 +1471,7 @@ internal fun GameSettingsMenus(host: MenuHost, game: com.droiddeck.launcher.fron
             val sizes = com.droiddeck.launcher.core.GameResolution.sizesFor(aspect, screen)
             MenuItem(aspect.label, checked = resolution in aspect.sizes, enabled = ready,
                 detail = sizes.joinToString(" · ") { "${it.width}×${it.height}" },
-                trailing = { Text("›", fontSize = 16.sp, color = colors.onSurfaceVariant) },
+                trailing = { RowChevron() },
             ) { host.open = "$resKey-${aspect.label}" }
         }
         val fixed = resolution as? com.droiddeck.launcher.core.GameResolution.Fixed

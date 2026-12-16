@@ -76,7 +76,7 @@ internal fun NexusFomodChoices(choice: NexusInstaller.Choice) {
                     val now = shown[g][o]
                     val label = kindText(now.kind)?.let { stringResource(it) }
                     val about = option.description.let { if (it.length > 280) it.take(280).substringBeforeLast(' ') + " …" else it }
-                    SettingsRow(option.name, listOfNotNull(label, about.ifBlank { null }).joinToString("\n").ifEmpty { null }) {
+                    SettingsRow(option.name, listOfNotNull(label, about.ifBlank { null }).joinToString("\n").ifEmpty { null }, sideBySide = true) {
                         ToggleSwitch(now.picked, enabled = now.changeable, label = option.name,
                             modifier = Modifier.testTag("nexus-fomod-$g-$o")) { on ->
                             session.set(step, g, o, on)

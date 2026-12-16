@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -38,6 +39,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -64,9 +66,17 @@ internal fun connectedShape(index: Int, count: Int, selected: Boolean, pressed: 
     return RoundedCornerShape(topStart = start.held(), bottomStart = start.held(), topEnd = end.held(), bottomEnd = end.held())
 }
 
+/** Off where rows lie straight on a sheet, with no card to cut into segments. */
+internal val LocalRowGapShown = compositionLocalOf { true }
+
+@Composable
+internal fun RowChevron(tint: Color = MaterialTheme.colorScheme.onSurfaceVariant) =
+    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = tint, modifier = Modifier.size(24.dp))
+
 /** The page showing between a group's rows, with the rows' corners rounded against it, so each reads as a segment. */
 @Composable
 internal fun RowGap(modifier: Modifier = Modifier) {
+    if (!LocalRowGapShown.current) return
     val page = LocalPalette.current.background
     val path = remember { Path() }
     Canvas(modifier.fillMaxWidth().height(ConnectedGap)) {

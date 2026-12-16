@@ -123,7 +123,7 @@ internal fun DrawerSection(
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                        color = if (open) colors.onBackground else colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false))
                     if (tag != null) Text(
                         tag, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = pal.signal, maxLines = 1,

@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.ui
 
+import androidx.compose.ui.unit.em
 import androidx.annotation.StringRes
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -362,7 +363,8 @@ private fun DroidDeckThemePalette(solid: Palette, appScale: Int, frost: FrostCho
         LocalConfiguration provides configuration,
     ) {
         ExpressiveTheme(p) {
-            FocusGlideHost { ProvideTextStyle(TextStyle(textDirection = TextDirection.Content), content) }
+            // Sizes are set per text, so the line height has to follow them rather than stay at bodyLarge's 24sp.
+            FocusGlideHost { ProvideTextStyle(TextStyle(textDirection = TextDirection.Content, lineHeight = 1.4.em, letterSpacing = 0.01.em), content) }
         }
     }
 }

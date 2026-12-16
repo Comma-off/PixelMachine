@@ -197,8 +197,8 @@ private val TEST_TINT = Color(0xFF9B6CFF)
 @Composable
 private fun SectionLabel(text: String, top: androidx.compose.ui.unit.Dp = 4.dp) {
     Text(
-        text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 2.dp, top = top, bottom = 10.dp),
+        text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+        color = LocalPalette.current.signal, modifier = Modifier.padding(start = 2.dp, top = top, bottom = 10.dp),
     )
 }
 
