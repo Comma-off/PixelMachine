@@ -26,7 +26,7 @@ dependencyResolutionManagement {
         mavenCentral()
         exclusiveContent {
             forRepository { maven { url 'https://jitpack.io' } }
-            filter { includeGroupByRegex 'com\\.termux.*' }
+            filter { includeGroupByRegex 'com\\.termux.*'; includeGroupByRegex 'com\\.github\\.flyfishxu.*' }
         }
     }
 }
