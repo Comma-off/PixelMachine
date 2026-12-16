@@ -38,7 +38,14 @@ jobs:
           set -o pipefail
           filters=(--tests '*PreviewRenderTest')
           if [ -n "$EXTRA" ]; then filters+=(--tests "$EXTRA"); fi
-          ./gradlew -PskipRust=true -PunitTestsOnly=true -PndkVersion="$NDK_VERSION" :app:testDebugUnitTest "${filters[@]}" --console=plain 2>&1 | tee build.log
+          for attempt in 1 2 3 4; do
+            status=0
+            ./gradlew -PskipRust=true -PunitTestsOnly=true -PndkVersion="$NDK_VERSION" :app:testDebugUnitTest "${filters[@]}" --console=plain 2>&1 | tee build.log || status=$?
+            # Maven Central turns busy shared runners away; only that is worth another try.
+            if [ "$status" = 0 ] || ! grep -q 'status code 429' build.log; then exit "$status"; fi
+            sleep $((attempt * 45))
+          done
+          exit 1
       - name: Push the pictures
         if: always()
         env:
