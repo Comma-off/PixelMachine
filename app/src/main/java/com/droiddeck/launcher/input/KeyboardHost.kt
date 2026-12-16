@@ -17,6 +17,8 @@ class KeyboardHost(
     context: Context,
     private val sendKeyEvent: (KeyEvent) -> Boolean,
     private val sendText: (String) -> Unit,
+    /** Text arrives as key presses, so each letter has to come as it is typed rather than a word at a time. */
+    private val typesKeys: () -> Boolean = { false },
 ) : View(context) {
     constructor(activity: Activity) :
         this(activity, { activity.dispatchKeyEvent(it) }, { WaylandCompositor.textInputCommit(it) })
@@ -42,10 +44,17 @@ class KeyboardHost(
     override fun onCreateInputConnection(outAttrs: EditorInfo): InputConnection? {
         if (!shown) return null
         outAttrs.inputType = InputType.TYPE_CLASS_TEXT
+        // Keyboards hold a word back to correct it, which looks like nothing typed in a terminal. They send a visible
+        // password letter by letter. A keyboard that composes its script out of several letters keeps the plain field.
+        if (typesKeys() && !composesScript()) outAttrs.inputType = InputType.TYPE_CLASS_TEXT or
+            InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
         outAttrs.imeOptions = EditorInfo.IME_ACTION_NONE or EditorInfo.IME_FLAG_NO_FULLSCREEN or
             EditorInfo.IME_FLAG_NO_EXTRACT_UI
         return KeyConnection()
     }
+
+    private fun composesScript(): Boolean =
+        imm.currentInputMethodSubtype?.languageTag.orEmpty().substringBefore('-').lowercase() in COMPOSED_LANGUAGES
 
     override fun onApplyWindowInsets(insets: WindowInsets): WindowInsets {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -265,5 +274,6 @@ class KeyboardHost(
         const val BACKSPACE = '\b'
         const val FORWARD_DELETE = '\u007f'
         const val TAB = '\t'
+        val COMPOSED_LANGUAGES = setOf("zh", "ja", "ko", "vi", "yue")
     }
 }

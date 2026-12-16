@@ -79,6 +79,17 @@ class KeyboardHostTest {
         )
     }
 
+    @Config(sdk = [33])
+    @Test fun aDesktopGetsEachLetterAsItIsTyped() {
+        val desktop = KeyboardHost(host.context, { true }, { texts += it }, typesKeys = { true })
+        (host.parent as FrameLayout).addView(desktop)
+        desktop.show()
+        idle()
+        val attrs = EditorInfo()
+        assertNotNull(desktop.onCreateInputConnection(attrs))
+        assertEquals(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD, attrs.inputType and InputType.TYPE_MASK_VARIATION)
+    }
+
     @Config(sdk = [28])
     @Test fun toggleHidesAKeyboardThatIsShowing() {
         host.show()

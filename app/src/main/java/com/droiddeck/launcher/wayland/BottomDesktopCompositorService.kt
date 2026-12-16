@@ -36,7 +36,7 @@ class BottomDesktopCompositorService : Service() {
                 MSG_SCENE -> WaylandCompositor.nativeSendSceneInput(msg.arg1, msg.arg2, msg.peekData()?.getInt(KEY_B) ?: 0)
                 MSG_CURSOR -> if (CompositorHost.isStarted) WaylandCompositor.nativeSetCursorComposite(msg.arg1 != 0)
                 MSG_NEW_GUEST -> WaylandCompositor.nativeResetFirstFrame()
-                MSG_TEXT -> msg.data?.getString(KEY_TEXT)?.let { WaylandCompositor.textInputCommit(it) }
+                MSG_TEXT -> msg.data?.getString(KEY_TEXT)?.let { com.droiddeck.launcher.input.DesktopTyping.send(it) }
                 MSG_STOP -> {
                     Log.i(TAG, "bottom-screen desktop closed; ending its compositor process")
                     // A producer that dies still connected keeps the panel's surface from taking another one.

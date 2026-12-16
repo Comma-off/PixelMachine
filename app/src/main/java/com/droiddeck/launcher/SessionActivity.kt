@@ -1142,7 +1142,8 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
             }
             root.addView(controls)
         }
-        keyboard = KeyboardHost(this, sendKeyEvent = ::dispatchImeKeyEvent, sendText = WaylandCompositor::textInputCommit).also { host ->
+        keyboard = KeyboardHost(this, sendKeyEvent = ::dispatchImeKeyEvent, sendText = com.droiddeck.launcher.input.DesktopTyping::sendToSession,
+            typesKeys = { com.droiddeck.launcher.input.DesktopTyping.inDesktop }).also { host ->
             host.onImeChanged = ::onPrimaryImeChanged
             root.addView(host)
         }
@@ -1780,7 +1781,7 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
                 CompositorHost.isStarted && (event.action != KeyEvent.ACTION_DOWN || event.repeatCount == 0) &&
                     com.droiddeck.launcher.input.GuestKeys.send(event) { code, pressed -> sendGuestKey(code, pressed, 16) }
             },
-            sendText = { text -> if (CompositorHost.isStarted) WaylandCompositor.textInputCommit(text) },
+            sendText = { text -> if (CompositorHost.isStarted) com.droiddeck.launcher.input.DesktopTyping.sendToSession(text) },
         )
     }
 

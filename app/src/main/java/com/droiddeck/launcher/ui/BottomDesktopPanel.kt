@@ -50,6 +50,7 @@ class BottomDesktopPanel(
         context,
         sendKeyEvent = { event -> sendKey(event) },
         sendText = BottomDesktop::sendText,
+        typesKeys = { true },
     )
     private var directTouch = SessionPrefs.bottomDesktopDirectTouch(context)
     private val touchMode = mutableStateOf(directTouch)

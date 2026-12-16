@@ -495,7 +495,7 @@ class SecondScreenPresentation(
                 handled
             },
             sendText = { text ->
-                WaylandCompositor.textInputCommit(text)
+                com.droiddeck.launcher.input.DesktopTyping.sendToSession(text)
                 if (fieldKeyboard && text == "\r") root.post { closeFieldKeyboard() }
             },
         )

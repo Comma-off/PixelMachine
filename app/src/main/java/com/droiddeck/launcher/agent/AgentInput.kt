@@ -191,6 +191,9 @@ object AgentInput {
         ))
     }
 
+    /** The evdev code that types [char] on a US keyboard, and whether it needs Shift. */
+    internal fun keyFor(char: Char): Pair<Int, Boolean>? = TYPED[char]
+
     private val TYPED: Map<Char, Pair<Int, Boolean>> = buildMap {
         for (c in 'a'..'z') put(c, KEYS.getValue(c.uppercase()) to false)
         for (c in 'A'..'Z') put(c, KEYS.getValue(c.toString()) to true)
