@@ -166,7 +166,7 @@ internal fun MirrorPanel(actions: BottomPageActions) {
             val shape = RoundedCornerShape(24.dp)
             Column(
                 Modifier.padding(12.dp).widthIn(max = 380.dp).fillMaxWidth().testTag("bottom-mirror-options").clip(shape).background(MaterialTheme.colorScheme.background)
-                    .border(1.dp, pal.line, shape).clickable(remember { MutableInteractionSource() }, indication = null) {}
+                    .clickable(remember { MutableInteractionSource() }, indication = null) {}
                     .padding(horizontal = 10.dp, vertical = 4.dp),
             ) {
             SettingsGroup(stringResource(R.string.bottom_page_mirror)) {

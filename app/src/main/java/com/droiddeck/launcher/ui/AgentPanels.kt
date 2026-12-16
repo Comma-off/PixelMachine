@@ -69,7 +69,7 @@ import kotlinx.coroutines.withContext
 @Composable
 private fun agentPanelFrame(): Modifier =
     Modifier.fillMaxWidth().clip(Shape14).background(MaterialTheme.colorScheme.surface)
-        .border(1.dp, LocalPalette.current.line, Shape14).padding(horizontal = 14.dp, vertical = 10.dp)
+        .padding(horizontal = 14.dp, vertical = 10.dp)
 
 /** The model, reasoning effort, permissions and plan mode for the next turns; a conversation keeps going with whatever is chosen. */
 @Composable
@@ -146,7 +146,7 @@ internal fun AgentHistory(modifier: Modifier, onOpened: () -> Unit) {
         val shown = found ?: chats
         if (shown.isEmpty()) Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             Text(stringResource(R.string.agent_history_no_match), fontSize = 15.sp, color = pal.onSurfaceVariant)
-        } else LazyColumn(Modifier.weight(1f).fillMaxWidth().clip(Shape14).background(colors.surface).border(1.dp, pal.line, Shape14)) {
+        } else LazyColumn(Modifier.weight(1f).fillMaxWidth().clip(Shape14).background(colors.surface)) {
             items(shown, key = { it.id }) { chat -> AgentHistoryRow(chat, working, onOpened) { version++ } }
         }
     }
@@ -159,7 +159,7 @@ private fun AgentHistorySearch(query: String, onQuery: (String) -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).height(44.dp).clip(Shape14).background(colors.surface)
-            .border(1.dp, pal.line, Shape14).padding(horizontal = 12.dp),
+            .padding(horizontal = 12.dp),
     ) {
         Icon(Icons.Outlined.Search, null, tint = pal.onSurfaceVariant, modifier = Modifier.size(18.dp))
         Box(Modifier.weight(1f).padding(start = 8.dp)) {
@@ -238,7 +238,7 @@ internal fun AgentProcessList(modifier: Modifier) {
         }
         return
     }
-    LazyColumn(modifier.fillMaxWidth().clip(Shape14).background(colors.surface).border(1.dp, pal.line, Shape14)) {
+    LazyColumn(modifier.fillMaxWidth().clip(Shape14).background(colors.surface)) {
         items(list, key = { it.pid }) { proc ->
             var open by remember(proc.pid) { mutableStateOf(false) }
             Column(Modifier.fillMaxWidth().clickable { open = !open }.padding(horizontal = 14.dp, vertical = 10.dp).testTag("agent-process")) {
@@ -384,7 +384,7 @@ internal fun AgentToolsPanel(modifier: Modifier) {
         }
         item {
             Column(
-                Modifier.fillMaxWidth().clip(Shape14).background(colors.surface).border(1.dp, pal.line, Shape14).padding(12.dp),
+                Modifier.fillMaxWidth().clip(Shape14).background(colors.surface).padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 ToolsField(name, { name = it }, stringResource(R.string.agent_tools_name), "agent-tools-name")
@@ -424,7 +424,7 @@ private fun ToolsRow(title: String, detail: String, action: @Composable () -> Un
     val pal = LocalPalette.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().clip(Shape14).background(colors.surface).border(1.dp, pal.line, Shape14).padding(horizontal = 14.dp, vertical = 10.dp),
+        modifier = Modifier.fillMaxWidth().clip(Shape14).background(colors.surface).padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
         Column(Modifier.weight(1f)) {
             Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)

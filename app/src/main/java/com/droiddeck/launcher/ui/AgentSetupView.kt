@@ -234,7 +234,7 @@ private fun StorageCard() {
     if (items.isEmpty()) return
     val total = items.sumOf { AgentStorage.sizes[it] ?: 0L }
     var open by rememberSaveable { mutableStateOf(false) }
-    Column(Modifier.fillMaxWidth().clip(Shape14).background(colors.surface).border(1.dp, pal.line, Shape14)) {
+    Column(Modifier.fillMaxWidth().clip(Shape14).background(colors.surface)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 14.dp, vertical = 10.dp)) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.agent_storage_title), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground)

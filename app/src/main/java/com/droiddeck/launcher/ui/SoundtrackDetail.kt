@@ -170,7 +170,7 @@ private fun SoundtrackPlayer(
                 if (artist.isNotBlank()) Text(artist, fontSize = 14.sp, color = colors.onBackground.copy(alpha = 0.8f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (album != null && album.tracks.isNotEmpty()) {
                     Text(
-                        stringResource(R.string.soundtracks_total_length).uppercase(), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp,
+                        stringResource(R.string.soundtracks_total_length), fontSize = 11.sp, fontWeight = FontWeight.Bold,
                         color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp),
                     )
                     Text(

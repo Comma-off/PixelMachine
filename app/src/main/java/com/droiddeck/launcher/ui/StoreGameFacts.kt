@@ -117,7 +117,7 @@ private fun HeroStat(label: String, link: String?, value: @Composable () -> Unit
             Box(contentAlignment = Alignment.Center, modifier = Modifier.height(BadgeHeight)) { value() }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 val tint = Color.White.copy(alpha = if (hot) 1f else 0.78f)
-                Text(label.uppercase(), fontSize = 10.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = tint, maxLines = 1)
+                Text(label, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = tint, maxLines = 1)
                 if (link != null) Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, tint = tint, modifier = Modifier.size(10.dp))
             }
         }
@@ -209,7 +209,7 @@ private fun CapsuleStat(label: String, link: String?, showLabel: Boolean = true,
         value()
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             val tint = colors.onSurfaceVariant.copy(alpha = if (hot) 1f else 0.85f)
-            if (showLabel) Text(label.uppercase(), fontSize = 10.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = tint, maxLines = 1)
+            if (showLabel) Text(label, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = tint, maxLines = 1)
             if (link != null) Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = if (showLabel) null else label, tint = tint, modifier = Modifier.size(10.dp))
         }
     }
@@ -331,7 +331,7 @@ private fun PreviewHero(title: String, scores: GameScores) {
     Box(Modifier.fillMaxWidth().height(180.dp).clip(Shape16).background(artBrush(hueOf(title)))) {
         Box(Modifier.matchParentSize().background(Brush.horizontalGradient(0.45f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.6f))))
         Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 22.dp, vertical = 18.dp)) {
-            Text(stringResource(R.string.stores_eyebrow_library).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp, color = LocalPalette.current.signal)
+            Text(stringResource(R.string.stores_eyebrow_library), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = LocalPalette.current.signal)
             Text(title, fontSize = 30.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onBackground)
         }
         HeroScores(scores, Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 18.dp))

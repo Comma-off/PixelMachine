@@ -525,7 +525,7 @@ internal fun AddonRow(addon: WowAddonCatalog.Addon, status: AddonStatus, progres
     val pal = LocalPalette.current
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
-        modifier = Modifier.fillMaxWidth().clip(Shape12).background(colors.surface.copy(alpha = 0.6f)).border(1.dp, pal.line, Shape12)
+        modifier = Modifier.fillMaxWidth().clip(Shape12).background(colors.surface.copy(alpha = 0.6f))
             .padding(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
     ) {
         Box(Modifier.size(44.dp).clip(Shape12).background(artBrush(hueOf(addon.name)))) {

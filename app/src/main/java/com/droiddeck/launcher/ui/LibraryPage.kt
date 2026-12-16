@@ -270,7 +270,7 @@ private fun NotInstalledRow(count: Int, expanded: Boolean, keys: Modifier, onFoc
     ) {
         Text(
             stringResource(R.string.stores_section_not_installed).uppercase() + "  ·  " + count,
-            fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = if (hot) colors.onBackground else colors.onSurfaceVariant, maxLines = 1,
+            fontSize = 12.sp, fontWeight = FontWeight.Bold, color = if (hot) colors.onBackground else colors.onSurfaceVariant, maxLines = 1,
         )
         Box(Modifier.weight(1f).height(1.dp).background(pal.line))
         val hop = remember { androidx.compose.animation.core.Animatable(0f) }

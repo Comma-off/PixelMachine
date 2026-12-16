@@ -197,7 +197,7 @@ private val TEST_TINT = Color(0xFF9B6CFF)
 @Composable
 private fun SectionLabel(text: String, top: androidx.compose.ui.unit.Dp = 4.dp) {
     Text(
-        text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp,
+        text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 2.dp, top = top, bottom = 10.dp),
     )
 }
@@ -257,12 +257,12 @@ private fun InstalledCard(s: FrontEndState, u: UpdatesState, me: AppUpdates.Inst
     val details = buildDetails(me, s.buildLabel)
     Row(
         verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.fillMaxWidth().clip(Shape16).background(colors.surface).border(1.dp, pal.line, Shape16).padding(start = 18.dp, end = 12.dp, top = 14.dp, bottom = 16.dp),
+        modifier = Modifier.fillMaxWidth().clip(Shape16).background(colors.surface).padding(start = 18.dp, end = 12.dp, top = 14.dp, bottom = 16.dp),
     ) {
         Column(Modifier.weight(1f).padding(top = 2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (kind != null) Text(
-                    kind.uppercase(), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp, color = tint, maxLines = 1,
+                    kind, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = tint, maxLines = 1,
                     modifier = Modifier.clip(CircleShape).background(tint.copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 3.dp),
                 )
                 Text(title, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -343,7 +343,7 @@ private fun StatusPanel(s: FrontEndState, u: UpdatesState, ua: UpdatesActions, m
     }
     Column(
         modifier = if (embedded) Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 14.dp)
-        else Modifier.fillMaxWidth().clip(Shape16).background(colors.surface).border(1.dp, pal.line, Shape16).padding(18.dp),
+        else Modifier.fillMaxWidth().clip(Shape16).background(colors.surface).padding(18.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             Box(Modifier.size(7.dp).clip(CircleShape).background(look.tint))
@@ -483,7 +483,7 @@ private fun ChannelPicker(u: UpdatesState, ua: UpdatesActions, status: @Composab
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier.fillMaxWidth().clip(CircleShape).background(colors.surface).border(1.dp, pal.line, CircleShape)
+            modifier = Modifier.fillMaxWidth().clip(CircleShape).background(colors.surface)
                 .padding(4.dp).selectableGroup(),
         ) {
             ChannelSegment(Icons.Outlined.Verified, stringResource(R.string.upd_stable), null, shown == Channel.STABLE) {

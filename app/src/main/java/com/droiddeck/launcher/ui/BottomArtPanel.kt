@@ -114,7 +114,7 @@ private fun ArtScene(game: IdleGame, playing: Boolean) {
             Text(
                 stringResource(if (playing) R.string.bottom_art_playing else if (game.highlighted) R.string.bottom_idle_selected
                     else R.string.bottom_idle_recent).uppercase(),
-                fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.4.sp, color = Color.White.copy(alpha = 0.7f),
+                fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White.copy(alpha = 0.7f),
             )
             if (game.logo != null) AsyncImage(
                 model = game.logo, contentDescription = game.name, contentScale = ContentScale.Fit, alignment = Alignment.BottomStart,

@@ -436,11 +436,11 @@ private fun rememberOnline(): Boolean {
 
 @Composable
 private fun Section(title: String) =
-    Text(title.uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(title, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
 @Composable
 private fun Panel(content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) =
-    Column(Modifier.fillMaxWidth().clip(Shape14).background(MaterialTheme.colorScheme.surface).border(1.dp, LocalPalette.current.line, Shape14), content = content)
+    Column(Modifier.fillMaxWidth().clip(Shape14).background(MaterialTheme.colorScheme.surface), content = content)
 
 @Composable
 private fun Divider() =

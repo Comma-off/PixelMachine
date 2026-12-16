@@ -209,7 +209,7 @@ private data class EnvironmentVariableEdit(val scope: String, val profileName: S
 
 @Composable
 private fun Panel(content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) =
-    Column(Modifier.fillMaxWidth().clip(Shape14).background(MaterialTheme.colorScheme.surface).border(1.dp, LocalPalette.current.line, Shape14), content = content)
+    Column(Modifier.fillMaxWidth().clip(Shape14).background(MaterialTheme.colorScheme.surface), content = content)
 
 @Composable
 private fun VariableRow(

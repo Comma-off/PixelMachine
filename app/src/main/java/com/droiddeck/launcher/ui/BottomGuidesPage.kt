@@ -337,7 +337,7 @@ private fun GuideReaderPanel(
             image?.let { img -> SecondaryButton(stringResource(R.string.bottom_guides_pin), compact = true, modifier = Modifier.testTag("bottom-guides-pin")) { onPin(img); image = null } }
             if (!local) SecondaryButton(stringResource(R.string.game_env_save), compact = true, modifier = Modifier.testTag("bottom-guides-save")) { view?.let(onSave) }
         }
-        Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = 6.dp).clip(RoundedCornerShape(20.dp)).border(1.dp, pal.line, RoundedCornerShape(20.dp))) {
+        Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = 6.dp).clip(RoundedCornerShape(20.dp))) {
             GuideReader(url, scroll, onPlace, onStopped, onView = { view = it }, onImage = { image = it })
         }
     }
@@ -480,7 +480,7 @@ private fun MapViewer(file: File, onBack: () -> Unit, onDelete: () -> Unit) {
         }
         Box(
             Modifier.weight(1f).fillMaxWidth().padding(bottom = 6.dp).clip(RoundedCornerShape(20.dp)).background(Color.Black)
-                .border(1.dp, pal.line, RoundedCornerShape(20.dp))
+                
                 .pointerInput(file) {
                     detectTransformGestures { _, pan, zoom, _ ->
                         scale = (scale * zoom).coerceIn(1f, MAX_ZOOM)

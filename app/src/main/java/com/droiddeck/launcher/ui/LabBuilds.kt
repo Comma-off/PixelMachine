@@ -82,10 +82,10 @@ internal fun LabBuilds(sessionRunning: Boolean = false, header: (@Composable () 
     val pal = LocalPalette.current
     Column(Modifier.fillMaxWidth().padding(top = if (header == null) 18.dp else 0.dp)) {
         if (header != null) header() else Text(
-            stringResource(R.string.lab_builds).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp,
+            stringResource(R.string.lab_builds), fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
             color = colors.onSurfaceVariant, modifier = Modifier.padding(start = 2.dp, top = 2.dp, bottom = 10.dp),
         )
-        Column(Modifier.fillMaxWidth().clip(Shape14).background(colors.surface).border(1.dp, pal.line, Shape14)) {
+        Column(Modifier.fillMaxWidth().clip(Shape14).background(colors.surface)) {
             val rows = mutableListOf<@Composable () -> Unit>()
             if (current != null) rows += {
                 BuildRow(

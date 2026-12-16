@@ -104,7 +104,7 @@ internal fun DrawerSection(
     val shape = RoundedCornerShape(20.dp)
     Column(
         Modifier.fillMaxWidth().padding(top = 6.dp).clip(shape)
-            .background(colors.surface).border(1.dp, if (open) pal.line2 else pal.line, shape),
+            .background(colors.surface),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -122,7 +122,7 @@ internal fun DrawerSection(
         ) {
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(title.uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp,
+                    Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                         color = if (open) colors.onBackground else colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false))
                     if (tag != null) Text(
@@ -142,7 +142,7 @@ internal fun DrawerSection(
         AnimatedVisibility(open, enter = expandVertically(Motion.tw(200)) + fadeIn(Motion.tw(160)),
             exit = shrinkVertically(Motion.tw(160)) + fadeOut(Motion.tw(120))) {
             Column(Modifier.fillMaxWidth()) {
-                Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
+                Box(Modifier.fillMaxWidth().height(2.dp).background(pal.background))
                 // Only top-level groups fold; groups and dialogs opened from inside one draw normally.
                 CompositionLocalProvider(LocalDrawerSections provides null) { content() }
             }

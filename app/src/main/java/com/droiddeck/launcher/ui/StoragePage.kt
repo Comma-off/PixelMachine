@@ -174,7 +174,7 @@ private fun Measuring() {
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp).clip(Shape14).background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, LocalPalette.current.line, Shape14).padding(18.dp),
+            .padding(18.dp),
     ) {
         BusyShape()
         Column {
@@ -337,7 +337,7 @@ private fun OverviewContent(report: StorageSummary, sessionRunning: Boolean, wid
     val safe = report.safe
     val low = report.free < StorageState.LOW_SPACE_BYTES
     ActionStatus()
-    val summary = Modifier.fillMaxWidth().padding(top = 8.dp).clip(Shape14).background(colors.surface).border(1.dp, pal.line, Shape14)
+    val summary = Modifier.fillMaxWidth().padding(top = 8.dp).clip(Shape14).background(colors.surface)
         .padding(horizontal = 18.dp, vertical = 14.dp)
     val usage: @Composable (Modifier) -> Unit = { m -> Column(m) {
             FlowRow(verticalArrangement = Arrangement.spacedBy(4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -670,7 +670,7 @@ private fun GamesView(report: StorageReport, sessionRunning: Boolean, a: FrontEn
         SheetChips(listOf(stringResource(R.string.storage_sort_largest), stringResource(R.string.storage_sort_least_played), stringResource(R.string.storage_sort_sd)), sort, null) { sort = it }
     }
     if (sessionRunning) { Note(stringResource(R.string.storage_session_running)); Spacer(Modifier.height(8.dp)) }
-    Column(Modifier.fillMaxWidth().clip(Shape14).background(colors.surface).border(1.dp, pal.line, Shape14)) {
+    Column(Modifier.fillMaxWidth().clip(Shape14).background(colors.surface)) {
         if (games.isEmpty()) Text(stringResource(R.string.storage_no_games), fontSize = 14.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(16.dp))
         games.forEachIndexed { i, g ->
             BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -878,7 +878,7 @@ private fun ActionStatus() {
     when {
         StorageState.cleaning -> Row(
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(Shape14).background(colors.surface).border(1.dp, pal.line, Shape14).padding(12.dp),
+            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(Shape14).background(colors.surface).padding(12.dp),
         ) {
             CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(16.dp), color = pal.signal)
             Text(StorageState.progress ?: stringResource(R.string.storage_cleaning), fontSize = 13.sp, color = colors.onBackground)
@@ -899,7 +899,7 @@ private fun componentLabel(c: ComponentUsage): String {
 private fun ListCard(content: @Composable () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
-    Column(Modifier.fillMaxWidth().clip(Shape14).background(colors.surface).border(1.dp, pal.line, Shape14)) { content() }
+    Column(Modifier.fillMaxWidth().clip(Shape14).background(colors.surface)) { content() }
 }
 
 @Composable

@@ -358,7 +358,7 @@ private fun CodeBox(label: String, text: String, color: Color) {
     val pal = LocalPalette.current
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, color = pal.onSurfaceVariant,
+            Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = pal.onSurfaceVariant,
                 modifier = Modifier.weight(1f).padding(bottom = 3.dp))
             CopyButton(text, stringResource(R.string.agent_copy))
         }

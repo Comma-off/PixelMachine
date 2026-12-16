@@ -380,7 +380,11 @@ private val ExpressiveShapes = Shapes(
 )
 
 /** Behind a chosen item that is not the page's main action. */
-internal val Palette.selected: Color get() = lerp(surfaceVariant.copy(alpha = 1f), signal, 0.24f)
+internal val Palette.selected: Color get() {
+    if (background.luminance() > 0.5f) return lerp(surfaceVariant.copy(alpha = 1f), signal, 0.2f)
+    val hsv = ThemeColors.toHsv(signal.toArgb())
+    return Color(ThemeColors.fromHsv(hsv.h, hsv.s * 0.95f, 0.38f))
+}
 
 private fun Palette.scheme() = darkColorScheme(
     primary = primary, onPrimary = onPrimary,

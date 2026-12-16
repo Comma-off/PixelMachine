@@ -140,7 +140,7 @@ private fun AchievementGroupLabel(label: String) {
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 2.dp)) {
-        Text(label.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp, color = colors.onSurfaceVariant)
+        Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant)
         Box(Modifier.weight(1f).height(1.dp).background(pal.line))
     }
 }
@@ -213,10 +213,10 @@ internal fun StoreAchievementsCardContent(label: String, state: AchievementsStat
     val shape = RoundedCornerShape(24.dp)
     Column(
         verticalArrangement = Arrangement.spacedBy(10.dp),
-        modifier = modifier.clip(shape).background(colors.surface).border(1.dp, pal.line, shape).padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier = modifier.clip(shape).background(colors.surface).padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.achievements_title).uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp, color = colors.onSurfaceVariant, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.achievements_title), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, modifier = Modifier.weight(1f))
             if (!list.isNullOrEmpty()) {
                 if (state.all) Trophy(16.dp, Modifier.padding(end = 6.dp))
                 Text(

@@ -1183,8 +1183,8 @@ fun PinRequestPrompt(label: String, appLabel: String, icon: Bitmap?, wide: Boole
                     .padding(18.dp),
             ) {
                 Text(
-                    stringResource(R.string.apps_pin_title).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 1.5.sp, color = colors.onSurfaceVariant,
+                    stringResource(R.string.apps_pin_title), fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                    color = colors.onSurfaceVariant,
                 )
                 if (wide && icon != null) Box(
                     contentAlignment = Alignment.Center,

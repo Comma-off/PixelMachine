@@ -228,7 +228,7 @@ private fun DeviceInfoSection(section: DeviceInfo.Section) {
             .glideBorder(hot, Shape12, pal.signal)
             .focusable(interactionSource = src).padding(horizontal = 8.dp, vertical = 6.dp),
     ) {
-        Text(section.title.uppercase(), fontSize = 11.5.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = colors.onSurfaceVariant)
+        Text(section.title, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
         for ((label, value) in section.rows) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(label, fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.width(150.dp))
@@ -566,7 +566,7 @@ internal fun ModeChoices(
     val inner = RoundedCornerShape(11.dp)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(
-            Modifier.fillMaxWidth().clip(outer).background(colors.surface).border(1.dp, pal.line, outer)
+            Modifier.fillMaxWidth().clip(outer).background(colors.surface)
                 .selectableGroup().padding(3.dp),
         ) {
             modes.forEachIndexed { i, (id, title, _) ->
@@ -601,7 +601,7 @@ internal fun ModeChoices(
 
 @Composable
 internal fun PanelHeading(text: String) {
-    Text(text.uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable

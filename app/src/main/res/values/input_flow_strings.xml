@@ -8,7 +8,7 @@
     <string name="flow_all_settings">All controller settings</string>
     <string name="flow_touch_controls">Touch controls</string>
     <string name="flow_touch_type">Type</string>
-    <string name="flow_touch_droiddeck" translatable="false">DroidDeck</string>
+    <string name="flow_touch_droiddeck" translatable="false">PixelMachine</string>
     <string name="flow_show">Show</string>
     <string name="flow_buttons_hint">Tap a button on the drawing, or press it on your controller. On-screen buttons are set in On-screen layout.</string>
     <string name="flow_press">Press a button</string>

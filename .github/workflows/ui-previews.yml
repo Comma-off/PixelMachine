@@ -40,7 +40,7 @@ jobs:
           if [ -n "$EXTRA" ]; then filters+=(--tests "$EXTRA"); fi
           for attempt in 1 2 3 4; do
             status=0
-            ./gradlew -PskipRust=true -PunitTestsOnly=true -PndkVersion="$NDK_VERSION" :app:testDebugUnitTest "${filters[@]}" --console=plain 2>&1 | tee build.log || status=$?
+            ./gradlew -PskipRust=true -PunitTestsOnly=true -ProbolectricMavenMirror=https://maven-central.storage-download.googleapis.com/maven2 -PndkVersion="$NDK_VERSION" :app:testDebugUnitTest "${filters[@]}" --console=plain 2>&1 | tee build.log || status=$?
             # Maven Central turns busy shared runners away; only that is worth another try.
             if [ "$status" = 0 ] || ! grep -q 'status code 429' build.log; then exit "$status"; fi
             sleep $((attempt * 45))

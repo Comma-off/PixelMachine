@@ -224,7 +224,7 @@ internal fun BarButton(
             .controllerConfirm(onClick = onConfirm ?: onClick),
     ) {
         when {
-            label != null -> Text(label, fontSize = 13.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp, color = tint,
+            label != null -> Text(label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = tint,
                 maxLines = 1, modifier = Modifier.padding(horizontal = 14.dp))
             icon != null -> Icon(painterResource(icon), contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
             vector != null -> Icon(vector, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))

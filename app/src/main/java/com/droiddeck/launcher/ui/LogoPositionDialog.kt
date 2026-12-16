@@ -87,7 +87,7 @@ internal fun logoPositionSummary(value: LogoPosition.Value?): String =
 @Composable
 private fun LogoPreview(hero: File?, logo: File?, value: LogoPosition.Value) {
     val shape = RoundedCornerShape(16.dp)
-    BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(HERO_RATIO).clip(shape).background(Color(0xFF0E1218)).border(1.dp, LocalPalette.current.line, shape)) {
+    BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(HERO_RATIO).clip(shape).background(Color(0xFF0E1218))) {
         if (hero != null) AsyncImage(model = hero, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         if (logo != null) {
             val edge = maxWidth * EDGE

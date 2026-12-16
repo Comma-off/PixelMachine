@@ -19,7 +19,7 @@ def rebrand(text):
 def main():
     check = "--check" in sys.argv[1:]
     stale = []
-    for path in sorted((ROOT / "app/src/main/res").glob("values*/strings.xml")):
+    for path in sorted([*(ROOT / "app/src/main/res").glob("values*/*.xml"), *(ROOT / "shortcuts/src/main/res").glob("values*/*.xml")]):
         before = path.read_text(encoding="utf-8")
         after = rebrand(before)
         if after != before:

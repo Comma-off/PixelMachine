@@ -81,7 +81,7 @@ internal fun PageTabs(
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = modifier) {
         if (!fill) BumperKey("LB", stringResource(R.string.widgets_prev_tab)) { onPick(step(selected, -1)) }
         Row(
-            Modifier.then(if (fill) Modifier.weight(1f) else Modifier).clip(shape).background(colors.surface).border(1.dp, pal.line, shape)
+            Modifier.then(if (fill) Modifier.weight(1f) else Modifier).clip(shape).background(colors.surface)
                 .selectableGroup().padding(3.dp),
         ) {
             for ((i, t) in tabs.withIndex()) {
@@ -114,7 +114,7 @@ internal fun PageTabs(
 @Composable
 internal fun TagPill(text: String, color: Color) {
     Text(
-        text.uppercase(), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp, color = color, maxLines = 1,
+        text, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = color, maxLines = 1,
         modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(color.copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 3.dp),
     )
 }
@@ -132,7 +132,7 @@ internal fun ModePill(mode: String?) {
 internal fun SectionLabel(text: String, modifier: Modifier = Modifier, trailing: String? = null) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 6.dp)) {
         Text(
-            text.uppercase(), fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp,
+            text, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, modifier = Modifier.weight(1f),
         )
         if (trailing != null) Text(trailing, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)

@@ -82,7 +82,8 @@ interface AgentHarness {
         const val DONT_ASK = "dontask"
         const val FULL = "full"
 
-        val all: List<AgentHarness> = listOf(ClaudeCode, Codex, OpenCode)
+        // Lazy: the harnesses extend this class, so building the list while it loads can catch one of them still null.
+        val all: List<AgentHarness> by lazy { listOf(ClaudeCode, Codex, OpenCode) }
         fun byId(id: String?): AgentHarness = all.firstOrNull { it.id == id } ?: ClaudeCode
     }
 }

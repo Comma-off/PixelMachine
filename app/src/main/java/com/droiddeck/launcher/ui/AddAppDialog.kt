@@ -273,7 +273,7 @@ internal fun EditAppDialog(app: UserApps.App, onDismiss: () -> Unit, onSave: (St
                 )
                 app.repo?.let { repo -> IconSuggestions(repo, icon) { icon = it } }
                 if (fexChoice) {
-                    Text(stringResource(R.string.app_fex_title).uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.app_fex_title), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     SegmentedTabs(
                         listOf(
                             LinuxFex.AUTO to stringResource(R.string.app_fex_auto),
@@ -423,9 +423,9 @@ private fun Panel(title: String, content: @Composable ColumnScope.() -> Unit) {
     Column(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier.fillMaxWidth().fillMaxHeight().clip(Shape14)
-            .background(colors.surface.copy(alpha = 0.6f)).border(1.dp, LocalPalette.current.line, Shape14).padding(14.dp),
+            .background(colors.surface.copy(alpha = 0.6f)).padding(14.dp),
     ) {
-        Text(title.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp, color = colors.onSurfaceVariant)
+        Text(title, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant)
         content()
     }
 }

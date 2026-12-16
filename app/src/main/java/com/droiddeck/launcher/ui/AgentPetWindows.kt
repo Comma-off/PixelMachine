@@ -558,7 +558,7 @@ internal fun PetChat(
                     scaleY = s
                     alpha = fade.value
                 }
-                .clip(Shape16).background(colors.background).border(1.dp, pal.line, Shape16)
+                .clip(Shape16).background(colors.background)
                 // Never disabled: a disabled clickable leaves the focus tree, and the one it puts back on reopening
                 // sits unfocused above the still-focused editor, where key events then find no focus target.
                 .clickable(remember { MutableInteractionSource() }, null) {}

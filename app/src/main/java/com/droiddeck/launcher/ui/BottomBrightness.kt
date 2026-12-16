@@ -57,7 +57,7 @@ internal fun BrightnessDrop(percent: Int, onChange: (Int) -> Unit, onScreenOff: 
             .padding(top = BAR_HEIGHT, start = 12.dp, end = 12.dp),
     ) {
         Row(
-            Modifier.fillMaxWidth().testTag("bottom-brightness").clip(shape).background(colors.surface).border(1.dp, pal.line, shape)
+            Modifier.fillMaxWidth().testTag("bottom-brightness").clip(shape).background(colors.surface)
                 .clickable(remember { MutableInteractionSource() }, indication = null) {}
                 .padding(horizontal = 12.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,

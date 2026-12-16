@@ -824,7 +824,7 @@ fun ComponentsPage(
 
     val cardHeading: @Composable (String, (@Composable () -> Unit)?) -> Unit = { text, trailing ->
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
-            Text(text.uppercase(), fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp, color = colors.onSurfaceVariant, maxLines = 1, modifier = Modifier.weight(1f))
+            Text(text, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, maxLines = 1, modifier = Modifier.weight(1f))
             trailing?.invoke()
         }
     }
@@ -1250,7 +1250,7 @@ private fun InUseBar(queued: Boolean, sentence: String, note: String, onCancel: 
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(20.dp)).background(colors.surface)
-            .border(1.dp, pal.line, RoundedCornerShape(20.dp)).padding(horizontal = 14.dp, vertical = 8.dp),
+            .padding(horizontal = 14.dp, vertical = 8.dp),
     ) {
         Box(Modifier.size(8.dp).background(if (queued) QUEUED else pal.good, CircleShape))
         Text(sentence, fontSize = 14.sp, color = colors.onBackground, maxLines = maxLines, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
@@ -1265,10 +1265,10 @@ private fun RowGroup(title: String, content: @Composable ColumnScope.() -> Unit)
     val pal = LocalPalette.current
     Column(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
-            Text(title.uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp, color = colors.onSurfaceVariant, maxLines = 1)
+            Text(title, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurfaceVariant, maxLines = 1)
             Box(Modifier.weight(1f).height(1.dp).background(pal.line))
         }
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(colors.surface).border(1.dp, pal.line, RoundedCornerShape(20.dp)), content = content)
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(colors.surface), content = content)
     }
 }
 

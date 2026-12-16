@@ -278,7 +278,7 @@ private fun ShareFolderDialog(folder: File, devices: List<SyncDevice>, onDismiss
             devices.forEach { d ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth().clip(Shape12).border(1.dp, pal.line, Shape12).background(colors.background).padding(end = 12.dp),
+                    modifier = Modifier.fillMaxWidth().clip(Shape12).background(colors.background).padding(end = 12.dp),
                 ) {
                     Checkbox(d.id in chosen, { if (it) chosen.add(d.id) else chosen.remove(d.id) })
                     Text(d.name, fontSize = 14.sp, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -399,7 +399,7 @@ private fun TurnOffDialog(onDismiss: () -> Unit, onTurnOff: (Boolean) -> Unit) {
         Text(stringResource(R.string.sync_off_body), fontSize = 13.5.sp, color = colors.onSurfaceVariant)
         Row(
             verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth().clip(Shape12).border(1.dp, pal.line, Shape12).background(colors.background).padding(end = 12.dp, top = 2.dp, bottom = 8.dp),
+            modifier = Modifier.fillMaxWidth().clip(Shape12).background(colors.background).padding(end = 12.dp, top = 2.dp, bottom = 8.dp),
         ) {
             Checkbox(forget, { forget = it })
             Column(Modifier.padding(top = 12.dp)) {

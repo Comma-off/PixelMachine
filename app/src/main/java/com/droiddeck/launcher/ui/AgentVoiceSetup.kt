@@ -123,7 +123,7 @@ internal fun AgentVoiceSetup(onReady: () -> Unit, onClose: () -> Unit) {
         if (granted) checks++ else openAppInfo(context, context.packageName)
     } else null
     Column(
-        Modifier.fillMaxWidth().padding(top = 8.dp).clip(Shape14).background(colors.surface).border(1.dp, pal.line, Shape14).testTag("agent-voice-setup"),
+        Modifier.fillMaxWidth().padding(top = 8.dp).clip(Shape14).background(colors.surface).testTag("agent-voice-setup"),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 14.dp, end = 6.dp, top = 6.dp)) {
             Text(

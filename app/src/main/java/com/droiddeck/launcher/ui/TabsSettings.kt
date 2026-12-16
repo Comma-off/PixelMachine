@@ -225,7 +225,7 @@ internal fun MoreLine(height: androidx.compose.ui.unit.Dp = TAB_ROW) {
             Icon(railLabelIcon(NavTabs.MORE).second, null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
             Text(
                 stringResource(R.string.rail_more).uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                letterSpacing = 1.5.sp, color = colors.onSurfaceVariant,
+                color = colors.onSurfaceVariant,
             )
             Box(Modifier.weight(1f).height(1.dp).background(pal.line2))
         }
