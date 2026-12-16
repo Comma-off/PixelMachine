@@ -23,13 +23,13 @@ def main():
     glyphs[cmap[ord("M")]].draw(bounds)
     scale = CAP / bounds.bounds[3]
     pen = SVGPathPen(glyphs, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
-    x = 200 + 22.0
+    x = 200 + 34.0
     top = CAP
     for char in "ixelMachine":
         name = cmap[ord(char)]
         box = BoundsPen(glyphs)
         glyphs[name].draw(box)
-        if x == 222.0:
+        if x == 234.0:
             x -= box.bounds[0] * scale
         glyphs[name].draw(TransformPen(pen, (scale, 0, 0, -scale, x, CAP)))
         top = min(top, CAP - box.bounds[3] * scale)
