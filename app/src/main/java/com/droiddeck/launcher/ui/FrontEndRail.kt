@@ -1,5 +1,7 @@
 package com.droiddeck.launcher.ui
 
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.platform.testTag
@@ -112,29 +114,101 @@ internal fun BottomBar(
 ) {
     val shown = Hops.railPreview ?: selected
     val keys = navigationKeys(s)
-    val bounds = remember { androidx.compose.runtime.mutableStateMapOf<String, androidx.compose.ui.geometry.Rect>() }
-    val tint = androidx.compose.runtime.rememberUpdatedState(LocalPalette.current.selected)
-    val content = remember { arrayOfNulls<LayoutCoordinates>(1) }
     val barContext = LocalContext.current
     remember { RailLabels.load(barContext) }
-    val iconOnly = !RailLabels.shown
+    val needsAttention = setupNeedsAttention(s)
+    val downloadsAt = if ("downloads" in NavTabs.more(s)) NavTabs.MORE else "downloads"
     Row(
-        modifier.fillMaxWidth().background(if (LocalFrost.current != null) Color.Transparent else MaterialTheme.colorScheme.background).padding(horizontal = 12.dp, vertical = 8.dp),
+        modifier.fillMaxWidth().background(if (LocalFrost.current != null) Color.Transparent else MaterialTheme.colorScheme.background)
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        BoxWithConstraints(Modifier.weight(1f).clip(RoundedCornerShape(32.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(horizontal = 6.dp)) {
-            val itemWidth = (maxWidth / keys.size).coerceAtLeast(56.dp)
-            Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).onPlaced { content[0] = it }) {
-                if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Horizontal, fill = 1f, always = true)
-                Row(Modifier.selectableGroup().padding(vertical = 4.dp), horizontalArrangement = Arrangement.Center) {
-                    NavigationItems(s, shown, compact = true, iconOnly = iconOnly, height = 56.dp, width = itemWidth,
-                        place = { key -> Modifier.onGloballyPositioned { item -> Hops.railBounds[key] = item.boundsInRoot() } },
-                        indicator = { key -> Modifier.onGloballyPositioned { item -> content[0]?.let { bounds[key] = it.localBoundingBoxOf(item) } } },
-                        onSelect = onSelect, onFocusSelect = onFocusSelect)
+        BoxWithConstraints(Modifier.weight(1f).clip(RoundedCornerShape(40.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
+            val room = maxWidth
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()).widthIn(min = room).selectableGroup().padding(8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
+            ) {
+                for (key in keys) key(key) {
+                    val (label, base) = railLabelIcon(key)
+                    BarItem(
+                        stringResource(label), if (key == NavTabs.MORE && MoreTabs.inside) Icons.AutoMirrored.Outlined.ArrowBack else base, key,
+                        current = shown == key, named = RailLabels.shown, badge = railBadge(s, key, needsAttention), count = railCount(s, key),
+                        modifier = Modifier.onGloballyPositioned {
+                            Hops.railBounds[key] = it.boundsInRoot()
+                            if (key == downloadsAt) StoresMotion.downloadsChip = it.boundsInRoot()
+                        },
+                        onFocus = { onFocusSelect(key) },
+                    ) { onSelect(key) }
                 }
             }
         }
         if (s.running != null) ResumeRailItem(s.running, compact = true, iconOnly = true, onResume = a.onResume)
+    }
+}
+
+/** A destination of the bottom bar: an icon, which grows into a filled pill with its name while it is the current one. */
+@Composable
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+private fun BarItem(
+    label: String, icon: ImageVector, key: String, current: Boolean, named: Boolean, badge: Boolean, count: Int,
+    modifier: Modifier, onFocus: () -> Unit, onClick: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val pal = LocalPalette.current
+    val frontFocus = LocalFrontFocus.current
+    val src = remember { MutableInteractionSource() }
+    val focused by src.collectIsFocusedAsState()
+    val hovered by src.collectIsHoveredAsState()
+    val pressed by src.collectIsPressedAsState()
+    if (frontFocus != null) LaunchedEffect(focused) {
+        if (focused) {
+            frontFocus.focusedRail = key
+            onFocus()
+        } else if (frontFocus.focusedRail == key) frontFocus.focusedRail = null
+    }
+    val ink by animateColorAsState(if (current) pal.onSignal else if (focused || hovered) colors.onBackground else colors.onSurfaceVariant, Motion.tw(220), label = "barInk")
+    val fill by animateColorAsState(
+        if (current) pal.signal else if (focused || hovered || pressed) colors.onBackground.copy(alpha = 0.10f) else Color.Transparent, Motion.tw(220), label = "barFill",
+    )
+    val corner by animateFloatAsState(if (pressed) 18f else 32f, Motion.sp(0.6f, 800f), label = "barCorner")
+    val shape = RoundedCornerShape(corner.coerceAtLeast(0f).dp)
+    val reveal = remember { BringIntoViewRequester() }
+    LaunchedEffect(current) { if (current) reveal.bringIntoView() }
+    Row(
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
+        modifier = Modifier
+            .then(if (frontFocus != null) Modifier.focusRequester(frontFocus.railFor(key)) else Modifier)
+            .testTag("rail-$key").then(modifier)
+            .landingPop(Hops.railLanded[key] ?: 0)
+            .bringIntoViewRequester(reveal)
+            .height(64.dp).widthIn(min = 56.dp).clip(shape).background(fill)
+            .glideBorder(focused, shape, if (current) colors.onBackground else pal.signal)
+            .hoverable(src)
+            .selectable(selected = current, interactionSource = src, indication = LocalIndication.current, role = Role.Tab, onClick = onClick)
+            .then(if (current && named) Modifier else Modifier.semantics { contentDescription = label })
+            .padding(horizontal = if (current && named) 20.dp else 14.dp),
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            androidx.compose.animation.Crossfade(icon, animationSpec = Motion.tw(220), label = "barIcon") { Icon(it, contentDescription = null, tint = ink, modifier = Modifier.size(28.dp)) }
+            if (badge) Box(Modifier.align(Alignment.TopEnd).size(9.dp).clip(CircleShape).background(pal.warning))
+            if (count > 0) Text(
+                if (count > 9) "9+" else count.toString(),
+                fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold, color = if (current) pal.signal else pal.onSignal, maxLines = 1,
+                modifier = Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-6).dp)
+                    .landingPop().clip(CircleShape).background(if (current) pal.onSignal else pal.signal).padding(horizontal = 5.dp, vertical = 1.dp),
+            )
+        }
+        AnimatedVisibility(
+            current && named,
+            enter = androidx.compose.animation.expandHorizontally(Motion.sp(0.75f, 500f)) + fadeIn(Motion.tw(200, 60)),
+            exit = androidx.compose.animation.shrinkHorizontally(Motion.tw(180)) + fadeOut(Motion.tw(90)),
+        ) {
+            Text(
+                label, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(start = 10.dp).widthIn(max = 140.dp),
+            )
+        }
     }
 }
 
