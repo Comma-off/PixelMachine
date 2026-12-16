@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-NAME = re.compile(r"(?<![/A-Za-z])(?<!Proton )DroidDeck(?!-(?:Proton|Bionic|Companion|Components|CI)|\sProton)")
+NAME = re.compile(r"(?<![/A-Za-z])(?<!Proton )(?<!=")DroidDeck(?!-(?:Proton|Bionic|Companion|Components|CI)|\sProton)")
 
 
 def rebrand(text):
