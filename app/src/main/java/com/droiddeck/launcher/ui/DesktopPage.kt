@@ -126,7 +126,7 @@ internal fun DesktopPage(s: FrontEndState, a: FrontEndActions, modifier: Modifie
     LaunchedEffect(options) { if (options) a.onDesktopSettings() }
     Box(modifier) {
         StartPage(Modifier) { wide ->
-            HeroCard(Modifier.fillMaxWidth().height(if (wide) (maxHeight * 0.5f).coerceIn(210.dp, 320.dp) else (maxHeight * 0.44f).coerceIn(320.dp, 420.dp)), art = {
+            HeroCard(Modifier.fillMaxWidth().height(if (wide) (maxHeight * 0.5f).coerceIn(210.dp, 320.dp) else (maxHeight * 0.5f).coerceIn(400.dp, 470.dp)), art = {
                 ShapeArt(apps.mapNotNull { it.icon }.take(3), listOf(Icons.Outlined.DesktopWindows, Icons.Outlined.Apps, Icons.Outlined.Terminal))
             }) {
                 Text(

@@ -1,5 +1,7 @@
 package com.droiddeck.launcher.ui
 
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import android.widget.Toast
@@ -304,7 +306,7 @@ internal fun GameDetail(
                     }
                     Column {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                            CompositionLocalProvider(LocalPillButtons provides true, LocalGradientOutline provides true) {
+                            CompositionLocalProvider(LocalPillButtons provides false) {
                                 GameActions(store, id, game, item, installed, s, a, Modifier.focusRequester(lead), compactMenu = stacked, inStore = inStore, part = ActionPart.LEAD)
                             }
                             ShaderPrepProgress(game, Modifier.weight(1f))
@@ -435,108 +437,40 @@ internal fun GameTabBar(
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
     val scroll = rememberScrollState()
-    val spans = remember(tabs.size) { androidx.compose.runtime.mutableStateListOf<IntRange?>(*arrayOfNulls<IntRange>(tabs.size)) }
-    var tabHeight by remember { mutableStateOf(0) }
-    var viewport by remember { mutableStateOf(0) }
-    LaunchedEffect(selected, viewport) {
-        val span = spans.getOrNull(selected) ?: return@LaunchedEffect
-        if (viewport > 0) scroll.animateScrollTo((span.first + span.last) / 2 - viewport / 2)
-    }
-    Row(modifier.fillMaxWidth().glass(CircleShape).padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (bumpers) TabBarBumper("LB", stringResource(R.string.widgets_prev_tab), leading = true) { onSelect((selected + tabs.size - 1) % tabs.size) }
-        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f).clip(if (bumpers) RoundedCornerShape(BumperFlat) else CircleShape).onSizeChanged { viewport = it.width }) {
-            val share = maxWidth / tabs.size.coerceAtLeast(1)
-            Box(Modifier.horizontalScroll(scroll)) {
-                spans.getOrNull(selected)?.takeIf { tabHeight > 0 }?.let { span ->
-                    TabHighlight(span, tabHeight, flatStart = bumpers && selected == 0, flatEnd = bumpers && selected == tabs.lastIndex)
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    tabs.forEachIndexed { i, label ->
-                        val on = i == selected
-                        val src = remember { MutableInteractionSource() }
-                        val hot = rememberHot(src)
-                        val pick = { onSelect(i) }
-                        val shape = tabShape(flatStart = bumpers && i == 0, flatEnd = bumpers && i == tabs.lastIndex)
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.widthIn(min = share)
-                                .onGloballyPositioned { c -> val x = c.positionInParent().x.toInt(); val r = x..(x + c.size.width); if (spans[i] != r) spans[i] = r; tabHeight = c.size.height }
-                                .testTag("tab-$i")
-                                .then(focusRequesters?.getOrNull(i)?.let { Modifier.focusRequester(it) } ?: Modifier)
-                                .clip(shape)
-                                .background(if (hot && !on) pal.signal.copy(alpha = 0.14f) else Color.Transparent)
-                                .glideBorder(hot, shape, pal.signal)
-                                .hoverable(src).selectable(selected = on, interactionSource = src, indication = null, role = Role.Tab, onClick = pick)
-                                .controllerConfirm(onClick = pick)
-                                .padding(horizontal = 12.dp, vertical = if (compact) 8.dp else 10.dp),
-                        ) {
-                            Text(
-                                label, fontSize = if (compact) 14.sp else 14.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                                color = if (on || hot) colors.onBackground else colors.onSurfaceVariant,
-                            )
-                        }
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (bumpers) BumperKey("LB", stringResource(R.string.widgets_prev_tab)) { onSelect((selected + tabs.size - 1) % tabs.size) }
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f).clip(RoundedCornerShape(24.dp))) {
+            val share = (maxWidth - ConnectedGap * (tabs.size - 1)) / tabs.size.coerceAtLeast(1)
+            Row(Modifier.horizontalScroll(scroll), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ConnectedGap)) {
+                tabs.forEachIndexed { i, label ->
+                    val on = i == selected
+                    val src = remember { MutableInteractionSource() }
+                    val hot = rememberHot(src)
+                    val pick = { onSelect(i) }
+                    val shape = connectedShape(i, tabs.size, on)
+                    val reveal = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+                    LaunchedEffect(on) { if (on) reveal.bringIntoView() }
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.bringIntoViewRequester(reveal).widthIn(min = share).heightIn(min = 48.dp)
+                            .testTag("tab-$i")
+                            .then(focusRequesters?.getOrNull(i)?.let { Modifier.focusRequester(it) } ?: Modifier)
+                            .clip(shape)
+                            .background(if (on) pal.signal else if (hot) pal.selected else colors.surfaceVariant)
+                            .glideBorder(hot, shape, if (on) colors.onBackground else pal.signal)
+                            .hoverable(src).selectable(selected = on, interactionSource = src, indication = null, role = Role.Tab, onClick = pick)
+                            .controllerConfirm(onClick = pick)
+                            .padding(horizontal = if (compact) 12.dp else 16.dp),
+                    ) {
+                        Text(
+                            label, fontSize = 14.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            color = if (on) pal.onSignal else if (hot) colors.onBackground else colors.onSurfaceVariant,
+                        )
                     }
                 }
             }
         }
-        if (bumpers) TabBarBumper("RB", stringResource(R.string.widgets_next_tab), leading = false) { onSelect((selected + 1) % tabs.size) }
-    }
-}
-
-private val BumperFlat = 7.dp
-
-@Composable
-private fun TabHighlight(span: IntRange, height: Int, flatStart: Boolean, flatEnd: Boolean) {
-    val pal = LocalPalette.current
-    val density = LocalDensity.current
-    val spring = Motion.sp<Float>(0.8f, Spring.StiffnessMediumLow)
-    val x by animateFloatAsState(span.first.toFloat(), spring, label = "tabX")
-    val width by animateFloatAsState((span.last - span.first).toFloat(), spring, label = "tabWidth")
-    val start by animateFloatAsState(if (flatStart) 1f else 0f, spring, label = "tabFlatStart")
-    val end by animateFloatAsState(if (flatEnd) 1f else 0f, spring, label = "tabFlatEnd")
-    with(density) {
-        val round = (height / 2f).toDp()
-        val shape = RoundedCornerShape(
-            topStart = androidx.compose.ui.unit.lerp(round, BumperFlat, start), topEnd = androidx.compose.ui.unit.lerp(round, BumperFlat, end),
-            bottomEnd = androidx.compose.ui.unit.lerp(round, BumperFlat, end), bottomStart = androidx.compose.ui.unit.lerp(round, BumperFlat, start),
-        )
-        Box(
-            Modifier.offset { androidx.compose.ui.unit.IntOffset(x.toInt(), 0) }
-                .size(width.toDp(), height.toDp())
-                .clip(shape).background(pal.signal.copy(alpha = 0.3f)).border(1.dp, pal.signal.copy(alpha = 0.5f), shape),
-        )
-    }
-}
-
-private fun tabShape(flatStart: Boolean, flatEnd: Boolean): androidx.compose.ui.graphics.Shape {
-    if (!flatStart && !flatEnd) return CircleShape
-    val flat = androidx.compose.foundation.shape.CornerSize(BumperFlat)
-    val round = androidx.compose.foundation.shape.CornerSize(50)
-    val start = if (flatStart) flat else round
-    val end = if (flatEnd) flat else round
-    return RoundedCornerShape(topStart = start, topEnd = end, bottomEnd = end, bottomStart = start)
-}
-
-@Composable
-private fun TabBarBumper(label: String, description: String, leading: Boolean, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val pal = LocalPalette.current
-    val round = 22.dp
-    val flat = BumperFlat
-    val cap = if (leading) RoundedCornerShape(round, flat, flat, round) else RoundedCornerShape(flat, round, round, flat)
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier.padding(start = if (leading) 0.dp else 3.dp, end = if (leading) 3.dp else 0.dp)
-            .size(width = 46.dp, height = 44.dp)
-            .clip(cap).background(colors.surfaceVariant)
-            .focusProperties { canFocus = false }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = description },
-    ) {
-        Text(
-            label, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant,
-            modifier = Modifier.padding(start = if (leading) 4.dp else 0.dp, end = if (leading) 0.dp else 4.dp),
-        )
+        if (bumpers) BumperKey("RB", stringResource(R.string.widgets_next_tab)) { onSelect((selected + 1) % tabs.size) }
     }
 }
 
@@ -550,7 +484,7 @@ private fun GameTitle(title: String, logo: Any?, titleSize: TextUnit) {
     ) else Text(
         title, fontSize = titleSize, lineHeight = titleSize * 1.12f, fontWeight = FontWeight.Black,
         color = MaterialTheme.colorScheme.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis,
-        style = TextStyle(shadow = Shadow(Color.Black.copy(alpha = 0.55f), blurRadius = 24f)),
+        style = if (MaterialTheme.colorScheme.background.luminance() > 0.5f) TextStyle.Default else TextStyle(shadow = Shadow(Color.Black.copy(alpha = 0.55f), blurRadius = 24f)),
     )
 }
 
@@ -1010,7 +944,7 @@ private fun AboutTab(developer: String, publisher: String, releaseDate: String, 
                 Text(
                     part, fontSize = 14.sp, fontWeight = if (i == 0 && part == developer) FontWeight.SemiBold else FontWeight.Normal,
                     color = if (i == 0 && part == developer) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
-                    modifier = Modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.07f)).border(1.dp, Color.White.copy(alpha = 0.12f), CircleShape).padding(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant).padding(horizontal = 12.dp, vertical = 6.dp),
                 )
             }
         }

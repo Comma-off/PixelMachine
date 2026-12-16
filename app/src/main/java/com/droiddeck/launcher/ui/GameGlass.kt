@@ -252,39 +252,10 @@ private fun ArtLayer(model: Any?, sample: Any?, fadeTop: Boolean, blur: androidx
 private val ArtMin = 220.dp
 private val ArtMax = 340.dp
 
+/** The container a game page's controls sit in over the artwork; [lift] makes it a little more solid. */
 @Composable
-internal fun Modifier.glass(shape: Shape, lift: Float = 0f): Modifier {
-    val g = LocalGlass.current
-    val colors = MaterialTheme.colorScheme
-    val pal = LocalPalette.current
-    if (g == null) return clip(shape).background(colors.surface)
-    val light = g.light
-    val tint = colors.background.copy(alpha = if (light) 0.62f else 0.46f + lift)
-    val rim = if (light) Color.Black.copy(alpha = 0.1f) else Color.White.copy(alpha = 0.12f + lift)
-    val self = remember { arrayOfNulls<LayoutCoordinates>(1) }
-    var placed by remember { mutableIntStateOf(0) }
-    val last = remember { longArrayOf(Long.MIN_VALUE) }
-    return clip(shape)
-        .onGloballyPositioned { c ->
-            self[0] = c
-            val at = g.offsetOf(c) ?: return@onGloballyPositioned
-            val key = (at.x.toLong() shl 32) xor (at.y.toLong() and 0xffffffffL)
-            if (key != last[0]) { last[0] = key; placed++ }
-        }
-        .drawBehind {
-            val base = g.coords?.size
-            if (placed >= 0 && g.ready && base != null) g.offsetOf(self[0])?.let { at ->
-                val wash = Size(base.width.toFloat(), base.height.toFloat())
-                drawIntoCanvas { canvas ->
-                    canvas.saveLayer(Rect(0f, 0f, size.width, size.height), Paint())
-                    translate(-at.x, -at.y) { g.paint(this, wash); g.fadeBottom(this, wash) }
-                    canvas.restore()
-                }
-            }
-            drawRect(tint)
-        }
-        .border(1.dp, rim, shape)
-}
+internal fun Modifier.glass(shape: Shape, lift: Float = 0f): Modifier =
+    clip(shape).background(MaterialTheme.colorScheme.surface.copy(alpha = (0.9f + lift).coerceAtMost(1f)))
 
 internal class HeroLook(brightness: Float, val light: Boolean, val background: Color) {
     val pale = ((brightness - 0.28f) / 0.5f).coerceIn(0f, 1f)
