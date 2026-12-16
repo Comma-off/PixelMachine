@@ -48,7 +48,7 @@ jobs:
           set -euo pipefail
           out=$(mktemp -d)
           cp -r app/build/preview-renders "$out/renders" 2>/dev/null || true
-          grep -E '^(e|w): |FAILED|Exception|Error|What went wrong|^> |BUILD' build.log | head -400 > "$out/log.txt" || true
+          grep -E -A25 '^e: |FAILED|What went wrong|BUILD' build.log | head -900 > "$out/log.txt" || true
           echo "$REF $GITHUB_SHA" > "$out/source.txt"
           cd "$out"
           git init -q -b ui-previews
