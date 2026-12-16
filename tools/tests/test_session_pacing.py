@@ -41,6 +41,14 @@ run_gamescope() { printf 'ARG:%s\\n' "$@"; printf 'FOLLOW:%s\\n' "${GAMESCOPE_NE
                 self.assertEqual(str(refresh), args[args.index('-r') + 1])
                 self.assertIn('-e', args)
 
+    def test_the_app_can_hold_the_rate_down(self):
+        args = self.launch(120, DD_REFRESH_MAX='60')
+        self.assertEqual('60', args[args.index('-r') + 1])
+        self.assertEqual([''], self.follow, 'following the panel would undo the limit')
+        args = self.launch(60, DD_REFRESH_MAX='60')
+        self.assertEqual('60', args[args.index('-r') + 1])
+        self.assertEqual(['1'], self.follow)
+
     def test_gamescope_follows_the_panel_after_the_starting_rate(self):
         self.launch(144)
         self.assertEqual(['1'], self.follow)

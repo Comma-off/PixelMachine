@@ -1408,11 +1408,23 @@ object SessionPrefs {
 
     fun setSteamDownloadPause(context: Context, value: String) = setSteamUiChoice(context, "steamDownloadPause", value)
 
-    /** The session's environment for [steamUiLite] and [steamDownloadPause]: nothing when automatic. */
-    fun steamUiEnvironment(context: Context): List<String> = listOfNotNull(
-        steamUiLite(context).takeIf { it != STEAM_UI_AUTO }?.let { "DD_STEAM_UI_LITE=" + if (it == STEAM_UI_ON) "1" else "0" },
-        steamDownloadPause(context).takeIf { it != STEAM_UI_AUTO }?.let { "DD_STEAM_DOWNLOAD_PAUSE=" + if (it == STEAM_UI_ON) "1" else "0" },
-    )
+    /**
+     * PowerVR phones put Steam's pages together on the processor unless GPU drawing is on. The session's own automatic
+     * choice only looks for a web helper with no GPU at all, so it would leave the blur and the long animations running.
+     */
+    private fun steamPagesOnProcessor(context: Context): Boolean =
+        SystemVulkanDriver.isPowerVr() && !SystemVulkanDriver.isXclipse() &&
+            systemDriverSteamPath(context) && !steamGpuDrawingShown(context)
+
+    /** The session's environment for [steamUiLite] and [steamDownloadPause]; an automatic one is left to the session, or on where [onProcessor]. */
+    fun steamUiEnvironment(context: Context, onProcessor: Boolean = steamPagesOnProcessor(context)): List<String> {
+        fun entry(name: String, choice: String) = when (choice) {
+            STEAM_UI_ON -> "$name=1"
+            STEAM_UI_OFF -> "$name=0"
+            else -> if (onProcessor) "$name=1" else null
+        }
+        return listOfNotNull(entry("DD_STEAM_UI_LITE", steamUiLite(context)), entry("DD_STEAM_DOWNLOAD_PAUSE", steamDownloadPause(context)))
+    }
 
     fun takeMemoryKillNotice(context: Context): Boolean {
         val on = prefs(context).getBoolean("memoryKillNotice", false)

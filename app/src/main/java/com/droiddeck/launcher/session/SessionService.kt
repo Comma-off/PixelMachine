@@ -785,6 +785,7 @@ class SessionService : Service() {
         guest.add("DROIDDECK_WSI_BYPASS_CHECK_MS=100")
         guest.add("WINE_OFFSCREEN_CHECK_MS=100")
         guest.add("DD_REFRESH=" + Math.round(SessionState.refreshHz))
+        com.droiddeck.launcher.gpu.TensorSoc.current()?.refreshMax()?.let { guest.add("DD_REFRESH_MAX=$it") }
         guest.add("DD_DEVICE_NAME=" + android.os.Build.MODEL)
         com.droiddeck.launcher.gpu.SocNames.plainName().takeIf { it.isNotEmpty() }?.let { guest.add("DD_SOC_NAME=$it") }
         guest.add("DD_LOG=" + sessionLog.path)

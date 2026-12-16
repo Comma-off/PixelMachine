@@ -105,9 +105,9 @@ object GameThreadHints {
 
     internal fun supported(soc: String): Boolean = SocNames.normalizedModel(soc) in SOCS || TensorSoc.of(soc) != null
 
-    /** Fanless Pixels share one heat budget between CPU and GPU, so the boost ends a step earlier there. */
+    /** Fanless Pixels share one heat budget between CPU and GPU, so the boost ends two steps earlier there. */
     internal fun hotStatus(tensor: TensorSoc?): Int =
-        if (tensor != null) PowerManager.THERMAL_STATUS_SEVERE else PowerManager.THERMAL_STATUS_CRITICAL
+        if (tensor != null) PowerManager.THERMAL_STATUS_MODERATE else PowerManager.THERMAL_STATUS_CRITICAL
 
     internal fun holdsPace(fps: Double, refreshHz: Double): Boolean =
         fps >= 10 && refreshHz > 0 && (1..4).any { k -> abs(fps - refreshHz / k) < PACE_TOLERANCE * refreshHz / k }

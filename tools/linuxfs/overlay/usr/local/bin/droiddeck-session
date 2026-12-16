@@ -813,15 +813,20 @@ if [ -z "${DD_INSIDE:-}" ]; then
     echo "== gamescope: ${dd_refresh} Hz panel, nested refresh held at 60 Hz on Venus"
     dd_refresh=60
   fi
+  # A fanless phone spends its whole heat budget on Steam's interface at 120 Hz; the app sets the limit.
+  if [ "${DD_REFRESH_MAX:-0}" -gt 0 ] && [ "$dd_refresh" -gt "$DD_REFRESH_MAX" ]; then
+    echo "== gamescope: ${dd_refresh} Hz panel, nested refresh held at ${DD_REFRESH_MAX} Hz to limit heat"
+    dd_refresh=$DD_REFRESH_MAX dd_refresh_held=1
+  fi
   if [ "$dd_refresh" -gt 0 ]; then
     args+=(-r "$dd_refresh")
-    if [ "${DD_VENUS:-0}" = 1 ]; then
+    if [ "${DD_VENUS:-0}" = 1 ] || [ "${dd_refresh_held:-0}" = 1 ]; then
       unset GAMESCOPE_NESTED_REFRESH_FOLLOWS_HOST
     else
       export GAMESCOPE_NESTED_REFRESH_FOLLOWS_HOST=1
     fi
   fi
-  unset dd_refresh
+  unset dd_refresh dd_refresh_held
   [ "$mode" = steam ] && [ "${DD_STEAM_UI:-}" != desktop ] && args+=(-e)
   if [ "$mode" = steam ] && [ "${DD_XWAYLAND_COUNT:-2}" -gt 1 ]; then
     args+=(--xwayland-count "${DD_XWAYLAND_COUNT:-2}")

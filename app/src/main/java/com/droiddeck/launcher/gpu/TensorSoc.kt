@@ -9,6 +9,9 @@ enum class TensorSoc(val label: String, val gpu: String, val powerVr: Boolean, p
     G5("Google Tensor G5", "PowerVR DXT-48-1536", true, setOf("TENSOR G5", "LAGUNA"), "laguna"),
     G6("Google Tensor G6", "PowerVR CXTP-48-1536", true, setOf("TENSOR G6"), "");
 
+    /** The rate a session's frames are held to, above which the PowerVR Tensors heat up for nothing; null for no limit. */
+    fun refreshMax(): Int? = if (powerVr) 60 else null
+
     companion object {
         fun of(model: String, platform: String = ""): TensorSoc? {
             val name = SocNames.normalizedModel(model)

@@ -463,6 +463,11 @@ internal fun SetupPanel(
                         SteamIntegrationGroup(s.integration, s.integrationFocus, a.onIntegration, a.onIntegrationAppInfo, a.onIntegrationLocation, collapsible = true)
                     }
                     PERFORMANCE_TAB -> {
+                        if (!s.adreno && com.droiddeck.launcher.gpu.SystemVulkanDriver.isPowerVr() && !com.droiddeck.launcher.gpu.SystemVulkanDriver.isXclipse())
+                            SettingsGroup(stringResource(R.string.setup_steam_gpu_group)) {
+                                ToggleRow(host, "steam-gpu-drawing-powervr", stringResource(R.string.setup_steam_gpu_drawing), stringResource(R.string.setup_steam_gpu_drawing_powervr_hint),
+                                    s.steamGpuDrawing, enabled = !s.sessionRunning, sideBySide = true) { a.onSteamGpuDrawing() }
+                            }
                         a.performancePanel { MemoryGroup(s, a, host, onPairWirelessDebugging) }
                     }
                     CONTROLLER_TAB -> {

@@ -1118,6 +1118,8 @@
     <string name="setup_agent_commands_hint">Allow command-line control of PixelMachine sessions, input, and logs.</string>
     <string name="setup_graphics_logs">Detailed graphics logs</string>
     <string name="setup_steam_gpu_drawing">Steam interface: GPU drawing</string>
+    <string name="setup_steam_gpu_group" translatable="false">Steam interface</string>
+    <string name="setup_steam_gpu_drawing_powervr_hint" translatable="false">Draws Steam’s pages with the GPU instead of the processor: smoother and cooler where it works. Experimental on PowerVR. If Steam crashes or looks broken, turn this off. Applies when Steam starts.</string>
     <string name="setup_steam_gpu_drawing_hint">With the Xclipse driver pair, Steam draws its pages in software (GPU drawing showed broken tiles). Turn on for a faster Steam interface if it looks right on this phone.</string>
     <string name="drivers_built_on">built %1$s</string>
     <string name="drivers_pair_updated">%1$s updated to the newest build</string>

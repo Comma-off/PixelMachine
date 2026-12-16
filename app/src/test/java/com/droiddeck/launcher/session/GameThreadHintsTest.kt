@@ -22,7 +22,7 @@ class GameThreadHintsTest {
     }
 
     @Test fun `the boost ends at severe heat on Tensor and critical elsewhere`() {
-        assertEquals(PowerManager.THERMAL_STATUS_SEVERE, GameThreadHints.hotStatus(TensorSoc.G5))
+        assertEquals(PowerManager.THERMAL_STATUS_MODERATE, GameThreadHints.hotStatus(TensorSoc.G5))
         assertEquals(PowerManager.THERMAL_STATUS_CRITICAL, GameThreadHints.hotStatus(null))
     }
 
