@@ -9,6 +9,9 @@ enum class TensorSoc(val label: String, val gpu: String, val powerVr: Boolean, p
     G5("Google Tensor G5", "PowerVR DXT-48-1536", true, setOf("TENSOR G5", "LAGUNA"), "laguna"),
     G6("Google Tensor G6", "PowerVR CXTP-48-1536", true, setOf("TENSOR G6"), "");
 
+    /** Steam's interface runs well drawn by this GPU; seen on a Pixel 11 Pro. The Tensor G5 is not checked yet. */
+    val drawsSteam: Boolean get() = this == G6
+
     /** The rate a session's frames are held to, above which the PowerVR Tensors heat up for nothing; null for no limit. */
     fun refreshMax(): Int? = if (powerVr) 60 else null
 

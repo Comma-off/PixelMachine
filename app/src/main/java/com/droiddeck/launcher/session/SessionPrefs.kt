@@ -1362,8 +1362,12 @@ object SessionPrefs {
         return prefs(context).getBoolean("steamGpuCompositing", true)
     }
 
-    fun steamGpuDrawingShown(context: Context, systemDriverPath: Boolean = systemDriverSteamPath(context)): Boolean =
-        steamGpuCompositing(context) && (!systemDriverPath || prefs(context).contains("steamGpuCompositing"))
+    /** On the phone's own driver Steam's pages stay on the processor until asked, except on the chips where the GPU is known to draw them well. */
+    fun steamGpuDrawingShown(
+        context: Context, systemDriverPath: Boolean = systemDriverSteamPath(context),
+        tensor: com.droiddeck.launcher.gpu.TensorSoc? = com.droiddeck.launcher.gpu.TensorSoc.current(),
+    ): Boolean = steamGpuCompositing(context) &&
+        (!systemDriverPath || tensor?.drawsSteam == true || prefs(context).contains("steamGpuCompositing"))
 
     fun steamGpuCompositingChosen(context: Context, mode: String): Boolean =
         mode == SessionService.MODE_STEAM && steamGpuDrawingShown(context, true)

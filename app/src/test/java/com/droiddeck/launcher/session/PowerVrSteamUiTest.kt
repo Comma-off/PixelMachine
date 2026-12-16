@@ -27,6 +27,14 @@ class PowerVrSteamUiTest {
         assertEquals(listOf("DD_STEAM_UI_LITE=0", "DD_STEAM_DOWNLOAD_PAUSE=1"), SessionPrefs.steamUiEnvironment(context, onProcessor = true))
     }
 
+    @Test fun theTensorG6DrawsSteamOnTheGpuUnlessTurnedOff() {
+        assertEquals(true, SessionPrefs.steamGpuDrawingShown(context, true, TensorSoc.G6))
+        assertEquals(false, SessionPrefs.steamGpuDrawingShown(context, true, TensorSoc.G5))
+        assertEquals(false, SessionPrefs.steamGpuDrawingShown(context, true, null))
+        SessionPrefs.setSteamGpuCompositing(context, false)
+        assertEquals(false, SessionPrefs.steamGpuDrawingShown(context, true, TensorSoc.G6))
+    }
+
     @Test fun onlyThePowerVrTensorsHoldTheRateDown() {
         assertEquals(60, TensorSoc.G5.refreshMax())
         assertEquals(60, TensorSoc.G6.refreshMax())

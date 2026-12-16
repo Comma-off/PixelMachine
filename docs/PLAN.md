@@ -36,6 +36,10 @@ DroidDeck already runs Steam on PowerVR experimentally: it loads the phone's own
 - **Pinning games away from the small cores by default.** DroidDeck shipped an unmeasured core default for one Snapdragon and had to revert it (#1441). It stays a setting until it is measured on a Pixel.
 - **Replacing the PowerVR driver.** No open driver for the Tensor G5 or G6 GPU is ready to stand in, the way Turnip does on Adreno.
 
+## Measured on a real Pixel
+
+- **Pixel 11 Pro (Tensor G6), 0.4.2:** with Steam's pages put together on the processor, Steam lagged heavily and the phone overheated. GPU drawing fixed it, so it is the default on the Tensor G6 from 0.4.3. The Tensor G5 keeps it as a switch until someone tries it.
+
 ## Next, each needing a real Pixel
 
 1. **First boot (Pixel 10 and 11):** runtime installs, Steam reaches Gaming Mode, sign-in works, the session survives sleep. Collect **Share logs** and Device info.
