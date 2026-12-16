@@ -96,7 +96,10 @@ class SteamHomeHeadsetTest {
         (field.get(Glasses) as MutableStateFlow<GlassesState>).value = state
     }
 
-    private fun settle() = compose.mainClock.advanceTimeBy(2_000)
+    private fun settle() {
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(2_000)
+    }
 
     private fun show() {
         compose.mainClock.autoAdvance = false

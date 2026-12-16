@@ -40,20 +40,25 @@ class LiftSheetLayoutTest {
                     )
                 }
             }
+            compose.waitForIdle()
             compose.mainClock.advanceTimeBy(1_000)
             compose.onNodeWithTag("sheet-open").performClick()
+            compose.waitForIdle()
             compose.mainClock.advanceTimeBy(1_000)
             compose.onNodeWithTag("tab-menu").assertDoesNotExist()
             compose.onNodeWithText("Controls").performClick()
+            compose.waitForIdle()
             compose.mainClock.advanceTimeBy(1_000)
             compose.onNodeWithText("Page: controls").assertExists()
 
             compose.runOnIdle { prefs.edit().putString(key, LauncherTabLayout.DROPDOWN.id).commit() }
+            compose.waitForIdle()
             compose.mainClock.advanceTimeBy(1_000)
             compose.onNodeWithTag("tab-menu").assertTextEquals("Controls")
             compose.onNodeWithText("Page: controls").assertExists()
 
             compose.runOnIdle { prefs.edit().putString(key, LauncherTabLayout.TABS.id).commit() }
+            compose.waitForIdle()
             compose.mainClock.advanceTimeBy(1_000)
             compose.onNodeWithTag("tab-menu").assertDoesNotExist()
             compose.onNodeWithText("Controls").assertIsSelected()

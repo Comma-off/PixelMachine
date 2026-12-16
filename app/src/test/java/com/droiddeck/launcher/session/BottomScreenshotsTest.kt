@@ -13,7 +13,7 @@ class BottomScreenshotsTest {
     @Test fun fileNamesSortByTime() {
         val name = BottomScreenshots.fileName(0L)
         assertTrue(name, name.startsWith("PixelMachine_") && name.endsWith(".jpg"))
-        assertEquals(29, name.length)
+        assertEquals(32, name.length)
     }
 
     @Test fun steamScreenshotsAreFoundAndThumbnailsSkipped() {

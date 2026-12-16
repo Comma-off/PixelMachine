@@ -19,6 +19,12 @@ DroidDeck already runs Steam on PowerVR experimentally: it loads the phone's own
 - Add-on packs, including the PowerVR runtime, ship in the APK. DroidDeck downloads them from releases that only its own CI can publish.
 - A note in Device info when a Tensor PowerVR phone still has a Vulkan 1.3 driver.
 
+## Done in 0.2.0
+
+- PixelMachine's name, logo, mascot colours and startup movie everywhere in the app. Names of DroidDeck's own components (DroidDeck-Proton and others) stay, because that is what they are.
+- Material 3 Expressive on Material 3 1.5.0, which needed Compose 1.13, Kotlin 2.2 and Android Gradle plugin 9.1.
+- The **UI previews** workflow draws the app's screens without a phone and pushes them to the `ui-previews` branch.
+
 ## Already right upstream, kept as is
 
 - The 720p default cap suits these GPUs.

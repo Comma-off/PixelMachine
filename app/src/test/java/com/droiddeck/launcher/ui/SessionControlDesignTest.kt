@@ -350,7 +350,7 @@ class SessionControlDesignTest {
         zoomValue(200)
         slider.performTouchInput { swipe(center, Offset(width - 2f, center.y)) }
         zoomValue(300)
-        slider.performTouchInput { click(Offset(2f, center.y)) }
+        slider.performTouchInput { click(Offset(8f, center.y)) }
         zoomValue(100)
         val allowed = (100..300 step 25).map { it / 100f }.toSet()
         assertEquals(true, changes.all { it in allowed })

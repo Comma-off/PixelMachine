@@ -111,6 +111,7 @@ class NavigationSelectionTest {
         assertTab(a, true)
         assertTab(b, false)
         b.performClick()
+        compose.waitForIdle()
         compose.mainClock.advanceTimeBy(1_000)
         assertTab(a, false)
         assertTab(b, true)

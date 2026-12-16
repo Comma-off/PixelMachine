@@ -6,6 +6,8 @@ Steam Gaming Mode and a full Linux desktop on Android, set up for **Google Tenso
 
 PixelMachine is a fork of [DroidDeck](https://github.com/Droid-Deck/DroidDeck), which does nearly all the work: it installs an ARM64 Linux runtime inside the app and runs Valve's own Steam client, gamescope and Proton in it. It is a SteamOS-like session, not Valve's SteamOS image.
 
+<p align="center"><img src="docs/images/home.png" width="49%" alt="The home screen with the PixelMachine wordmark and a Play Steam button"> <img src="docs/images/settings.png" width="49%" alt="Settings with pill tabs and rounded cards"></p>
+
 > **Status: experimental.** No build of this fork has been confirmed on a Pixel yet. Expect some games to fail. Please open an issue with the zip from **Share logs**.
 
 ## What differs from DroidDeck
@@ -17,6 +19,7 @@ PixelMachine is a fork of [DroidDeck](https://github.com/Droid-Deck/DroidDeck), 
 | PowerVR graphics runtime | Separate download on first launch | Inside the APK, with the other add-on packs |
 | Tensor chips and their PowerVR GPUs | Shown as a bare model | Named, including Tensor G5 and G6 |
 | Old Pixel 10 GPU driver | Not mentioned | Noted under Device info |
+| Look | DroidDeck's own design | Material 3 Expressive, with a PixelMachine theme and a Material You theme that follows your wallpaper |
 | Package | `com.droiddeck.launcher` | `com.pixel.machine`, installs beside DroidDeck |
 
 No speed-up is claimed: none of this has been benchmarked. [docs/PLAN.md](docs/PLAN.md) has the reasoning and what comes next.
