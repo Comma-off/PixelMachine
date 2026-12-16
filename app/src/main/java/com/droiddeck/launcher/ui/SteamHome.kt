@@ -1,5 +1,10 @@
 package com.droiddeck.launcher.ui
 
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.SportsEsports
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.fillMaxWidth
 import com.droiddeck.launcher.R
@@ -107,28 +112,14 @@ internal class IdleFrameGate {
     }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun SteamHome(s: FrontEndState, a: FrontEndActions, modifier: Modifier) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
-    LaunchedEffect(Unit) { com.droiddeck.launcher.frontend.SteamFeatured.load(ctx) }
     rememberHiddenSync()
-    val featuredAll = com.droiddeck.launcher.frontend.SteamFeatured.games
     val signedIn = s.offlineAccount != null
-    val account = LibraryHidden.account
-    val scanned by produceState<Pair<java.io.File?, List<Pair<Int, java.io.File>>>>(account to emptyList(), signedIn, LibraryHidden.steam, account) {
-        val art = if (!signedIn) emptyList() else withContext(Dispatchers.IO) { runCatching { Library.steamLibraryArt(ctx).shuffled() }.getOrDefault(emptyList()) }
-        value = account to art
-    }
-    val ownedAll = if (scanned.first == account) scanned.second else emptyList()
-    val concealed = remember(s.steamGames, LibraryHidden.keys, LibraryHidden.steam) {
-        LibraryHidden.steam + s.steamGames.filter { LibraryHidden.isHidden(hideKey(it), it) }.map { it.appId.toLong() }
-    }
-    val owned = remember(ownedAll, concealed) { ownedAll.filter { it.first.toLong() !in concealed } }
-    val featured = remember(featuredAll, concealed) { featuredAll.filter { it.appId.toLong() !in concealed } }
     val previewing = DevPreview.steamHome
     val games = remember(s.steamGames, previewing, LibraryHidden.keys, LibraryHidden.steam) { (if (previewing == SteamHomePreview.OFF) s.steamGames else sampleSteamHomeGames(previewing.games)).filterNot { LibraryHidden.isHidden(hideKey(it), it) }.sortedWith(compareByDescending<Library.SteamGame> { it.lastPlayed }.thenBy { it.gameId }) }
-    val narrow = LocalNarrowPane.current
-    var words by remember { mutableStateOf<Rect?>(null) }
     val mode = com.droiddeck.launcher.session.SessionService.MODE_STEAM
     val tabs = modeSheetTabs(steam = true).map { it to sheetTabLabel(it) }
     val back = stringResource(R.string.hop_from_play)
@@ -154,95 +145,83 @@ internal fun SteamHome(s: FrontEndState, a: FrontEndActions, modifier: Modifier)
     val (glasses, glassesSettings) = rememberGlasses()
     val nativeXr = com.droiddeck.launcher.xr.XrPlatform.current(ctx) != com.droiddeck.xr.XrPlatform.NONE
     val headset = nativeXr || (glasses.present && glasses.canControl)
-    val drop = rememberDropSheetState()
-    LaunchedEffect(headset) { if (!headset && (drop.open || drop.shown)) drop.reset() }
-    LiftHero(
-        key = "steam", tabs = tabs,
-        drop = drop.takeIf { headset },
-        overlay = { lifted ->
-            if (headset) DropSheet(
-                drop, (if (nativeXr) emptyList() else glassesTabs(glasses)) + (GlassesTab.CONTROLLERS to stringResource(R.string.vr_controllers_tab)), covered = lifted,
-                button = { enabled ->
-                    PrimaryButton(stringResource(R.string.games_play_steamvr), enabled = !s.busy && (nativeXr || glasses.usable), large = true, icon = Icons.Filled.PlayArrow, fill = true,
-                        modifier = Modifier.fillMaxWidth().testTag("play-steamvr")) { if (enabled) { drop.open = false; a.onPlaySteamVr() } }
-                },
-            ) { tab ->
-                if (tab == GlassesTab.CONTROLLERS) VrControllerGroups(rememberMenuHost())
-                else GlassesGroups(rememberMenuHost(), glasses, glassesSettings,
-                    onRecenter = GlassesMenuMirror::recenter, inSession = false, tab = tab)
-            }
-        },
-        onOpen = a.onSteamSettings, onPrimary = a.onPlay,
-        modifier = modifier.clipToBounds(),
-        start = if (narrow) 20.dp else 44.dp, bottom = 44.dp,
-        onTextBounds = { words = it },
-        background = {
-            when {
-                games.isEmpty() -> EmptyLibrary(
-                    avoid = words,
-                    wall = if (owned.isEmpty() && featured.isEmpty()) null else { { CapsuleWall(emptyList(), owned = owned, featured = featured) } },
-                ) { Box(Modifier.fillMaxSize().graphicsLayer { scaleX = 1.06f; scaleY = 1.06f }) { WallFade(bottomWhenTall = true) } }
-                games.size < WALL_MIN_GAMES -> CapsuleFan(games)
-                else -> CapsuleWall(games, owned = owned, featured = featured)
-            }
-        },
-        scrim = { if (games.size >= WALL_MIN_GAMES) WallFade(bottomWhenTall = true) },
-        words = {
-            val onboardingActive by com.droiddeck.launcher.session.Onboarding.active.collectAsState()
-            val onboardingFailed by com.droiddeck.launcher.session.Onboarding.failed.collectAsState()
-            val onboardingFacts by com.droiddeck.launcher.session.Onboarding.facts.collectAsState()
-            val onboardingRows = com.droiddeck.launcher.session.Onboarding.rows(onboardingActive, onboardingFailed, onboardingFacts)
-            val firstRun by com.droiddeck.launcher.session.Onboarding.firstRun.collectAsState()
-            val settling = firstRun && onboardingActive.isNotEmpty() && com.droiddeck.launcher.session.Onboarding.pending(onboardingRows)
-            val limitBlocks = com.droiddeck.launcher.core.PhantomProcessLimit.blocksSteam(s.phantomProcessStatus)
-            val mark: @Composable () -> Unit = {
-                Wordmark(if (narrow) 30.dp else 40.dp)
-            }
-            val runtimeStatus: @Composable () -> Unit = {
-                if (!settling && (s.busy || (s.available != null && s.available != s.installed))) RuntimeChip(s)
-                else if (!settling && setupNeedsAttention(s)) SecondaryButton(stringResource(R.string.play_needs_you), compact = true,
-                    modifier = Modifier.testTag("play-needs-you")) { SetupTabs.openSection = SettingsSection.OVERVIEW }
-                else if (!settling && s.integration.suggested && signedIn && !limitBlocks)
-                    IntegrationSuggestion(s.integration, { a.onSteamIntegration(null) }, a.onDismissIntegration)
-            }
-            if (narrow) Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                mark()
-                runtimeStatus()
-            } else Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                mark()
-                runtimeStatus()
-            }
-        },
-        button = { click ->
-            val onboardingActive by com.droiddeck.launcher.session.Onboarding.active.collectAsState()
-            val onboardingFailed by com.droiddeck.launcher.session.Onboarding.failed.collectAsState()
-            val onboardingFacts by com.droiddeck.launcher.session.Onboarding.facts.collectAsState()
-            val onboardingRows = com.droiddeck.launcher.session.Onboarding.rows(onboardingActive, onboardingFailed, onboardingFacts)
-            val firstRun by com.droiddeck.launcher.session.Onboarding.firstRun.collectAsState()
-            val settling = firstRun && onboardingActive.isNotEmpty() && com.droiddeck.launcher.session.Onboarding.pending(onboardingRows)
-            val overall = com.droiddeck.launcher.session.Onboarding.overall(onboardingRows)
-            val limitBlocks = com.droiddeck.launcher.core.PhantomProcessLimit.blocksSteam(s.phantomProcessStatus)
-            LaunchedEffect(settling) {
-                while (settling) {
-                    kotlinx.coroutines.delay(2_000)
-                    a.onRefreshPhantomStatus()
+    val show = LocalShowSection.current
+    var options by remember { mutableStateOf(false) }
+    var headsetOptions by remember { mutableStateOf(false) }
+    LaunchedEffect(headset) { if (!headset) headsetOptions = false }
+    LaunchedEffect(options) { if (options) a.onSteamSettings() }
+    val optionsFocus = remember { FocusRequester() }
+    val headsetFocus = remember { FocusRequester() }
+    val onboardingActive by com.droiddeck.launcher.session.Onboarding.active.collectAsState()
+    val onboardingFailed by com.droiddeck.launcher.session.Onboarding.failed.collectAsState()
+    val onboardingFacts by com.droiddeck.launcher.session.Onboarding.facts.collectAsState()
+    val onboardingRows = com.droiddeck.launcher.session.Onboarding.rows(onboardingActive, onboardingFailed, onboardingFacts)
+    val firstRun by com.droiddeck.launcher.session.Onboarding.firstRun.collectAsState()
+    val settling = firstRun && onboardingActive.isNotEmpty() && com.droiddeck.launcher.session.Onboarding.pending(onboardingRows)
+    val limitBlocks = com.droiddeck.launcher.core.PhantomProcessLimit.blocksSteam(s.phantomProcessStatus)
+    val overall = com.droiddeck.launcher.session.Onboarding.overall(onboardingRows)
+    LaunchedEffect(settling) {
+        while (settling) {
+            kotlinx.coroutines.delay(2_000)
+            a.onRefreshPhantomStatus()
+        }
+        a.onRefreshPhantomStatus()
+    }
+    val hero: @Composable (Modifier) -> Unit = { m ->
+        HeroCard(m, art = {
+            ShapeArt(games.mapNotNull { it.art }.take(3), listOf(Icons.Filled.SportsEsports, Icons.Filled.GridView, Icons.Filled.PlayArrow))
+        }) {
+            Wordmark(34.dp, ink = MaterialTheme.colorScheme.onPrimaryContainer)
+            if (settling) Unit
+            else if (s.busy || (s.available != null && s.available != s.installed)) RuntimeChip(s)
+            else if (setupNeedsAttention(s)) SecondaryButton(stringResource(R.string.play_needs_you), compact = true,
+                modifier = Modifier.testTag("play-needs-you")) { SetupTabs.openSection = SettingsSection.OVERVIEW }
+            else if (s.integration.suggested && signedIn && !limitBlocks)
+                IntegrationSuggestion(s.integration, { a.onSteamIntegration(null) }, a.onDismissIntegration)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                SplitAction("sheet-open", { options = true }, optionsFocus) {
+                    if (settling) PrimaryButton(
+                        stringResource(if (limitBlocks) R.string.onboarding_button_finish else R.string.onboarding_button_getting_ready, overall),
+                        enabled = limitBlocks, main = true, large = true, progress = overall / 100f,
+                        modifier = Modifier.testTag("play-steam"), onClick = { a.onQueuePlaySteam(); ChildProcessSetup.request?.invoke() ?: a.onShowPhantomGate() },
+                    ) else PrimaryButton(stringResource(R.string.games_play_steam), enabled = !s.busy, main = true, large = true, icon = Icons.Filled.PlayArrow, modifier = Modifier.testTag("play-steam"), onClick = a.onPlay)
                 }
-                a.onRefreshPhantomStatus()
+                if (headset) SplitAction("drop-open", { headsetOptions = true }, headsetFocus) {
+                    PrimaryButton(stringResource(R.string.games_play_steamvr), enabled = !s.busy && (nativeXr || glasses.usable), large = true, icon = Icons.Filled.PlayArrow,
+                        modifier = Modifier.testTag("play-steamvr")) { a.onPlaySteamVr() }
+                }
             }
-            if (settling) PrimaryButton(
-                stringResource(if (limitBlocks) R.string.onboarding_button_finish else R.string.onboarding_button_getting_ready, overall),
-                enabled = limitBlocks, main = true, large = true, progress = overall / 100f,
-                modifier = Modifier.testTag("play-steam"), onClick = { a.onQueuePlaySteam(); ChildProcessSetup.request?.invoke() ?: a.onShowPhantomGate() },
-            ) else CompositionLocalProvider(LocalRingBeckon provides true) {
-                PrimaryButton(stringResource(R.string.games_play_steam), enabled = !s.busy, main = true, large = true, icon = Icons.Filled.PlayArrow, modifier = Modifier.testTag("play-steam"), onClick = click)
+        }
+    }
+    Box(modifier) {
+        StartPage(Modifier) { wide ->
+            if (wide) {
+                val tall = (maxHeight * 0.56f).coerceIn(232.dp, 380.dp)
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    hero(Modifier.weight(1.7f).height(tall))
+                    HomePlaces(s, a, 1, Modifier.weight(1f))
+                }
+            } else {
+                hero(Modifier.fillMaxWidth().height((maxHeight * 0.5f).coerceIn(340.dp, 460.dp)))
+                HomePlaces(s, a, 2)
             }
-        },
-        rows = { tab -> a.modeSheet(mode, tab, extras) },
-    )
+            if (games.isNotEmpty()) {
+                StartHeading(stringResource(R.string.rail_games)) {
+                    SmallIconButton(Icons.AutoMirrored.Filled.ArrowForward, stringResource(R.string.rail_games), tint = MaterialTheme.colorScheme.onBackground) { show("games") }
+                }
+                RecentGames(games.take(12), wide)
+            }
+        }
+        OptionsSheet("steam", stringResource(R.string.games_play_steam), tabs, options, { options = it }, optionsFocus) { tab -> a.modeSheet(mode, tab, extras) }
+        if (headset) OptionsSheet(
+            "steamvr", stringResource(R.string.games_play_steamvr),
+            (if (nativeXr) emptyList() else glassesTabs(glasses)) + (GlassesTab.CONTROLLERS to stringResource(R.string.vr_controllers_tab)),
+            headsetOptions, { headsetOptions = it }, headsetFocus, closeTag = "drop-close",
+        ) { tab ->
+            if (tab == GlassesTab.CONTROLLERS) VrControllerGroups(rememberMenuHost())
+            else GlassesGroups(rememberMenuHost(), glasses, glassesSettings, onRecenter = GlassesMenuMirror::recenter, inSession = false, tab = tab)
+        }
+    }
 }
 
 internal fun Modifier.overhang(by: androidx.compose.ui.unit.Dp = 4.dp): Modifier = layout { measurable, constraints ->
@@ -424,67 +403,3 @@ private fun DrawScope.drawCapsule(look: WallCapsule, art: Painter?, radius: Floa
     }
 }
 
-@Composable
-private fun CapsuleFan(games: List<Library.SteamGame>) {
-    val pal = LocalPalette.current
-    val density = LocalDensity.current
-    val transition = rememberInfiniteTransition(label = "fan")
-    val floats = listOf(9_000, 11_000, 13_000).map { ms ->
-        transition.animateFloat(0f, 1f, infiniteRepeatable(tween(ms, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "float")
-    }
-    val still = Motion.scale == 0f
-    val landscape = listOf(
-        FanSlot(0.54f, 0.14f, 0.62f, -9f),
-        FanSlot(0.70f, 0.24f, 0.56f, 5f),
-        FanSlot(0.40f, 0.30f, 0.50f, -17f),
-    )
-    // A tall page sizes the cards from its width, so they fit any aspect; heights are fractions of the width.
-    val portrait = listOf(
-        FanSlot(0.27f, 0.11f, 0.70f, -9f),
-        FanSlot(0.55f, 0.19f, 0.64f, 5f),
-        FanSlot(0.04f, 0.26f, 0.56f, -17f),
-    )
-    BoxWithConstraints(
-        Modifier.fillMaxSize().drawBehind {
-            drawRect(
-                Brush.radialGradient(
-                    listOf(pal.signal.copy(alpha = 0.14f), Color.Transparent),
-                    center = if (size.height > size.width) Offset(size.width * 0.55f, size.height * 0.28f) else Offset(size.width * 0.68f, size.height * 0.45f),
-                    radius = if (size.height > size.width) size.width * 0.9f else size.height * 0.6f,
-                ),
-            )
-        },
-    ) {
-        val radius = with(density) { 14.dp.toPx() }
-        val tall = maxHeight > maxWidth
-        val slots = if (tall) portrait else landscape
-        for (i in games.indices.reversed()) {
-            val slot = slots[i]
-            val h = if (tall) maxWidth * slot.height else maxHeight * slot.height
-            val x = if (tall) {
-                // The lean and the float swing the corners out by about h/2 * sin(angle).
-                val swing = h * kotlin.math.sin(Math.toRadians(kotlin.math.abs(slot.lean) + 2.0)).toFloat() / 2f
-                (maxWidth * slot.x).coerceIn(swing, (maxWidth - h * 2f / 3f - swing).coerceAtLeast(swing))
-            } else maxWidth * slot.x
-            val v: State<Float> = floats[i]
-            val look = WallCapsule(artBrush(hueOf(games[i].name)), games[i].art)
-            val art = look.art?.let { rememberCapsuleArt(it, with(density) { Size((h * 2f / 3f).toPx(), h.toPx()) }, radius) }
-            Spacer(
-                Modifier
-                    .offset(x = x, y = maxHeight * slot.y)
-                    .size(h * 2f / 3f, h)
-                    .graphicsLayer {
-                        val t = if (still) 0f else v.value
-                        rotationZ = slot.lean + 2f * t
-                        translationY = -12.dp.toPx() * t
-                        shadowElevation = 24.dp.toPx()
-                        shape = RoundedCornerShape(20.dp)
-                        clip = false
-                    }
-                    .drawBehind { drawCapsule(look, art, radius, 0f) },
-            )
-        }
-    }
-}
-
-private class FanSlot(val x: Float, val y: Float, val height: Float, val lean: Float)

@@ -204,7 +204,7 @@ private fun InstalledRow(row: DriverRow, selected: Boolean, onSelect: () -> Unit
                     )
                     if (row.tag.isNotEmpty()) Text(
                         driverTagLabel(row.tag), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(8.dp)).background(Color.White.copy(alpha = 0.07f))
+                        modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.07f))
                             .padding(horizontal = 6.dp, vertical = 2.dp),
                     )
                 }

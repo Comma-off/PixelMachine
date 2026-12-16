@@ -972,7 +972,7 @@ internal fun ModeHeader(
     val searchField: @Composable (Modifier) -> Unit = { modifier ->
         BoxWithConstraints(modifier, contentAlignment = Alignment.CenterStart) {
             val closable = maxWidth >= 80.dp
-            val w = androidx.compose.ui.unit.lerp(44.dp, (maxWidth - if (closable) 36.dp else 0.dp).coerceIn(44.dp, 520.dp), open)
+            val w = androidx.compose.ui.unit.lerp(44.dp, (maxWidth - if (closable) 36.dp else 0.dp).coerceAtLeast(44.dp), open)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Box(Modifier.width(w).graphicsLayer { alpha = (open * 1.6f).coerceAtMost(1f) }) {
                     AdbTextField(
@@ -989,48 +989,26 @@ internal fun ModeHeader(
             }
         }
     }
-    val searchButton: @Composable () -> Unit = {
-        Box(Modifier.focusRequester(searchIcon)) { SearchIcon(stringResource(R.string.stores_search_open)) { focusTap = ScreenTaps.count; searching = true; focusOnOpen = true } }
+    val openSearch = { focusTap = ScreenTaps.count; searching = true; focusOnOpen = true }
+    val searchBar: @Composable (Modifier) -> Unit = { modifier ->
+        if (searching || open > 0.01f) searchField(modifier)
+        else Box(modifier.focusRequester(searchIcon)) { SearchIcon(stringResource(R.string.stores_search_open), placeholder, onClick = openSearch) }
     }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val stacked = maxWidth < NarrowPaneWidth
-        val inline = stacked && inlineWhenStacked && maxWidth >= 440.dp
-        Column(Modifier.fillMaxWidth()) {
-            if (inline && !(searching || open > 0.01f)) Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(vertical = 4.dp),
-            ) {
-                heading()
-                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        modifier = Modifier.horizontalScroll(rememberScrollState()),
-                    ) {
-                        searchButton()
-                        trailing()
-                    }
-                }
-            } else if (stacked) {
-                Box(Modifier.padding(vertical = 4.dp)) { heading() }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).heightIn(min = 52.dp).padding(vertical = 4.dp),
-                ) {
-                    searchButton()
-                    trailing()
-                }
-                if (searching || open > 0.01f) searchField(Modifier.fillMaxWidth().padding(bottom = 6.dp))
-            } else Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(vertical = 4.dp),
-            ) {
-                heading()
-                if (searching || open > 0.01f) searchField(Modifier.weight(1f))
-                else Box(Modifier.weight(1f).focusRequester(searchIcon)) {
-                    SearchIcon(stringResource(R.string.stores_search_open), placeholder) { focusTap = ScreenTaps.count; searching = true; focusOnOpen = true }
-                }
-                trailing()
-            }
+        if (maxWidth < NarrowPaneWidth) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            heading()
+            searchBar(Modifier.fillMaxWidth())
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            ) { trailing() }
+        } else Row(
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(vertical = 4.dp),
+        ) {
+            heading()
+            searchBar(Modifier.weight(1f))
+            trailing()
         }
     }
 }
@@ -1090,7 +1068,7 @@ private fun SmallTextButton(text: String, key: String = text, danger: Boolean = 
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.paneItem("btn:$key").heightIn(min = 40.dp).clip(shape)
-            .background(if (hot) pal.signal.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.03f))
+            .background(if (hot) pal.signal.copy(alpha = 0.14f) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.08f))
             .glideBorder(hot, shape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
             .controllerConfirm(onClick = onClick).padding(horizontal = 12.dp, vertical = 8.dp),
@@ -1140,7 +1118,7 @@ internal fun SearchIcon(description: String, placeholder: String? = null, onClic
     val hot = rememberHot(src)
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.paneItem("storesearch").then(if (bar) Modifier.widthIn(max = 420.dp).fillMaxWidth().height(48.dp) else Modifier.size(44.dp))
+        modifier = Modifier.paneItem("storesearch").then(if (bar) Modifier.fillMaxWidth().height(52.dp) else Modifier.size(44.dp))
             .clip(CircleShape).background(if (hot) pal.selected else colors.surfaceVariant)
             .glideBorder(hot, CircleShape, pal.signal)
             .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onClick)

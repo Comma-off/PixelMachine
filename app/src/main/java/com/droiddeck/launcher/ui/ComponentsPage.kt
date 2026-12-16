@@ -1609,7 +1609,7 @@ private fun Tag(text: String) {
         "ORIGINAL" -> GOLD to Color(0x22F2C66D)
         "IN USE" -> pal.onSignal to pal.signal
         "NEW" -> pal.good to Color(0x224CD37F)
-        else -> colors.onSurfaceVariant to Color.White.copy(alpha = 0.07f)
+        else -> colors.onSurfaceVariant to MaterialTheme.colorScheme.onBackground.copy(alpha = 0.08f)
     }
     Text(
         when (text) {

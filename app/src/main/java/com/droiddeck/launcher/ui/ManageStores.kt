@@ -172,55 +172,6 @@ internal fun startStoreSignIn(context: android.content.Context, store: Store, at
     }
 }
 
-@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
-@Composable
-internal fun SideSheet(open: Boolean, onClose: () -> Unit, returnFocus: FocusRequester?, tag: String, content: @Composable ColumnScope.() -> Unit) {
-    val pal = LocalPalette.current
-    BackHandler(enabled = open) { onClose() }
-    var wasOpen by remember { mutableStateOf(false) }
-    val closeInput = androidx.compose.ui.platform.LocalInputModeManager.current
-    LaunchedEffect(open) {
-        if (open) wasOpen = true
-        else if (wasOpen && returnFocus != null && closeInput.inputMode == androidx.compose.ui.input.InputMode.Keyboard) focusSoon { returnFocus }
-    }
-    Box(Modifier.fillMaxSize()) {
-        AnimatedVisibility(open, enter = fadeIn(), exit = fadeOut()) {
-            Box(
-                Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f))
-                    .focusProperties { canFocus = false }
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onClose() },
-            )
-        }
-        BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterEnd) {
-            val width = minOf(560.dp, maxWidth * 0.92f)
-            AnimatedVisibility(open, enter = slideInHorizontally { it } + fadeIn(), exit = slideOutHorizontally { it } + fadeOut()) {
-                val inside = remember { FocusRequester() }
-                var holds by remember { mutableStateOf(false) }
-                val pad = androidx.compose.ui.platform.LocalInputModeManager.current.inputMode == androidx.compose.ui.input.InputMode.Keyboard
-                // Focus (and its ring) only matters to a controller: opened by touch the sheet waits until one is picked up.
-                LaunchedEffect(pad) {
-                    if (!pad) return@LaunchedEffect
-                    repeat(60) {
-                        androidx.compose.runtime.withFrameNanos { }
-                        if (holds || !open || Steps.open) return@LaunchedEffect
-                        runCatching { inside.requestFocus() }
-                    }
-                }
-                Column(
-                    Modifier.width(width).fillMaxHeight()
-                        .onFocusChanged { holds = it.hasFocus }
-                        .focusRequester(inside)
-                        .focusProperties { exit = { if (open && !Steps.open) FocusRequester.Cancel else FocusRequester.Default } }
-                        .focusGroup()
-                        .background(MaterialTheme.colorScheme.background)
-                        .padding(horizontal = 18.dp, vertical = 16.dp).testTag(tag),
-                    content = content,
-                )
-            }
-        }
-    }
-}
-
 internal val STORE_ROW = 60.dp
 internal val STORE_HANDLE = 44.dp
 

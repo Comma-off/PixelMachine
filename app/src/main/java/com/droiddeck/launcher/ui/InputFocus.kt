@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.ui
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -29,7 +30,7 @@ internal fun Modifier.focusRow(shape: Shape = RoundedCornerShape(16.dp), role: R
     val source = remember { MutableInteractionSource() }
     val hot = source.collectIsFocusedAsState().value || source.collectIsHoveredAsState().value
     return clip(shape)
-        .background(if (hot && enabled) Color.White.copy(alpha = 0.07f) else Color.Transparent)
+        .background(if (hot && enabled) MaterialTheme.colorScheme.onBackground.copy(alpha = 0.08f) else Color.Transparent)
         .glideBorder(hot && enabled, shape, LocalPalette.current.signal)
         .semantics(mergeDescendants = true) {
             if (checked != null) {

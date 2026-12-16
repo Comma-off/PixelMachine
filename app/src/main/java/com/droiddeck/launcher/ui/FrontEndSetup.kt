@@ -1,5 +1,7 @@
 package com.droiddeck.launcher.ui
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -220,15 +222,16 @@ internal fun SetupPanel(
     val tabs = SettingsSection.entries.map { stringResource(it.title) }
     val launcherTabLayout = rememberLauncherTabLayout()
     val orientation = androidx.compose.ui.platform.LocalConfiguration.current.orientation
+    var inSection by rememberSaveable { mutableStateOf(SetupTabs.openSection != null || SetupTabs.openLauncher || SetupTabs.openOverview) }
     var tab by rememberSaveable { mutableStateOf(SetupTabs.openSection?.ordinal ?: if (SetupTabs.openLauncher) LAUNCHER_TAB else OVERVIEW_TAB) }
     var query by rememberSaveable { mutableStateOf("") }
     var searching by rememberSaveable { mutableStateOf(false) }
     var logsRefresh by remember { mutableStateOf(0) }
     var deleteSessionLogs by remember { mutableStateOf<java.io.File?>(null) }
     SetupTabs.openLauncher = false
-    if (SetupTabs.openOverview) { tab = OVERVIEW_TAB; SetupTabs.openOverview = false }
+    if (SetupTabs.openOverview) { tab = OVERVIEW_TAB; inSection = true; SetupTabs.openOverview = false }
     LaunchedEffect(SetupTabs.openSection) {
-        SetupTabs.openSection?.let { tab = it.ordinal; searching = false; query = "" }
+        SetupTabs.openSection?.let { tab = it.ordinal; inSection = true; searching = false; query = "" }
         SetupTabs.openSection = null
     }
     val chipFocus = remember { List(tabs.size) { FocusRequester() } }
@@ -236,7 +239,7 @@ internal fun SetupPanel(
     remember { SettingsSearchHistory.load(ctx) }
     var fromHistory by remember { mutableStateOf(false) }
     val keepSearch = { if (searching && SettingsIndex.search(ctx, query, frostRow).isNotEmpty()) SettingsSearchHistory.add(ctx, query) }
-    val pick: (Int) -> Unit = { i -> keepSearch(); tab = i; tabTurned = true; searching = false; query = ""; if (i == DEVELOPER_TAB) logsRefresh++ }
+    val pick: (Int) -> Unit = { i -> keepSearch(); tab = i; inSection = true; tabTurned = true; searching = false; query = ""; if (i == DEVELOPER_TAB) logsRefresh++ }
     val inputModeManager = LocalInputModeManager.current
     LaunchedEffect(Unit) {
         while (true) {
@@ -254,32 +257,42 @@ internal fun SetupPanel(
     val checks = listOf(gpuOk, runtimeOk, !limitBlocks, signedIn)
     val passing = checks.count { it }
     var showChecks by rememberSaveable { mutableStateOf(s.vkBridge) }
+    val wide = !LocalNarrowPane.current && orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+    val listing = searching && query.isNotBlank()
+    val history = searching && query.isBlank() && SettingsSearchHistory.items.isNotEmpty()
+    val atList = !wide && !inSection
+    BackHandler(enabled = !wide && inSection && !searching) { inSection = false }
+    val search: @Composable (Modifier) -> Unit = { m ->
+        SettingsSearchBar(
+            m, searching, query, { query = it; fromHistory = false },
+            onOpen = { searching = true }, onClose = { keepSearch(); searching = false; query = "" },
+            keepOpen = SettingsSearchHistory.items.isNotEmpty(), onSearch = keepSearch,
+        )
+    }
     Rise(0, Modifier.fillMaxSize()) {
-        Column(
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(24.dp),
             modifier = Modifier.fillMaxSize().bumpers(
                 onPrevious = { pick((tab + tabs.size - 1) % tabs.size) },
                 onNext = { pick((tab + 1) % tabs.size) },
             ),
         ) {
-            val sectionBar: @Composable (Modifier) -> Unit = { m ->
-                SettingsPillSearch(
-                    m, searching, query, { query = it; fromHistory = false },
-                    onOpen = { searching = true }, onClose = { keepSearch(); searching = false; query = "" },
-                    keepOpen = SettingsSearchHistory.items.isNotEmpty(), onSearch = keepSearch,
-                ) {
-                    SheetChips(tabs, tab, chipFocus, useDropdown = { width ->
-                        launcherTabLayout.usesDropdown(tabs.size, orientation, tabsAsMenu(width, tabs.size))
-                    }, onPick = pick)
-                }
-            }
-            if (orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT) {
+            if (wide) Column(Modifier.width(320.dp)) {
                 PageHeader(stringResource(R.string.setup_title))
-                Row(Modifier.fillMaxWidth().padding(bottom = 10.dp)) { sectionBar(Modifier.weight(1f)) }
-            } else PageHeader(stringResource(R.string.setup_title)) { sectionBar(Modifier.weight(1f)) }
-            val listing = searching && query.isNotBlank()
-            val history = searching && query.isBlank() && SettingsSearchHistory.items.isNotEmpty()
-            val fixed = tab == CONTROLLER_TAB && !listing && !history
-            Column(modifier = Modifier.weight(1f).fillMaxWidth().then(if (fixed) Modifier else Modifier.verticalScroll(rememberScrollState())).padding(bottom = if (fixed) 0.dp else 24.dp)) {
+                search(Modifier.fillMaxWidth().padding(bottom = 12.dp))
+                SettingsSectionList(tab, chipFocus, Modifier.weight(1f), attention = passing < checks.size, onPick = pick)
+            }
+            Column(Modifier.weight(1f)) {
+            if (atList) {
+                PageHeader(stringResource(R.string.setup_title))
+                search(Modifier.fillMaxWidth().padding(bottom = 12.dp))
+            } else if (!wide) {
+                BackLink(stringResource(R.string.setup_title), compact = true) { inSection = false }
+                PageHeader(tabs[tab])
+            } else PageHeader(if (listing || history) stringResource(R.string.settings_search) else tabs[tab])
+            val fixed = tab == CONTROLLER_TAB && !listing && !history && !atList
+            if (atList && !listing && !history) SettingsSectionList(null, chipFocus, Modifier.weight(1f), attention = passing < checks.size, onPick = pick)
+            else Column(modifier = Modifier.weight(1f).fillMaxWidth().then(if (fixed) Modifier else Modifier.verticalScroll(rememberScrollState())).padding(bottom = if (fixed) 0.dp else 24.dp)) {
                 if (listing) SettingsSearchResults(query, frostRow, focusFirst = fromHistory, onSearched = keepSearch) { section -> pick(section.ordinal) }
                 else if (history) SettingsSearchHistoryList(onPick = { fromHistory = true; query = it }) { SettingsSearchHistory.clear(ctx) }
                 else when (tab) {
@@ -835,6 +848,7 @@ internal fun SetupPanel(
                     }
                     GLASSES_TAB -> GlassesSetupPanel()
                 }
+            }
             }
         }
     }

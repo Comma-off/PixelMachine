@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.ui
 
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -49,16 +50,16 @@ internal fun MorePage(s: FrontEndState, a: FrontEndActions, onSelect: (String) -
                 MoreTabs.editing = true
             }
         }
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val gap = 12.dp
-            val columns = ((maxWidth + gap) / (160.dp + gap)).toInt().coerceIn(2, 5)
-            Column(verticalArrangement = Arrangement.spacedBy(gap)) {
-                keys.chunked(columns).forEachIndexed { r, row ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-                        row.forEachIndexed { c, key ->
-                            MoreTile(s, key, first = r == 0 && c == 0, Modifier.weight(1f)) { open(key) }
+        BoxWithConstraints(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
+            val columns = if (maxWidth >= 640.dp) 2 else 1
+            Column(verticalArrangement = Arrangement.spacedBy(ConnectedGap)) {
+                val rows = keys.withIndex().chunked(columns)
+                rows.forEachIndexed { r, row ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(ConnectedGap)) {
+                        row.forEachIndexed { c, (i, key) ->
+                            MoreRow(s, key, i, first = i == 0, shape = segmentShape(r, rows.size, c, columns), Modifier.weight(1f)) { open(key) }
                         }
-                        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                        if (row.size < columns) Spacer(Modifier.weight(1f))
                     }
                 }
             }
@@ -66,33 +67,42 @@ internal fun MorePage(s: FrontEndState, a: FrontEndActions, onSelect: (String) -
     }
 }
 
+/** A cell of a segmented grid: round at the grid's own corners, tight everywhere else. */
+internal fun segmentShape(row: Int, rows: Int, column: Int, columns: Int): RoundedCornerShape {
+    fun at(corner: Boolean) = if (corner) 28.dp else 6.dp
+    val top = row == 0
+    val bottom = row == rows - 1
+    return RoundedCornerShape(
+        topStart = at(top && column == 0), topEnd = at(top && column == columns - 1),
+        bottomStart = at(bottom && column == 0), bottomEnd = at(bottom && column == columns - 1),
+    )
+}
+
 @Composable
-private fun MoreTile(s: FrontEndState, key: String, first: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun MoreRow(s: FrontEndState, key: String, index: Int, first: Boolean, shape: RoundedCornerShape, modifier: Modifier, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
     val (label, icon) = railLabelIcon(key)
+    val (fill, ink) = placeTint(index)
     val src = remember { MutableInteractionSource() }
     val hot = rememberHot(src)
-    val shape = RoundedCornerShape(28.dp)
     val count = railCount(s, key)
-    Box(
-        contentAlignment = Alignment.Center,
+    Row(
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
         modifier = modifier
             .then(if (first) Modifier.paneEntry() else Modifier.paneItem("more:$key"))
-            .testTag("more-$key")
-            .height(112.dp).clip(shape)
-            .background(colors.surface).then(if (hot) Modifier.background(pal.signal.copy(alpha = 0.12f)) else Modifier)
+            .testTag("more-$key").heightIn(min = 72.dp).clip(shape).background(colors.surface)
             .glideBorder(hot, shape, pal.signal)
             .hoverable(src)
             .clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Tab, onClick = onClick)
-            .controllerConfirm(onClick = onClick),
+            .controllerConfirm(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(icon, contentDescription = null, tint = if (hot) pal.signal else colors.onSurfaceVariant, modifier = Modifier.size(30.dp))
-            Text(stringResource(label), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground,
-                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 8.dp))
-        }
-        if (railBadge(s, key)) Box(Modifier.align(Alignment.TopEnd).padding(12.dp).size(9.dp).clip(CircleShape).background(AttentionAmber))
-        if (count > 0) Box(Modifier.align(Alignment.TopEnd).padding(10.dp)) { CountPill(count) }
+        Box(Modifier.size(44.dp).clip(CircleShape).background(fill), contentAlignment = Alignment.Center) { Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(24.dp)) }
+        Text(stringResource(label), fontSize = 17.sp, fontWeight = FontWeight.Medium, color = colors.onBackground,
+            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        if (railBadge(s, key)) Box(Modifier.size(9.dp).clip(CircleShape).background(AttentionAmber))
+        if (count > 0) CountPill(count)
+        RowChevron()
     }
 }

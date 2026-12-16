@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.ui
 
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -79,10 +80,10 @@ internal fun SourceChip(source: String, small: Boolean = false, modifier: Modifi
 internal fun StateChip(text: String, tone: ChipTone, small: Boolean = false, fraction: Float? = null, key: Any? = null) {
     val pal = LocalPalette.current
     val (fill, ink) = when (tone) {
-        ChipTone.OK -> Color(0xFF16321F) to pal.good
+        ChipTone.OK -> pal.good.copy(alpha = 0.18f).compositeOver(MaterialTheme.colorScheme.surface) to pal.good
         ChipTone.BUSY -> pal.signal.copy(alpha = 0.18f) to pal.signal
-        ChipTone.WARN -> Color(0xFF3A2E10) to Color(0xFFFFC24D)
-        ChipTone.DEAL -> Color(0xFF1E3A1A) to Color(0xFF9BE27A)
+        ChipTone.WARN -> pal.warning.copy(alpha = 0.18f).compositeOver(MaterialTheme.colorScheme.surface) to pal.warning
+        ChipTone.DEAL -> pal.good.copy(alpha = 0.18f).compositeOver(MaterialTheme.colorScheme.surface) to pal.good
         ChipTone.PLAIN -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
     }
     val shape = RoundedCornerShape(10.dp)

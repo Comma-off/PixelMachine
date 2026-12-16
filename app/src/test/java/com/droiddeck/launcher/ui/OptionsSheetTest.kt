@@ -15,7 +15,7 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28], qualifiers = "w640dp-h360dp-land")
-class LiftSheetLayoutTest {
+class OptionsSheetTest {
     @get:Rule val compose = createRobolectricComposeRule()
 
     @Test fun anOpenSwipeUpMenuFollowsTheLauncherPreferenceWithoutLosingItsTab() {
@@ -24,25 +24,18 @@ class LiftSheetLayoutTest {
         prefs.edit().putString(key, LauncherTabLayout.AUTO.id).commit()
         try {
             compose.mainClock.autoAdvance = false
+            val open = androidx.compose.runtime.mutableStateOf(false)
             compose.setContent {
                 DroidDeckTheme {
-                    LiftHero(
-                        key = "steam",
-                        tabs = listOf("steam" to "Steam", "controls" to "Controls", "display" to "Display"),
-                        onOpen = {},
-                        onPrimary = {},
-                        background = {},
-                        words = {},
-                        button = { click -> Button(onClick = click) { Text("Play") } },
-                        rows = { Text("Page: $it") },
-                        modifier = Modifier.fillMaxSize(),
-                        downOpens = false,
-                    )
+                    OptionsSheet(
+                        "steam", "Play", listOf("steam" to "Steam", "controls" to "Controls", "display" to "Display"),
+                        open.value, { open.value = it }, returnFocus = androidx.compose.ui.focus.FocusRequester(),
+                    ) { Text("Page: $it") }
                 }
             }
             compose.waitForIdle()
             compose.mainClock.advanceTimeBy(1_000)
-            compose.onNodeWithTag("sheet-open").performClick()
+            compose.runOnIdle { open.value = true }
             compose.waitForIdle()
             compose.mainClock.advanceTimeBy(1_000)
             compose.onNodeWithTag("tab-menu").assertDoesNotExist()

@@ -1,5 +1,7 @@
 package com.droiddeck.launcher.ui
 
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.platform.testTag
 import com.droiddeck.launcher.R
 import androidx.compose.ui.res.stringResource
@@ -116,9 +118,12 @@ internal fun BottomBar(
     val barContext = LocalContext.current
     remember { RailLabels.load(barContext) }
     val iconOnly = !RailLabels.shown
-    Row(modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface), verticalAlignment = Alignment.CenterVertically) {
-        BoxWithConstraints(Modifier.weight(1f)) {
-            val itemWidth = (maxWidth / keys.size).coerceIn(56.dp, 88.dp)
+    Row(
+        modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        BoxWithConstraints(Modifier.weight(1f).clip(RoundedCornerShape(32.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(horizontal = 6.dp)) {
+            val itemWidth = (maxWidth / keys.size).coerceAtLeast(56.dp)
             Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).onPlaced { content[0] = it }) {
                 if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Horizontal, fill = 1f, always = true)
                 Row(Modifier.selectableGroup().padding(vertical = 4.dp), horizontalArrangement = Arrangement.Center) {
@@ -151,6 +156,26 @@ internal object RailLabels {
 
 private val RailLabelled = 54.dp
 
+/** Plays Steam from any page; the home page has its own button, so it stays away there. */
+@Composable
+private fun RailPlay(elsewhere: Boolean, enabled: Boolean, onPlay: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val label = stringResource(R.string.games_play_steam)
+    val src = remember { MutableInteractionSource() }
+    val pressed by src.collectIsPressedAsState()
+    val corner by animateFloatAsState(if (pressed) 12f else 20f, Motion.sp(0.6f, 800f), label = "fabCorner")
+    AnimatedVisibility(elsewhere, enter = expandVertically(Motion.sp(0.75f)) + fadeIn(Motion.tw(220)), exit = shrinkVertically(Motion.tw(220)) + fadeOut(Motion.tw(160))) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.padding(bottom = 8.dp).size(56.dp).clip(RoundedCornerShape(corner.coerceAtLeast(0f).dp))
+                .background(if (enabled) colors.primaryContainer else colors.surfaceVariant)
+                .focusProperties { canFocus = false }
+                .clickable(interactionSource = src, indication = LocalIndication.current, enabled = enabled, role = Role.Button, onClick = onPlay)
+                .testTag("rail-play").semantics { contentDescription = label },
+        ) { Icon(Icons.Filled.PlayArrow, null, tint = if (enabled) colors.onPrimaryContainer else colors.onSurfaceVariant, modifier = Modifier.size(28.dp)) }
+    }
+}
+
 @Composable
 internal fun SideRail(
     s: FrontEndState, selected: String,
@@ -166,6 +191,7 @@ internal fun SideRail(
         modifier = modifier.width(if (labelled) 88.dp else 72.dp).background(colors.background).padding(vertical = if (compact) 8.dp else 12.dp),
     ) {
         val count = navigationKeys(s).size
+        if (s.running == null) RailPlay(elsewhere = selected != "steam", enabled = !s.busy, onPlay = a.onPlay)
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
         val each = maxHeight / count - 4.dp
         val iconOnly = !labelled || each < RailLabelled
@@ -175,7 +201,7 @@ internal fun SideRail(
         val bounds = remember { androidx.compose.runtime.mutableStateMapOf<String, androidx.compose.ui.geometry.Rect>() }
         val tint = androidx.compose.runtime.rememberUpdatedState(LocalPalette.current.selected)
         val content = remember { arrayOfNulls<LayoutCoordinates>(1) }
-        Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).onPlaced { content[0] = it }) {
+        Box(Modifier.align(Alignment.Center).fillMaxWidth().verticalScroll(rememberScrollState()).onPlaced { content[0] = it }) {
         if (shown in keys) ChipGlide(keys.indexOf(shown), bounds[shown], tint, GlideAxis.Vertical, fill = 1f, always = true)
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,

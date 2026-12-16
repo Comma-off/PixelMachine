@@ -212,7 +212,7 @@ internal object LibraryDisplay {
     val scales = listOf(0.75f, 0.875f, 1f, 1.2f, 1.45f)
     var level by mutableIntStateOf(DEFAULT_LEVEL)
         private set
-    var title by mutableStateOf(false)
+    var title by mutableStateOf(true)
         private set
     var size by mutableStateOf(false)
         private set
@@ -802,11 +802,11 @@ private fun LibraryGrid(
                 canRandom = random.isNotEmpty(), onRandom = { random.randomOrNull()?.let { onOpen(it.key) } })
         }
         val filters: @Composable () -> Unit = { LibraryFilters(sources, source, onSource, manage) }
-        item(key = if (soundMode) "header" else "filters", span = { GridItemSpan(maxLineSpan) }) {
-            Box(Modifier.onSizeChanged { chipsH = it.height }) { Rise(0) { if (soundMode) header() else filters() } }
+        if (showHeader) item(key = "header", span = { GridItemSpan(maxLineSpan) }) { Rise(0) { header() } }
+        item(key = "filters", span = { GridItemSpan(maxLineSpan) }) {
+            Box(Modifier.onSizeChanged { chipsH = it.height }) { Rise(1) { filters() } }
         }
         val splashHeight = with(density) { (gridH - chipsH).toDp() - 28.dp }.coerceAtLeast(300.dp)
-        if (showHeader) item(key = if (soundMode) "filters" else "header", span = { GridItemSpan(maxLineSpan) }) { Rise(1) { if (soundMode) filters() else header() } }
         for ((store, line) in syncing) item(key = "sync-${store.id}", span = { GridItemSpan(maxLineSpan) }) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
                 Text(store.shortLabel + " · " + line, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -907,11 +907,11 @@ private fun LibraryHeader(
 ) {
     val colors = MaterialTheme.colorScheme
     val narrow = LocalNarrowPane.current
-    val heading = if (soundMode) stringResource(R.string.rail_soundtracks) else sourceTitle(source)
-    val soundLead: (@Composable () -> Unit)? = if (!soundMode) { -> if (s.steamGamesX64 && !narrow) ClientTag() } else { ->
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(start = 2.dp, end = 4.dp)) {
-            Text(heading, fontSize = if (narrow) 24.sp else 28.sp, fontWeight = FontWeight.ExtraBold, color = colors.onBackground, maxLines = 1)
-            Text(total.toString(), fontSize = 14.sp, color = colors.onSurfaceVariant, maxLines = 1)
+    val heading = if (soundMode) stringResource(R.string.rail_soundtracks) else if (source == LIBRARY_ALL) stringResource(R.string.rail_games) else sourceTitle(source)
+    val soundLead: (@Composable () -> Unit)? = {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(start = 4.dp, end = 8.dp)) {
+            Text(heading, fontSize = if (narrow) 32.sp else 36.sp, lineHeight = 42.sp, fontWeight = FontWeight.ExtraBold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+            if (total > 0) CountPill(total)
             if (s.steamGamesX64 && !narrow) ClientTag()
         }
     }
@@ -1130,6 +1130,10 @@ private fun LibraryTile(e: LibraryEntry, capsule: Boolean, first: Boolean, navig
             .controllerConfirm(onClick = choose ?: open),
     ) {
         LibraryArt(e, wide, tall, download, hot, capsule, showSource)
+        if (LibraryDisplay.title) Text(
+            e.title, fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground,
+            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+        )
     }
 }
 
@@ -1156,7 +1160,7 @@ private fun LibraryArt(e: LibraryEntry, wide: Any?, tall: Any?, download: Downlo
                     .semantics { contentDescription = label },
             )
         }) else null,
-        showDetail = LibraryDisplay.size || LibraryDisplay.ratings || hot,
+        showDetail = LibraryDisplay.size || LibraryDisplay.ratings || hot, nameBelow = LibraryDisplay.title,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (LibraryDisplay.size || hot) LibrarySize(e)
@@ -1196,7 +1200,7 @@ internal fun scoreWant(e: LibraryEntry): LibraryScores.Want = LibraryScores.Want
 @Composable
 internal fun ArtCard(
     title: String, wide: Any?, tall: Any?, download: DownloadEntry?, hot: Boolean, capsule: Boolean, chip: String?,
-    badge: (@Composable BoxScope.() -> Unit)? = null, showDetail: Boolean = LibraryDisplay.size || hot, detail: @Composable () -> Unit,
+    badge: (@Composable BoxScope.() -> Unit)? = null, showDetail: Boolean = LibraryDisplay.size || hot, nameBelow: Boolean = false, detail: @Composable () -> Unit,
 ) {
     val url = if (capsule) tall ?: wide else wide ?: tall
     val art = cardArtRequest(url, tall)
@@ -1227,7 +1231,7 @@ internal fun ArtCard(
         if (chip != null) Box(Modifier.align(Alignment.TopEnd).padding(6.dp)) {
             StateChip(chip, ChipTone.BUSY, small = true, fraction = download?.let { steadyProgress(it) }, key = download?.key)
         }
-        val showName = LibraryDisplay.title || hot
+        val showName = !nameBelow && (LibraryDisplay.title || hot)
         if (showName || showDetail) {
             val top = with(androidx.compose.ui.platform.LocalDensity.current) { 20.dp.roundToPx() }
             val bottom = with(androidx.compose.ui.platform.LocalDensity.current) { (if (download != null) 14.dp else 6.dp).roundToPx() }

@@ -20,18 +20,18 @@ import java.io.File
  * so UI changes can be looked at without a device. Fails on a preview that throws or draws a single flat colour.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
-@Config(sdk = [34], application = Application::class, qualifiers = "w960dp-h540dp-land-xhdpi")
+@Config(sdk = [34], application = Application::class, qualifiers = "w960dp-h540dp-land-night-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 internal class PreviewRenderTest(private val case: PreviewCase) {
     @get:Rule val compose = createComposeRule()
 
     @Test fun handheld() = render("handheld")
 
-    @Test @Config(qualifiers = "w540dp-h960dp-port-xhdpi")
+    @Test @Config(qualifiers = "w540dp-h960dp-port-night-xhdpi")
     fun portrait() = render("portrait")
 
-    /** A 21:9 phone held upright, where side panels and two-column rows run out of width first. */
-    @Test @Config(qualifiers = "w411dp-h960dp-port-xhdpi")
+    /** A 21:9 phone held upright, where side panels and two-column rows run out of width first. Drawn in the light theme. */
+    @Test @Config(qualifiers = "w411dp-h960dp-port-notnight-xhdpi")
     fun tall() = render("tall")
 
     private fun render(size: String) {

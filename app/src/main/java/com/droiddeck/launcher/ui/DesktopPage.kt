@@ -1,5 +1,7 @@
 package com.droiddeck.launcher.ui
 
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.foundation.layout.FlowRow
 import android.os.Build
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
@@ -98,6 +100,7 @@ import kotlinx.coroutines.withContext
 
 private val DESKTOP_TABS = modeSheetTabs(steam = false) + SheetTab.FILES
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun DesktopPage(s: FrontEndState, a: FrontEndActions, modifier: Modifier, onSelect: (String) -> Unit) {
     val ctx = LocalContext.current
@@ -118,56 +121,45 @@ internal fun DesktopPage(s: FrontEndState, a: FrontEndActions, modifier: Modifie
         onSelect(page)
     }
 
-    LiftHero(
-        key = "desktop", tabs = tabs,
-        onOpen = a.onDesktopSettings, onPrimary = a.onDesktop,
-        modifier = modifier.clipToBounds(),
-        start = if (narrow) 20.dp else 44.dp, bottom = 44.dp,
-        background = {
-            DesktopWall(installed.map { it.iconRes } + apps.mapNotNull { it.icon })
-        },
-        scrim = { lifted ->
-            WallFade()
-            Box(Modifier.graphicsLayer { val v = lifted(); alpha = 1f - v; translationY = -12.dp.toPx() * v }) {
-                DesktopDock(s, a, installed, apps, openFrom = ::openFrom)
-            }
-        },
-        words = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (LocalConfiguration.current.screenHeightDp >= 400) Text(
-                    stringResource(R.string.rail_desktop), fontSize = if (short) 30.sp else 42.sp, lineHeight = if (short) 34.sp else 46.sp,
-                    fontWeight = FontWeight.Black, color = colors.onBackground,
+    var options by remember { mutableStateOf(false) }
+    val optionsFocus = remember { FocusRequester() }
+    LaunchedEffect(options) { if (options) a.onDesktopSettings() }
+    Box(modifier) {
+        StartPage(Modifier) { wide ->
+            HeroCard(Modifier.fillMaxWidth().height(if (wide) (maxHeight * 0.5f).coerceIn(210.dp, 320.dp) else (maxHeight * 0.44f).coerceIn(320.dp, 420.dp)), art = {
+                ShapeArt(apps.mapNotNull { it.icon }.take(3), listOf(Icons.Outlined.DesktopWindows, Icons.Outlined.Apps, Icons.Outlined.Terminal))
+            }) {
+                Text(
+                    stringResource(R.string.rail_desktop), fontSize = if (short) 32.sp else 40.sp, lineHeight = if (short) 38.sp else 46.sp,
+                    fontWeight = FontWeight.ExtraBold, color = colors.onPrimaryContainer,
                 )
                 BusyChip(s)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SplitAction("sheet-open", { options = true }, optionsFocus) {
+                        PrimaryButton(open, enabled = !s.busy, main = true, large = true, icon = Icons.Outlined.DesktopWindows, onClick = a.onDesktop)
+                    }
+                    HeroIconButton(Icons.Outlined.Storefront, stringResource(R.string.flathub_name), FlathubTeal, "desktop:flathub") { at -> openFrom(at, null, "store") }
+                    HeroIconButton(Icons.Filled.Add, stringResource(R.string.user_apps_add), null, "desktop:add") { if (!s.busy) adding = true }
+                }
             }
-        },
-        button = { click ->
-            PrimaryButton(open, enabled = !s.busy, main = true, large = true, icon = Icons.Outlined.DesktopWindows, onClick = click)
-        },
-        beside = {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
-            ) {
-                HeroIconButton(Icons.Outlined.Storefront, stringResource(R.string.flathub_name), FlathubTeal, "desktop:flathub") { at -> openFrom(at, null, "store") }
-                HeroIconButton(Icons.Filled.Add, stringResource(R.string.user_apps_add), null, "desktop:add") { if (!s.busy) adding = true }
-                if (s.desktopPresent) UninstallDesktop(enabled = !s.runtimeActionsBlocked, onUninstall = a.onRemoveDesktop)
-            }
-        },
-        rows = { tab ->
+            DesktopDock(s, a, installed, apps, openFrom = ::openFrom)
+            if (s.desktopPresent) UninstallDesktop(enabled = !s.runtimeActionsBlocked, onUninstall = a.onRemoveDesktop)
+        }
+        OptionsSheet("desktop", stringResource(R.string.rail_desktop), tabs, options, { options = it }, optionsFocus) { tab ->
             if (tab == SheetTab.FILES) DesktopFiles(s, a)
             else a.modeSheet(mode, tab, SheetExtras(
                 performance = { PerformanceLink(a, "desktop", SheetTab.SESSION) },
                 drivers = { summary -> DriversLink(a, summary, "desktop", stringResource(R.string.hop_from_play)) },
             ))
-        },
-    )
+        }
+    }
     if (adding && !s.busy) AddAppDialog(s.ready, onDismiss = { adding = false }) { request, label -> UserAppsState.add(ctx, request, label) }
 }
 
 @Composable
 private fun compactDesktop() = LocalNarrowPane.current || LocalConfiguration.current.screenHeightDp < 600
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun DesktopDock(
     s: FrontEndState, a: FrontEndActions, installed: List<Library.Emulator>, apps: List<UserApps.App>,
@@ -184,17 +176,12 @@ private fun DesktopDock(
     val seen = remember { mutableSetOf<String>() }
     val mounted = remember { booleanArrayOf(false) }
     LaunchedEffect(Unit) { mounted[0] = true }
-    val scroll = rememberScrollState()
     if (keys.isEmpty() && available.isEmpty() && UserAppsState.working == null && UserAppsState.lastError == null) return
-    Column(Modifier.fillMaxWidth().padding(top = if (compactDesktop()) 14.dp else 22.dp)) {
-        Text(
-            stringResource(R.string.user_apps_section), fontSize = 12.sp, fontWeight = FontWeight.Bold,
-            color = colors.onSurfaceVariant, modifier = Modifier.padding(start = if (narrow) 20.dp else 44.dp, bottom = 8.dp),
-        )
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top,
-            modifier = Modifier.fillMaxWidth().onGloballyPositioned { dockAt = it.boundsInRoot() }
-                .edgeFade(scroll).horizontalScroll(scroll).padding(start = if (narrow) 20.dp else 44.dp, end = 20.dp, top = 2.dp, bottom = 4.dp),
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        StartHeading(stringResource(R.string.user_apps_section))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxWidth().onGloballyPositioned { dockAt = it.boundsInRoot() },
         ) {
             keys.forEachIndexed { i, k ->
                 key(k) {
@@ -225,7 +212,6 @@ private fun DesktopDock(
                     }
                 }
             }
-            if (keys.isNotEmpty()) Box(Modifier.padding(horizontal = 4.dp).width(1.dp).height(120.dp).background(pal.line2))
             available.forEach { e ->
                 key(e.id) {
                     val pkg = Library.packageId(e.id)?.let { id -> s.packages?.firstOrNull { it.id == id } }
@@ -251,7 +237,7 @@ private fun DesktopDock(
             }
         }
         if (UserAppsState.working != null || UserAppsState.lastError != null) {
-            Box(Modifier.padding(start = if (narrow) 20.dp else 44.dp, end = 20.dp, top = 6.dp)) { UserAppsProgressLine() }
+            UserAppsProgressLine()
         }
     }
 }
@@ -277,15 +263,6 @@ private fun HeroIconButton(icon: androidx.compose.ui.graphics.vector.ImageVector
             .controllerConfirm { onClick(at) }
             .semantics { contentDescription = description },
     ) { Icon(icon, null, tint = accent, modifier = Modifier.size(26.dp)) }
-}
-
-@Composable
-private fun DesktopWall(icons: List<Any>) {
-    val pal = LocalPalette.current
-    val ground = remember(pal) { Brush.linearGradient(listOf(pal.surfaceVariant, pal.surface)) }
-    TiltedWall(icons.size, if (icons.isEmpty()) 75_000 else 50_000, capW = 132.dp, capH = 84.dp, gap = 14.dp, corner = 8.dp) { i ->
-        WallCapsule(ground, edge = pal.line2, icon = icons.getOrNull(i), bar = pal.background.copy(alpha = 0.7f))
-    }
 }
 
 @Composable

@@ -37,12 +37,11 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.clearAndSetSemantics
 
-// Grows out of the search button over the section pills, with the same spring as the other page searches.
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
-internal fun SettingsPillSearch(
+internal fun SettingsSearchBar(
     modifier: Modifier, searching: Boolean, query: String, onQuery: (String) -> Unit,
-    onOpen: () -> Unit, onClose: () -> Unit, keepOpen: Boolean = false, onSearch: () -> Unit = {}, pills: @Composable () -> Unit,
+    onOpen: () -> Unit, onClose: () -> Unit, keepOpen: Boolean = false, onSearch: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     val open by animateFloatAsState(if (searching) 1f else 0f, Motion.sp(0.75f, 420f), label = "settingsSearch")
@@ -62,22 +61,10 @@ internal fun SettingsPillSearch(
         if (searching) toIcon = false
         else if (toIcon && open <= 0.01f) { focusSoon { icon }; toIcon = false }
     }
-    BoxWithConstraints(modifier, contentAlignment = Alignment.CenterEnd) {
-        val full = maxWidth
-        Box(
-            Modifier.fillMaxWidth().padding(end = 52.dp)
-                .graphicsLayer { alpha = 1f - open; translationX = -24.dp.toPx() * open }
-                .focusProperties { enter = { if (searching) FocusRequester.Cancel else FocusRequester.Default } }
-                .focusGroup()
-                .then(if (searching) Modifier.clearAndSetSemantics {} else Modifier)
-                .then(if (searching) Modifier.pointerInput(Unit) {
-                    awaitPointerEventScope { while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() } }
-                } else Modifier),
-        ) { pills() }
+    Box(modifier) {
         if (searching || open > 0.01f) {
-            val w = lerp(44.dp, (full - 40.dp).coerceIn(44.dp, 640.dp), open)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Box(Modifier.width(w).graphicsLayer { alpha = (open * 1.6f).coerceAtMost(1f) }) {
+                Box(Modifier.weight(1f)) {
                     AdbTextField(
                         value = query, onValueChange = onQuery, label = "", keyboardType = KeyboardType.Text, imeAction = ImeAction.Search,
                         placeholder = stringResource(R.string.settings_search), compact = true, showLabel = false, focusOnShow = focusOnOpen, focusAtTap = focusTap,
@@ -94,7 +81,7 @@ internal fun SettingsPillSearch(
                 SmallIconButton(Icons.Filled.Close, stringResource(R.string.settings_search_clear), tint = colors.onSurfaceVariant) { close() }
             }
         } else {
-            Box(Modifier.focusRequester(icon)) { SearchIcon(stringResource(R.string.settings_search)) { focusTap = ScreenTaps.count; focusOnOpen = true; onOpen() } }
+            Box(Modifier.focusRequester(icon)) { SearchIcon(stringResource(R.string.settings_search), stringResource(R.string.settings_search)) { focusTap = ScreenTaps.count; focusOnOpen = true; onOpen() } }
         }
     }
 }

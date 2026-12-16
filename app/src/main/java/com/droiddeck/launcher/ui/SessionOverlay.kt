@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.ui
 
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.alpha
 import androidx.compose.animation.core.Animatable
@@ -631,8 +632,8 @@ internal fun SessionDrawer(open: Boolean, requestedPage: SessionDrawerPage, cont
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(start = if (docked) 0.dp else DRAWER_HANDLE_STRIP)
-                    .background(if (docked) pal.background else pal.background.copy(alpha = 0.97f))
+                    .then(if (docked) Modifier else Modifier.padding(start = DRAWER_HANDLE_STRIP, top = 8.dp, end = 8.dp, bottom = 8.dp).clip(RoundedCornerShape(32.dp)))
+                    .background(if (docked) pal.background else pal.background.copy(alpha = 0.98f))
                     .blockTouches()
                     .focusGroup()
                     .controllerBack {
@@ -703,18 +704,21 @@ internal fun SessionDrawer(open: Boolean, requestedPage: SessionDrawerPage, cont
                 }
                     StopSessionButton(modifier = focus.track(page, "stop").onGloballyPositioned { stopCoords = it }) { host.open = null; confirmStop = true }
                 }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-                ) {
+                Row(Modifier.weight(1f).fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.fillMaxHeight().clip(RoundedCornerShape(28.dp)).background(colors.surface).padding(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     DrawerBumper("LB", stringResource(R.string.drawer_prev_page), modifier = focus.track(page, "prev")) {
                         host.open = null; onPageChange(pages.strip().step(pages.tabFor(page), -1))
                     }
-                    DrawerPageTabs(page = pages.tabFor(page), pages = pages.strip(), compact = true, modifier = Modifier.weight(1f)) { index -> host.open = null; onPageChange(index) }
+                    DrawerPageTabs(page = pages.tabFor(page), pages = pages.strip(), modifier = Modifier.weight(1f)) { index -> host.open = null; onPageChange(index) }
                     DrawerBumper("RB", stringResource(R.string.drawer_next_page), modifier = focus.track(page, "next")) {
                         host.open = null; onPageChange(pages.strip().step(pages.tabFor(page), 1))
                     }
                 }
+                Column(Modifier.weight(1f).fillMaxHeight()) {
+                if (!insideMore && !airPanel) Text(
+                    stringResource(page.title), fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.ExtraBold, color = colors.onBackground,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp, bottom = 4.dp),
+                )
                 if (insideMore && !managing && !airPanel) DrawerMoreBack(stringResource(page.title), focus.track(page, "more-back")) { host.open = null; onPageChange(SessionDrawerPage.MORE) }
                 if (airPanel && !managing) DrawerMoreBack(stringResource(R.string.air_triggers_title), focus.track(page, "air-triggers-back"),
                     parent = stringResource(page.title)) { host.open = null; airTriggersShown = false }
@@ -761,6 +765,7 @@ internal fun SessionDrawer(open: Boolean, requestedPage: SessionDrawerPage, cont
                     }
                 } }
                 }
+                } }
             }
             if (!docked) DrawerResizeHandle(
                 width = sheetWidth, min = minSheet, max = maxSheet,
@@ -1400,69 +1405,44 @@ private fun DrawerBumper(label: String, description: String, modifier: Modifier 
 }
 
 @Composable
-private fun DrawerPageTabs(page: SessionDrawerPage, pages: List<SessionDrawerPage>, modifier: Modifier = Modifier, compact: Boolean = false, onSelect: (SessionDrawerPage) -> Unit) {
+private fun DrawerPageTabs(page: SessionDrawerPage, pages: List<SessionDrawerPage>, modifier: Modifier = Modifier, onSelect: (SessionDrawerPage) -> Unit) {
     val colors = MaterialTheme.colorScheme
     val pal = LocalPalette.current
-    val count = pages.size
-    val selectedIndex = pages.indexOf(page)
-    val middle = (count - 1) / 2f
-    val motion = Motion.tw<Float>(340, easing = FastOutSlowInEasing)
-    androidx.compose.foundation.layout.BoxWithConstraints(
-        contentAlignment = Alignment.Center,
-        modifier = modifier.height(if (compact) 48.dp else 64.dp).clip(androidx.compose.foundation.shape.CircleShape).background(colors.surface).padding(horizontal = 6.dp).selectableGroup(),
-    ) {
-        val tab = if (compact) 40f else 44f
-        val scrolling = maxWidth < (tab + (count - 1) * 24f).dp
-        val scroll = rememberScrollState()
-        val density = LocalDensity.current.density
-        LaunchedEffect(scrolling, selectedIndex, maxWidth) {
-            if (scrolling) scroll.animateScrollTo(((selectedIndex * (tab + 4f) + tab / 2f - maxWidth.value / 2f) * density).roundToInt().coerceAtLeast(0))
-        }
-        val spacing = ((maxWidth.value - tab) / ((count - 1) * (1f + DRAWER_TAB_LEAN_DP / DRAWER_TAB_SPACING_DP))).coerceIn(24f, DRAWER_TAB_SPACING_DP)
-        val leanStep = DRAWER_TAB_LEAN_DP * spacing / DRAWER_TAB_SPACING_DP
-        val lean by animateFloatAsState(-(selectedIndex - middle) * leanStep, motion, label = "tabLean")
-        @Composable fun tabs() { pages.forEachIndexed { index, item ->
-            androidx.compose.runtime.key(item) {
-                val selected = item == page
-                val source = remember { MutableInteractionSource() }
-                val focused = source.collectIsFocusedAsState().value
-                val scale by animateFloatAsState(if (selected || scrolling) 1f else DRAWER_TAB_SIDE_SCALE, motion, label = "tabScale")
-                val alpha by animateFloatAsState(if (selected || scrolling) 1f else DRAWER_TAB_SIDE_ALPHA, motion, label = "tabAlpha")
-                val glow by animateFloatAsState(if (selected) 1f else 0f, motion, label = "tabGlow")
-                val pageDescription = stringResource(R.string.drawer_page_desc, stringResource(item.title))
-                val tint by animateColorAsState(if (selected) pal.onSignal else colors.onSurfaceVariant, Motion.tw(340, easing = FastOutSlowInEasing), label = "tabTint")
-                val select = { onSelect(item) }
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .then(if (scrolling) Modifier else Modifier.offset(x = ((index - middle) * spacing + lean).dp))
-                        .size(width = (if (scrolling) tab else minOf(tab, spacing + 2f)).dp, height = minOf(tab, 36f).dp)
-                        .graphicsLayer { scaleX = scale; scaleY = scale; this.alpha = alpha }
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(pal.signal.copy(alpha = glow))
-                        .glideBorder(focused, RoundedCornerShape(24.dp), colors.onBackground)
-                        .semantics { contentDescription = pageDescription }
-                        .testTag("drawer-tab-${item.name.lowercase()}")
-                        .hoverable(source)
-                        .selectable(selected = selected, role = androidx.compose.ui.semantics.Role.Tab, interactionSource = source, indication = LocalIndication.current, onClick = select)
-                        .controllerConfirm(onClick = select),
-                ) {
-                    if (item == SessionDrawerPage.FRAMEGEN) {
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier, contentAlignment = Alignment.TopCenter) {
+        val height = (maxHeight / pages.size.coerceAtLeast(1)).coerceIn(40.dp, 52.dp)
+        Column(Modifier.verticalScroll(rememberScrollState()).selectableGroup(), horizontalAlignment = Alignment.CenterHorizontally) {
+            pages.forEach { item ->
+                androidx.compose.runtime.key(item) {
+                    val selected = item == page
+                    val source = remember { MutableInteractionSource() }
+                    val focused = source.collectIsFocusedAsState().value
+                    val fill by animateFloatAsState(if (selected) 1f else 0f, Motion.sp(0.75f, 500f), label = "tabFill")
+                    val tint by animateColorAsState(if (selected) pal.onSignal else colors.onSurfaceVariant, Motion.tw(220), label = "tabTint")
+                    val pageDescription = stringResource(R.string.drawer_page_desc, stringResource(item.title))
+                    val reveal = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+                    LaunchedEffect(selected) { if (selected) reveal.bringIntoView() }
+                    val shape = androidx.compose.foundation.shape.CircleShape
+                    val select = { onSelect(item) }
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.bringIntoViewRequester(reveal).size(width = 52.dp, height = height).padding(vertical = 2.dp)
+                            .clip(shape)
+                            .glideBorder(focused, shape, colors.onBackground)
+                            .semantics { contentDescription = pageDescription }
+                            .testTag("drawer-tab-${item.name.lowercase()}")
+                            .hoverable(source)
+                            .selectable(selected = selected, role = androidx.compose.ui.semantics.Role.Tab, interactionSource = source, indication = LocalIndication.current, onClick = select)
+                            .controllerConfirm(onClick = select),
+                    ) {
+                        Box(Modifier.matchParentSize().graphicsLayer { alpha = fill.coerceIn(0f, 1f); scaleX = 0.5f + 0.5f * fill }.clip(shape).background(pal.signal))
                         Icon(
-                            imageVector = ImageVector.vectorResource(R.drawable.ic_frame_generation),
-                            contentDescription = null,
-                            tint = tint,
-                            modifier = Modifier.size(if (compact) 22.dp else 30.dp),
+                            if (item == SessionDrawerPage.FRAMEGEN) ImageVector.vectorResource(R.drawable.ic_frame_generation) else item.icon,
+                            contentDescription = null, tint = tint, modifier = Modifier.size(24.dp),
                         )
-                    } else {
-                        Icon(item.icon, contentDescription = null, tint = tint, modifier = Modifier.size(if (compact) 22.dp else 30.dp))
                     }
                 }
             }
         }
-        }
-        if (scrolling) Row(Modifier.fillMaxWidth().horizontalScroll(scroll), horizontalArrangement = Arrangement.spacedBy(4.dp)) { tabs() }
-        else tabs()
     }
 }
 
@@ -2608,14 +2588,6 @@ private fun <T> DrawerStackedChoice(
     RowGap()
 }
 
-private const val DRAWER_TAB_SPACING_DP = 48f
-
-private const val DRAWER_TAB_LEAN_DP = 0f
-
-private const val DRAWER_TAB_SIDE_SCALE = 1f
-
-private const val DRAWER_TAB_SIDE_ALPHA = 1f
-
 private val StepPull = 6.dp
 private val StepBoxCorner = 16.dp
 private val StepFillet = 10.dp
@@ -2701,33 +2673,14 @@ private fun StopConfirm(
                 .focusProperties { canFocus = false }
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, enabled = open, onClick = onCancel),
         )
-        val path = remember { Path() }
-        val boxCorner = with(density) { StepBoxCorner.toPx() }
-        val fillet = with(density) { StepFillet.toPx() }
-        val rim = with(density) { 1.4.dp.toPx() }
-        val restFill = colors.surface
-        val hotFill = lerp(colors.surface, colors.error, 0.22f)
-        Canvas(Modifier.fillMaxSize()) {
-            if (!grown) return@Canvas
-            stepPath(path, p, left.value, bottom.value, p.bottom + pull, boxCorner, fillet)
-            drawPath(path, lerp(hotFill, restFill, tint.value))
-            drawPath(path, colors.error.copy(alpha = lerp(0.9f, 0.55f, tint.value)), style = Stroke(rim))
-        }
-        Row(
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier.offset { IntOffset(p.left.roundToInt(), p.top.roundToInt()) }
-                .size(with(density) { p.width.toDp() }, with(density) { p.height.toDp() })
-                .padding(start = 12.dp, end = 14.dp),
-        ) {
-            Icon(Icons.Outlined.PowerSettingsNew, contentDescription = null, tint = colors.error, modifier = Modifier.size(18.dp))
-            Text(stringResource(R.string.drawer_stop), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.error, maxLines = 1, softWrap = false)
-        }
         val maxW = with(density) { StepBoxMaxWidth.toPx() }.coerceAtMost(p.right)
         Column(
             modifier = Modifier
                 .offset { IntOffset((p.right - (content?.width ?: maxW.roundToInt())).roundToInt(), (p.bottom + pull).roundToInt()) }
                 .width(with(density) { maxW.toDp() })
                 .onSizeChanged { if (content != it) content = it }
+                .graphicsLayer { alpha = tint.value; scaleX = 0.86f + 0.14f * tint.value; scaleY = scaleX; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(1f, 0f) }
+                .clip(RoundedCornerShape(28.dp)).background(colors.surfaceVariant)
                 .controllerBack(onCancel)
                 .onPreviewKeyEvent { e ->
                     if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false

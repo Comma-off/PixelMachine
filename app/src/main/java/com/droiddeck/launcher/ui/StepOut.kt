@@ -72,52 +72,6 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 
-internal fun stepPath(
-    path: Path, p: Rect, left: Float, bottom: Float, pullTop: Float, box: Float, fillet: Float,
-    pillCorner: Float = minOf(p.height / 2f, p.width / 2f),
-) {
-    path.reset()
-    val r = p.right; val tl = p.left; val tt = p.top
-    val pb = maxOf(bottom, p.bottom)
-    val l = minOf(left, tl)
-    val pt = minOf(pullTop, pb)
-    val sw = tl - l
-    val h = (pb - pt).coerceAtLeast(0f)
-    val rt = minOf(pillCorner, p.height / 2f, p.width / 2f)
-    val rbr = minOf(box, (pb - tt) / 2f)
-    val rbl = minOf(lerpF(minOf(box, (pb - tt) / 2f), minOf(box, h / 2f), (sw / box).coerceIn(0f, 1f)), (r - l) / 2f)
-    val rpl = minOf(box, sw / 2f, h / 2f)
-    val yl = minOf(pt + rpl, pb - rbl)
-    val sy = yl - rpl
-    val f = minOf(fillet, sw / 2f, (sy - tt - rt).coerceAtLeast(0f))
-    fun corner(rect: Rect, start: Float, sweep: Float, endX: Float, endY: Float) {
-        if (rect.width < 0.5f) path.lineTo(endX, endY) else path.arcTo(rect, start, sweep, false)
-    }
-    path.moveTo(tl + rt, tt)
-    path.lineTo(r - rt, tt)
-    corner(Rect(r - 2 * rt, tt, r, tt + 2 * rt), -90f, 90f, r, tt + rt)
-    path.lineTo(r, pb - rbr)
-    corner(Rect(r - 2 * rbr, pb - 2 * rbr, r, pb), 0f, 90f, r - rbr, pb)
-    path.lineTo(l + rbl, pb)
-    corner(Rect(l, pb - 2 * rbl, l + 2 * rbl, pb), 90f, 90f, l, pb - rbl)
-    path.lineTo(l, yl)
-    corner(Rect(l, sy, l + 2 * rpl, sy + 2 * rpl), 180f, 90f, l + rpl, sy)
-    path.lineTo(tl - f, sy)
-    corner(Rect(tl - 2 * f, sy - 2 * f, tl, sy), 90f, -90f, tl, sy - f)
-    path.lineTo(tl, tt + rt)
-    corner(Rect(tl, tt, tl + 2 * rt, tt + 2 * rt), 180f, 90f, tl + rt, tt)
-    path.close()
-}
-
-internal fun stepPathRight(
-    path: Path, p: Rect, right: Float, bottom: Float, pullTop: Float, box: Float, fillet: Float,
-    pillCorner: Float = minOf(p.height / 2f, p.width / 2f),
-) {
-    val axis = p.left + p.right
-    stepPath(path, p, axis - right, bottom, pullTop, box, fillet, pillCorner)
-    path.transform(Matrix().apply { this[0, 0] = -1f; this[3, 0] = axis })
-}
-
 private fun lerpF(a: Float, b: Float, t: Float) = a + (b - a) * t
 
 internal enum class StepSide {
@@ -249,7 +203,7 @@ private fun StepOutPanel(
                 }
                 coroutineScope {
                     launch { dim.animateTo(1f, Motion.tw(260)) }
-                    launch { tint.animateTo(1f, Motion.tw(200)) }
+                    launch { tint.animateTo(1f, Motion.sp(0.8f, 500f)) }
                     moving = true
                     val down = launch { bottom.animateTo(boxBottom, Motion.sp(0.8f, 380f)) }
                     val across = launch { edge.animateTo(out, Motion.sp(0.8f, 380f)) }
@@ -297,33 +251,6 @@ private fun StepOutPanel(
                 .focusProperties { canFocus = false }
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, enabled = open, onClick = onDismiss),
         )
-        val path = remember { Path() }
-        val boxCorner = with(density) { OutBoxCorner.toPx() }
-        val fillet = with(density) { OutFillet.toPx() }
-        val rim = with(density) { 1.4.dp.toPx() }
-        val restFill = colors.surface
-        val hotFill = lerp(colors.surface, accent, 0.22f)
-        Canvas(Modifier.fillMaxSize()) {
-            if (!grown) return@Canvas
-            if (side == StepSide.Left) stepPath(path, pill, edge.value, bottom.value, pill.bottom + pull, boxCorner, fillet, corner)
-            else stepPathRight(path, pill, edge.value, bottom.value, pill.bottom + pull, boxCorner, fillet, corner)
-            if (up) path.transform(Matrix().apply { this[1, 1] = -1f; this[3, 1] = pill.top + pill.bottom })
-            val a = measured?.let { c ->
-                val (rest, out) = stepReach(side, pill, hostWidth, c.width)
-                val down = pill.bottom + pull + c.height - pill.bottom
-                val across = kotlin.math.abs(out - rest)
-                val fd = if (down < 1f) 1f else (bottom.value - pill.bottom) / down
-                val fa = if (across < 1f) 1f else kotlin.math.abs(edge.value - rest) / across
-                ((minOf(fd, fa) - 0.1f) / 0.3f).coerceIn(0f, 1f)
-            } ?: 0f
-            if (a <= 0.01f) return@Canvas
-            drawPath(path, lerp(hotFill, restFill, tint.value), alpha = a)
-        }
-        if (grown) Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.offset { IntOffset(pill.left.roundToInt(), pill.top.roundToInt()) }
-                .size(with(density) { pill.width.toDp() }, with(density) { pill.height.toDp() }),
-        ) { handle() }
         val x = if (side == StepSide.Left) pill.right - (measured?.width?.toFloat() ?: maxW) else pill.left
         Column(
             modifier = Modifier
@@ -331,12 +258,20 @@ private fun StepOutPanel(
                 .widthIn(min = with(density) { pill.width.toDp() }, max = with(density) { maxW.toDp() })
                 .heightIn(max = availableHeight)
                 .onSizeChanged { if (measured != it) measured = it }
+                .graphicsLayer {
+                    val v = tint.value
+                    alpha = v
+                    scaleX = 0.86f + 0.14f * v
+                    scaleY = 0.86f + 0.14f * v
+                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin(if (side == StepSide.Left) 1f else 0f, if (up) 1f else 0f)
+                }
+                .clip(RoundedCornerShape(28.dp)).background(colors.surfaceVariant)
                 .controllerBack(onDismiss)
                 .onFocusChanged { holdsFocus = it.hasFocus }
                 .focusProperties { exit = { if (openNow.value) FocusRequester.Cancel else FocusRequester.Default } }
                 .focusGroup()
                 .verticalScroll(rememberScrollState())
-                .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 12.dp),
+                .padding(16.dp),
         ) { androidx.compose.runtime.CompositionLocalProvider(LocalRowGapShown provides false) { StepOutScope(pieces, first, open, availableHeight).content() } }
     }
 }

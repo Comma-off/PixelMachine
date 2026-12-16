@@ -130,15 +130,6 @@ internal object SheetTab {
     const val BOOT_MOVIES = "boot-movies"
 }
 
-internal fun sheetTop(paneH: Float, buttonH: Float, minAbove: Float, ride: Float): Float =
-    maxOf(paneH * 60f / 360f, minAbove + buttonH / 2f - ride)
-
-private class SheetDrag {
-    var from = 0f
-    var progress = 0f
-    var engaged = false
-}
-
 internal class SheetBeat(private val pieces: List<Animatable<Float, AnimationVector1D>>) {
     private var next = 1
     fun take(): Int = next++
@@ -148,8 +139,6 @@ internal class SheetBeat(private val pieces: List<Animatable<Float, AnimationVec
 internal val LocalSheetBeat = staticCompositionLocalOf<SheetBeat?> { null }
 
 internal val LocalSheetChipWidth = compositionLocalOf { Dp.Unspecified }
-
-internal val LocalPlayRect = compositionLocalOf<Rect?> { null }
 
 private val ChipGap = 6.dp
 
@@ -167,21 +156,8 @@ internal fun Modifier.sheetPiece(): Modifier {
     }
 }
 
-private val SheetInset = 12.dp
-private val SheetCorner = 18.dp
-private val ChipsTop = 14.dp
-private val RowsTop = 54.dp
-private const val PIECES = 12
 
-@OptIn(ExperimentalComposeUiApi::class, androidx.compose.animation.ExperimentalAnimationApi::class)
-@Composable
-internal fun LiftHero(
-    key: String,
-    tabs: List<Pair<String, String>>,
-    onOpen: () -> Unit,
-    onPrimary: () -> Unit,
-    background: @Composable () -> Unit,
-    scrim: @Composable (lifted: () -> Float) -> Unit = {},
+,
     words: @Composable () -> Unit,
     beside: @Composable () -> Unit = {},
     button: @Composable (onClick: () -> Unit) -> Unit,

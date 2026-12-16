@@ -48,6 +48,8 @@ class Palette(
     val onBackground: Color, val onSurfaceVariant: Color,
     val primary: Color, val primary2: Color, val onPrimary: Color, val signal: Color,
     val good: Color, val error: Color = Color(0xFFFF8A80), val warning: Color = Color(0xFFFFB547),
+    /** The system's own colour roles, when the palette is taken from the wallpaper. */
+    val roles: androidx.compose.material3.ColorScheme? = null,
 )
 
 data class CustomThemeColors(
@@ -92,7 +94,7 @@ object Themes {
     var customColors by mutableStateOf(CustomThemeColors())
         private set
 
-    /** The wallpaper's dark colours; null below Android 12, where the theme falls back to [PIXEL]'s. */
+    /** The wallpaper's colours, light or dark with the system; null below Android 12, where the theme falls back to [PIXEL]'s. */
     private var wallpaper by mutableStateOf<Palette?>(null)
 
     const val RGB_SPEEDS = 10
@@ -145,19 +147,20 @@ object Themes {
 
     @androidx.annotation.RequiresApi(31)
     private fun wallpaperPalette(context: Context): Palette {
-        fun tone(id: Int) = Color(context.getColor(id))
-        val primary = tone(android.R.color.system_accent1_200)
+        val night = context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
+        val from = if (night) androidx.compose.material3.dynamicDarkColorScheme(context) else androidx.compose.material3.dynamicLightColorScheme(context)
+        // Cards are drawn with surface and their controls with surfaceVariant, so both take the container tones.
+        val roles = from.copy(background = from.surface, surface = from.surfaceContainer, surfaceVariant = from.surfaceContainerHighest)
         return Palette(
             MATERIAL_YOU, R.string.theme_material_you, R.string.theme_material_you_detail,
-            background = tone(android.R.color.system_neutral1_900).darker(0.72f), surface = tone(android.R.color.system_neutral1_900),
-            surfaceVariant = tone(android.R.color.system_neutral1_800), line = tone(android.R.color.system_neutral1_800), line2 = tone(android.R.color.system_neutral2_600),
-            onBackground = tone(android.R.color.system_neutral1_100), onSurfaceVariant = tone(android.R.color.system_neutral2_200),
-            primary = primary, primary2 = primary, onPrimary = tone(android.R.color.system_accent1_800), signal = primary,
-            good = Color(0xFF7FDBA4), error = Color(0xFFFF7A90), warning = Color(0xFFFFCB6B),
+            background = roles.background, surface = roles.surface, surfaceVariant = roles.surfaceVariant,
+            line = roles.outlineVariant, line2 = roles.outline,
+            onBackground = roles.onBackground, onSurfaceVariant = roles.onSurfaceVariant,
+            primary = roles.primary, primary2 = roles.primary, onPrimary = roles.onPrimary, signal = roles.primary,
+            good = if (night) Color(0xFF7FDBA4) else Color(0xFF146C3A), error = roles.error,
+            warning = if (night) Color(0xFFFFCB6B) else Color(0xFF8A5100), roles = roles,
         )
     }
-
-    private fun Color.darker(by: Float) = Color(red * by, green * by, blue * by, alpha)
 
     fun setTrueBlackHighlight(context: Context, highlight: Int) {
         SessionPrefs.setTrueBlackHighlight(context, highlight)
@@ -305,14 +308,15 @@ object Themes {
 
 val LocalPalette = staticCompositionLocalOf { Themes.byId(Themes.PIXEL) }
 
-val Palette.onSignal: Color get() = if (signal.luminance() > 0.18f) Color(0xFF03111F) else Color.White
+val Palette.onSignal: Color get() = roles?.onPrimary ?: if (signal.luminance() > 0.18f) Color(0xFF03111F) else Color.White
 
 internal val LocalSolidPalette = staticCompositionLocalOf<Palette?> { null }
 
 @Composable
 fun DroidDeckTheme(theme: String? = null, appScale: Int = AppUiPrefs.DEFAULT_SCALE, frost: FrostChoice? = null, content: @Composable () -> Unit) {
     val context = LocalContext.current
-    remember(context) { Themes.loadGradient(context) }
+    val night = LocalConfiguration.current.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK
+    remember(context, night) { Themes.loadGradient(context) }
     val id = theme ?: SessionPrefs.theme(context)
     val animatedHue = when {
         id == Themes.INNER_GAMER -> AnimatedThemeHue(Themes.rgbSpeed, "innerGamer")
@@ -383,12 +387,13 @@ private val ExpressiveShapes = Shapes(
 
 /** Behind a chosen item that is not the page's main action. */
 internal val Palette.selected: Color get() {
+    roles?.let { return it.secondaryContainer }
     if (background.luminance() > 0.5f) return lerp(surfaceVariant.copy(alpha = 1f), signal, 0.2f)
     val hsv = ThemeColors.toHsv(signal.toArgb())
     return Color(ThemeColors.fromHsv(hsv.h, hsv.s * 0.95f, 0.38f))
 }
 
-private fun Palette.scheme() = darkColorScheme(
+private fun Palette.scheme() = roles ?: darkColorScheme(
     primary = primary, onPrimary = onPrimary,
     primaryContainer = lerp(surfaceVariant, primary, 0.34f), onPrimaryContainer = onBackground, inversePrimary = primary2,
     secondary = onSurfaceVariant, onSecondary = background,
