@@ -2278,6 +2278,40 @@ class GameEnvironmentTest(unittest.TestCase):
                 self.assertEqual(config.read_text(), "[SystemSettings]\nElectra.Win.H264UseOldOutputPath=1\n"
                                  "Electra.Win.H265UseOldOutputPath=1\n")
 
+    def test_the_decoder_switch_follows_the_game_that_starts(self):
+        text = b"SteamGameId\0\0%s\0HACK: setting MF_SA_D3D11_AWARE to FALSE.\n\0"
+        with tempfile.TemporaryDirectory() as tmp:
+            proton = Path(tmp) / "proton"
+            names = [Path(tmp) / "files/lib/wine" / arch / "winedmo.dll" for arch in ("aarch64-windows", "x86_64-windows")]
+            for dll in names:
+                dll.parent.mkdir(parents=True)
+                dll.write_bytes(b"MZ 4115450 " + text % b"4115450" + b"end")
+                dll.chmod(0o444)
+            apply = MODULE["decode_video_to_memory"]
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertFalse(apply("42", str(proton)))
+                self.assertTrue(apply("4150720", str(proton)))
+                for dll in names:
+                    self.assertEqual(b"MZ 4115450 " + text % b"4150720" + b"end", dll.read_bytes())
+                    self.assertEqual(0o444, dll.stat().st_mode & 0o777)
+                self.assertFalse(apply("4150720", str(proton)))
+                self.assertTrue(apply("4115450", str(proton)))
+                self.assertEqual(b"MZ 4115450 " + text % b"4115450" + b"end", names[0].read_bytes())
+            self.assertEqual([], list(Path(tmp).rglob(".winedmo-*")))
+
+    def test_a_proton_without_the_decoder_switch_is_named(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            errors = io.StringIO()
+            with contextlib.redirect_stderr(errors):
+                self.assertFalse(MODULE["decode_video_to_memory"]("4150720", tmp + "/proton"))
+            self.assertIn("GE-Proton11-19", errors.getvalue())
+
+    def test_drunken_goddess_reflux_uses_direct3d_11_unless_told_otherwise(self):
+        exe = "/game/PUKEY_GODDESS_SHOT_TRICK.exe"
+        self.assertEqual(["-d3d11"], MODULE["engine_fixes"](exe, [])[1])
+        for chosen in ("-d3d11", "-dx12", "-D3D12"):
+            self.assertEqual([], MODULE["engine_fixes"](exe, [chosen])[1])
+
     def test_dragon_quest_monsters_4_keeps_other_engine_settings(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "pfx").mkdir()

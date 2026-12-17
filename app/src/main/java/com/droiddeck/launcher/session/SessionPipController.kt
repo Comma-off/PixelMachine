@@ -83,6 +83,7 @@ class SessionPipController(
     }
 
     fun changed(inPip: Boolean) {
+        android.util.Log.i("SessionPip", if (inPip) "floating window opened" else "floating window closed")
         if (inPip) {
             transitioning = false
             visit = true
