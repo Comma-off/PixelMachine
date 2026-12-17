@@ -22,7 +22,8 @@ built() { # version code: an APK as Gradle leaves it, signed with the test key
 release() { built "$1"; bash tools/pixelmachine/sign.sh "$work/built$1.apk" "$work/release$1.apk"; }
 install() {
   for _ in 1 2 3 4 5; do
-    adb install -r "$1" 2>&1 | tee "$work/log" | tail -1
+    adb install -r "$1" > "$work/log" 2>&1 || true
+    grep -v '^$' "$work/log" | tail -1
     grep -q '^Success' "$work/log" && return 0
     # An emulator that is still busy starting can lose its package service for a while.
     grep -qE "Broken pipe|Can't find service|device offline" "$work/log" || return 1
@@ -57,12 +58,20 @@ echo "ok: a key the repo does not name is refused"
 app=com.pixel.machine
 first() { adb shell dumpsys package "$app" | sed -n 's/^ *firstInstallTime=//p' | head -1; }
 adb uninstall "$app" >/dev/null 2>&1 || true
-install "$1"
+old=$work/pixelmachine.apk
+cp "$1" "$old"
+if ! adb shell getprop ro.product.cpu.abilist | grep -q arm64; then
+  # Without ARM translation Android refuses the native libraries, which signing does not look at.
+  zip -qd "$old" 'lib/*'
+  "$tools/zipalign" -f 4 "$old" "$work/aligned.apk"
+  "$tools/apksigner" sign --ks keystore/testkey.p12 --ks-type PKCS12 --ks-key-alias testkey --ks-pass env:TEST_PASSWORD --out "$old" "$work/aligned.apk"
+fi
+install "$old"
 since=$(first)
 echo "$new" > "$RELEASE_SIGNER_FILE"
-bash tools/pixelmachine/sign.sh "$1" "$work/app.apk"
+bash tools/pixelmachine/sign.sh "$old" "$work/app.apk"
 sleep 2
 install "$work/app.apk"
 [ -n "$since" ] && [ "$(first)" = "$since" ] || { echo "PixelMachine was installed afresh"; exit 1; }
-if install "$1"; then echo "the test key alone took PixelMachine back"; exit 1; fi
+if install "$old"; then echo "the test key alone took PixelMachine back"; exit 1; fi
 echo "ok: PixelMachine itself moved to the new key in place"

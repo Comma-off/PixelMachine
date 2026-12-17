@@ -27,7 +27,7 @@ jobs:
           - { image: 'android-28;default' }
           - { image: 'android-35;google_apis', app: true }
           - { image: 'android-36;google_apis', app: true }
-          - { image: 'android-37.0;google_apis', app: true }
+          - { image: 'android-37.0;default', app: true }
     steps:
       - uses: actions/checkout@v4
         with:
