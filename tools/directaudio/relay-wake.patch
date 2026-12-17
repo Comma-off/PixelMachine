@@ -1,0 +1,38 @@
+--- a/directaudio-relay.c
++++ b/directaudio-relay.c
+@@ -105,6 +105,7 @@
+ #define DA_DEFAULT_MS         12
+ #define DA_DEFAULT_MAX_MS     100
+ #define DA_FREEZE_GAP_NS      500000000ull
++#define DA_SETTLE_NS       2000000000ull
+ #define DA_CB_STALL_NS        1000000000ull
+ #define DA_DECAY_QUIET_NS     10000000000ull
+ #define DA_DECAY_PUNISH_NS    5000000000ull
+@@ -167,6 +168,7 @@
+     AAudioStream *aq;
+     int32_t last_xrun;
+     uint64_t last_cb_ns, last_xrun_ns, last_decay_ns, wd_last_tick_ns;
++    uint64_t settle_until_ns;
+     int32_t base_buf_frames, decay_floor;
+     unsigned int decay_backoff, cb_count, wd_last_cb;
+     int reopen_running, reopen_redo;
+@@ -303,8 +305,19 @@
+         {
+             c->last_xrun = AAudioStream_getXRunCount(aq);
+             c->last_xrun_ns = now;
++            c->settle_until_ns = now + DA_SETTLE_NS;
+         }
+     }
++    /* Waking from a pause (DroidDeck stops the whole session in the background),
++     * the callbacks catch up before the game runs again. That is not the game
++     * being late, and buffers grown for it would delay its sound for good. */
++    if (now < c->settle_until_ns)
++    {
++        c->last_xrun = AAudioStream_getXRunCount(aq);
++        c->last_xrun_ns = now;
++        c->starved = 0;
++        short_read = starving = 0;
++    }
+     __atomic_add_fetch(&c->cb_count, 1, __ATOMIC_SEQ_CST);
+     __atomic_store_n(&r->cb_count, c->cb_count, __ATOMIC_RELAXED);
+ 
