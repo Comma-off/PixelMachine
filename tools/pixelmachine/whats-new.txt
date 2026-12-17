@@ -1,4 +1,3 @@
-0.4.16
+0.4.17
 
-- Fixes the update to PixelMachine's own signing key, which Android refused in 0.4.15. Your games and settings stay.
-- If the app on your phone is older than 0.4.14, install this version by hand, over the one you have.
+- Battery saver keeps the screen at 60 Hz on the Pixel 11 Pro. Before, the app went back to 120 Hz after a few seconds.

@@ -101,6 +101,8 @@ class PerfModeTest {
         assertTrue(PerfMode.panelHeld(185f, 120f))
         assertTrue(PerfMode.panelHeld(60f, 120f))
         assertFalse(PerfMode.panelHeld(120f, 119.88f))
+        assertFalse("granted inside the 120 Hz mode", PerfMode.panelHeld(60f, 120f, 60f))
+        assertTrue(PerfMode.panelHeld(60f, 120f, 120f))
         assertFalse(PerfMode.panelHeld(0f, 120f))
         assertEquals(listOf(120), PerfMode.panelRates(modes, modes[1], Float.POSITIVE_INFINITY, 120f).toList())
         assertEquals(listOf(60, 120, 185), PerfMode.panelRates(modes, modes[1], Float.POSITIVE_INFINITY, 0f).toList())

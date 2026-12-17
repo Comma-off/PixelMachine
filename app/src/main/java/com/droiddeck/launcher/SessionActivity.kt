@@ -3737,7 +3737,10 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
     private fun hostFrameCap(): Int {
         if (glassesScreen != null || bottomOutputActive) return 0
         val display = (if (Build.VERSION.SDK_INT >= 30) display else @Suppress("DEPRECATION") windowManager.defaultDisplay) ?: return 0
-        return SessionPrefs.hostFrameCap(display.refreshRate, display.mode.refreshRate)
+        // At the rate this window asked for, the guest is already paced to it.
+        val wanted = window.attributes.preferredDisplayModeId
+        val requested = display.supportedModes?.firstOrNull { wanted != 0 && it.modeId == wanted }?.refreshRate
+        return SessionPrefs.hostFrameCap(display.refreshRate, minOf(display.mode.refreshRate, requested ?: Float.POSITIVE_INFINITY))
     }
 
     private fun compositorFpsLimit(): Int = SessionPrefs.compositorFpsLimit(

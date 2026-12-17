@@ -76,12 +76,16 @@ object PerfMode {
         val display = display(a)
         val wanted = a.window.attributes.preferredDisplayModeId
         val requested = display?.supportedModes?.firstOrNull { wanted != 0 && it.modeId == wanted }
-        if (display != null && requested != null && panelHeld(requested.refreshRate, display.mode.refreshRate)) display.mode.refreshRate
+        if (display != null && requested != null && panelHeld(requested.refreshRate, display.mode.refreshRate, display.refreshRate)) display.mode.refreshRate
         else 0f
     } catch (t: Throwable) { Log.w(TAG, "panel held", t); 0f }
 
-    internal fun panelHeld(requestedHz: Float, activeHz: Float): Boolean =
-        requestedHz > 1f && activeHz > 1f && Math.abs(requestedHz - activeHz) > 0.5f
+    /**
+     * The system kept the panel at [activeHz] over the request. A Pixel 11 Pro grants 60 Hz with its 120 Hz mode still
+     * active, and only [windowHz], the rate it gives this window, shows it.
+     */
+    internal fun panelHeld(requestedHz: Float, activeHz: Float, windowHz: Float = activeHz): Boolean =
+        requestedHz > 1f && activeHz > 1f && Math.abs(requestedHz - activeHz) > 0.5f && Math.abs(requestedHz - windowHz) > 0.5f
 
     fun heldRate(heldHz: Float, runningHz: Float): Float = if (heldHz > 1f) maxOf(heldHz, runningHz) else runningHz
 
