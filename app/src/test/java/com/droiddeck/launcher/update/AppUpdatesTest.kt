@@ -459,4 +459,52 @@ class AppUpdatesTest {
         val parsed = AppUpdates.readPublishedCatalog(publishedCatalog(), "com.droiddeck.launcher", 1L)
         assertEquals(listOf("main-deadbee"), parsed.previewBuilds.map { it.tag })
     }
+
+    private fun feed(vararg tags: String) = tags.joinToString("") {
+        "<entry><link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/Comma-off/PixelMachine/releases/tag/$it\"/></entry>"
+    }
+
+    private fun newest(pages: Map<String, String>) = AppUpdates.newestCatalog("none") { url ->
+        pages[url.removePrefix("https://github.com/Comma-off/PixelMachine/")]
+    }.getJSONObject("stable").getString("tag")
+
+    private fun named(tag: String) = JSONObject().put("stable", JSONObject().put("tag", tag)).toString()
+
+    @Test
+    fun theNewestReleaseIsFoundByVersionNotByItsPlaceInTheFeed() {
+        assertEquals("v0.4.12", newest(mapOf(
+            "releases.atom" to feed("v0.4.9", "v0.4.12", "v0.4.11"),
+            "releases/download/v0.4.12/catalog.json" to named("v0.4.12"),
+            "releases/download/v0.4.11/catalog.json" to named("v0.4.11"),
+        )))
+    }
+
+    @Test
+    fun aReleaseStillBeingPublishedIsPassedOver() {
+        assertEquals("v0.4.11", newest(mapOf(
+            "releases.atom" to feed("v0.4.12", "v0.4.11"),
+            "releases/download/v0.4.11/catalog.json" to named("v0.4.11"),
+        )))
+    }
+
+    @Test
+    fun releasesWithoutACatalogAreAFailedCheck() {
+        for (pages in listOf(emptyMap(), mapOf("releases.atom" to feed("v0.4.10", "v0.4.9")))) {
+            try {
+                newest(pages)
+                fail("No release has a catalog")
+            } catch (e: IOException) {
+                assertEquals("none", e.message)
+            }
+        }
+    }
+
+    @Test
+    fun aPhoneLeftOnPreviewFollowsTheReleasesWhenThereAreNoPreviews() {
+        val context = org.robolectric.RuntimeEnvironment.getApplication()
+        AppUpdates.setFollow(context, Follow(Channel.NIGHTLY))
+        val releasesOnly = AppUpdates.Catalog(stable, null, emptyList(), 0L)
+        assertEquals(Channel.STABLE, AppUpdates.follow(context, releasesOnly, me("eeeeeee")).channel)
+        assertEquals(Channel.NIGHTLY, AppUpdates.follow(context, catalog, me("eeeeeee")).channel)
+    }
 }

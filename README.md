@@ -46,6 +46,8 @@ If a game stutters, try **Performance > Game cores** without the slowest cores. 
 
 GitHub Actions builds the APK on every push to `main` (**Build APK**, artifact `droiddeck-apk`). To publish one, run that workflow by hand with **release** ticked. To publish a build that already passed, run **Publish a finished build** with its run number. Releases are marked pre-release until you have your own signing key.
 
+The app looks for new releases here twice a day and installs them from its Updates page. Write what changed in `tools/pixelmachine/whats-new.txt` before each release.
+
 Releases are signed with Android's public test key until you run `tools/release/make-release-key.sh`. Do that before sharing the app widely, since changing keys later means reinstalling. Back the key up.
 
 To build locally, install what [DroidDeck lists](https://github.com/Droid-Deck/DroidDeck#build) and run `tools/build_local.sh`.

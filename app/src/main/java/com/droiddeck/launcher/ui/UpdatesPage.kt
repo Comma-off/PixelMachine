@@ -93,6 +93,9 @@ class UpdatesState(
     val saveStatesAtRisk: Int = 0,
 ) {
     val hasUpdate: Boolean get() = AppUpdates.hasUpdate(catalog, follow)
+
+    /** Only releases are published, so there is no channel to pick. */
+    val singleChannel: Boolean get() = follow.channel == Channel.STABLE && catalog?.previewBuilds.isNullOrEmpty() && catalog?.tests.isNullOrEmpty()
 }
 
 class UpdatesActions(
@@ -132,8 +135,13 @@ internal fun UpdatesPage(s: FrontEndState, a: FrontEndActions, modifier: Modifie
                 } else null)
             }
             val channel: @Composable () -> Unit = {
-                SectionLabel(stringResource(R.string.upd_channel))
-                ChannelPicker(u, ua) { StatusPanel(s, u, ua, me, embedded = it) }
+                if (u.singleChannel) {
+                    SectionLabel(stringResource(R.string.upd_title))
+                    StatusPanel(s, u, ua, me)
+                } else {
+                    SectionLabel(stringResource(R.string.upd_channel))
+                    ChannelPicker(u, ua) { StatusPanel(s, u, ua, me, embedded = it) }
+                }
             }
             val testers: @Composable () -> Unit = {
                 SectionLabel(stringResource(R.string.upd_testers), top = 22.dp)

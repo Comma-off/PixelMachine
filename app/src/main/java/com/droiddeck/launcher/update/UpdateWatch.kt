@@ -15,7 +15,7 @@ import com.droiddeck.launcher.FrontEndActivity
 import com.droiddeck.launcher.R
 import com.droiddeck.launcher.stores.download.StoreDownloadService
 
-/** Checks the catalog in the background while a PR test build is followed, and says when that PR has a new build. */
+/** Checks the catalog in the background, and says when there is a new release or the followed PR has a new build. */
 class UpdateWatch : JobService() {
     override fun onStartJob(params: JobParameters): Boolean {
         Thread({
@@ -30,22 +30,25 @@ class UpdateWatch : JobService() {
     companion object {
         private const val JOB_ID = 41_230
         private const val NOTIFICATION_ID = 41_231
-        private const val CHANNEL_ID = "test-builds"
+        private const val TEST_CHANNEL_ID = "test-builds"
+        private const val RELEASE_CHANNEL_ID = "app-updates"
         private const val PREFS = "app_updates"
         private const val KEY_SEEN = "watch_seen"
-        private const val INTERVAL_MS = 60 * 60 * 1000L
+        private const val TEST_INTERVAL_MS = 60 * 60 * 1000L
+        private const val RELEASE_INTERVAL_MS = 12 * 60 * 60 * 1000L
 
         fun sync(context: Context, follow: AppUpdates.Follow, current: AppUpdates.Release? = null) {
             val scheduler = context.getSystemService(JobScheduler::class.java) ?: return
-            if (follow.channel != AppUpdates.Channel.TEST) {
+            if (follow.channel == AppUpdates.Channel.NIGHTLY || !AppUpdates.installed().updatable) {
                 scheduler.cancel(JOB_ID)
                 return
             }
             current?.let { seen(context, it) }
-            if (scheduler.getPendingJob(JOB_ID) != null) return
+            val interval = if (follow.channel == AppUpdates.Channel.TEST) TEST_INTERVAL_MS else RELEASE_INTERVAL_MS
+            if (scheduler.getPendingJob(JOB_ID)?.intervalMillis == interval) return
             val job = JobInfo.Builder(JOB_ID, ComponentName(context, UpdateWatch::class.java))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                .setPeriodic(INTERVAL_MS)
+                .setPeriodic(interval)
                 .build()
             runCatching { scheduler.schedule(job) }
         }
@@ -60,24 +63,27 @@ class UpdateWatch : JobService() {
         internal fun check(context: Context) {
             val catalog = AppUpdates.refresh(context)
             val follow = AppUpdates.follow(context, catalog)
-            if (follow.channel != AppUpdates.Channel.TEST) return
+            if (follow.channel == AppUpdates.Channel.NIGHTLY) return
             val release = AppUpdates.release(catalog, follow) ?: return
             if (prefs(context).getString(KEY_SEEN, null) == key(release)) return
             val me = AppUpdates.installed()
             val offer = AppUpdates.offer(catalog, follow, me)
             if (!me.updatable || AppUpdates.installBlock(release, me) != null ||
-                (offer != AppUpdates.Offer.UPDATE && offer != AppUpdates.Offer.SWITCH)
+                (offer != AppUpdates.Offer.UPDATE && (release.pr == 0 || offer != AppUpdates.Offer.SWITCH))
             ) return
             if (post(context, release)) seen(context, release)
         }
 
         private fun post(context: Context, release: AppUpdates.Release): Boolean {
             val manager = context.getSystemService(NotificationManager::class.java) ?: return false
+            val test = release.pr > 0
+            val channel = if (test) TEST_CHANNEL_ID else RELEASE_CHANNEL_ID
+            val channelName = if (test) R.string.upd_watch_channel else R.string.upd_title
             manager.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, context.getString(R.string.upd_watch_channel), NotificationManager.IMPORTANCE_DEFAULT),
+                NotificationChannel(channel, context.getString(channelName), NotificationManager.IMPORTANCE_DEFAULT),
             )
             if (!manager.areNotificationsEnabled() ||
-                manager.getNotificationChannel(CHANNEL_ID)?.importance == NotificationManager.IMPORTANCE_NONE
+                manager.getNotificationChannel(channel)?.importance == NotificationManager.IMPORTANCE_NONE
             ) return false
             val open = PendingIntent.getActivity(
                 context, NOTIFICATION_ID,
@@ -85,10 +91,13 @@ class UpdateWatch : JobService() {
                     .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
-            val text = context.getString(R.string.upd_watch_text, release.title.ifBlank { release.commit.take(7) })
-            val notification = Notification.Builder(context, CHANNEL_ID)
+            val title = if (test) context.getString(R.string.upd_watch_title, release.pr)
+            else context.getString(R.string.upd_new_stable, release.version ?: release.tag)
+            val news = if (test) release.title.ifBlank { release.commit.take(7) } else context.getString(R.string.upd_available)
+            val text = context.getString(R.string.upd_watch_text, news)
+            val notification = Notification.Builder(context, channel)
                 .setSmallIcon(R.drawable.ic_stat_session)
-                .setContentTitle(context.getString(R.string.upd_watch_title, release.pr))
+                .setContentTitle(title)
                 .setContentText(text)
                 .setStyle(Notification.BigTextStyle().bigText(text))
                 .setContentIntent(open)

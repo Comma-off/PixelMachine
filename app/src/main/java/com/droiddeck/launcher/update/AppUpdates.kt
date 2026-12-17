@@ -3,10 +3,8 @@ package com.droiddeck.launcher.update
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
-import android.util.Log
 import com.droiddeck.launcher.BuildConfig
 import com.droiddeck.launcher.R
-import com.droiddeck.launcher.core.DownloadSource
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
@@ -15,10 +13,10 @@ import java.net.URL
 import java.security.MessageDigest
 
 object AppUpdates {
-    private const val TAG = "AppUpdates"
     private const val REPO = "Comma-off/PixelMachine"
     private const val CI_REPO = REPO
-    private val CATALOG_URL = "https://github.com/$REPO/releases/latest/download/catalog.json"
+    private const val FEED_URL = "https://github.com/$REPO/releases.atom"
+    private val RELEASE_LINK = Regex("href=\"https://github\\.com/${Regex.escape(REPO)}/releases/tag/(v[0-9]+(?:\\.[0-9]+)+)\"")
     private const val PREFS = "app_updates"
     private const val KEY_CATALOG = "catalog"
     private const val KEY_CHANNEL = "channel"
@@ -277,7 +275,10 @@ object AppUpdates {
     fun follow(context: Context, catalog: Catalog?): Follow = follow(context, catalog, installed())
 
     internal fun follow(context: Context, catalog: Catalog?, me: Installed): Follow {
-        stored(context)?.let { return it }
+        stored(context)?.let {
+            // A phone left on Preview follows the releases while no Preview builds are published.
+            return if (it.channel == Channel.NIGHTLY && catalog?.stable != null && catalog.previewBuilds.isEmpty()) Follow(Channel.STABLE) else it
+        }
         val guess = guessFollow(catalog, me)
         if (guess.certain) setFollow(context, guess.follow)
         return guess.follow
@@ -323,7 +324,7 @@ object AppUpdates {
 
     fun refresh(context: Context): Catalog {
         val checkedAt = System.currentTimeMillis()
-        val published = JSONObject(get(context, "$CATALOG_URL?checked=$checkedAt"))
+        val published = newestCatalog(context.getString(R.string.appupd_http, 404)) { get(context, it) }
         val catalog = try {
             readPublishedCatalog(published, context.packageName, checkedAt)
         } catch (e: IOException) {
@@ -449,32 +450,33 @@ object AppUpdates {
         return 0
     }
 
-    private fun get(context: Context, url: String): String {
-        val sources = DownloadSource.candidates(url)
-        var last: IOException? = null
-        for ((index, source) in sources.withIndex()) {
-            try {
-                val body = get(context, source, url)
-                DownloadSource.succeeded(source)
-                return body
-            } catch (e: IOException) {
-                last = e
-                if (index < sources.lastIndex) Log.i(TAG, "retrying $url via $source")
-            }
+    /**
+     * The catalog of the newest release. GitHub's "latest" link skips pre-releases, and its API allows an address 60
+     * requests an hour, so the tags come from the releases feed. A release still being published has no catalog yet.
+     */
+    internal fun newestCatalog(noCatalog: String, get: (String) -> String?): JSONObject {
+        val tags = RELEASE_LINK.findAll(get(FEED_URL).orEmpty()).map { it.groupValues[1] }.distinct()
+            .sortedWith { a, b -> compareVersions(b, a) }.take(5).toList()
+        for (tag in tags) {
+            val root = JSONObject(get("https://github.com/$REPO/releases/download/$tag/catalog.json") ?: continue)
+            if (root.optJSONObject("stable")?.optString("tag") == tag) return root
         }
-        DownloadSource.failed()
-        throw last ?: IOException(context.getString(R.string.appupd_http, 0))
+        throw IOException(noCatalog)
     }
 
-    private fun get(context: Context, source: String, url: String): String {
-        val c = URL(source).openConnection() as HttpURLConnection
+    /**
+     * The page's text, or null when it does not exist. Only GitHub itself is asked: the releases carry Android's public
+     * test key, so the catalog's checksum is what proves an APK, and a mirror could serve another catalog.
+     */
+    private fun get(context: Context, url: String): String? {
+        val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 15_000
         c.readTimeout = 20_000
-        c.setRequestProperty("Accept", "application/json")
         c.setRequestProperty("User-Agent", "PixelMachine-app")
         c.setRequestProperty("Cache-Control", "no-cache")
         try {
             val code = c.responseCode
+            if (code == 404) return null
             if (code != 200) throw IOException(context.getString(R.string.appupd_http, code))
             return c.inputStream.bufferedReader().use { it.readText() }
         } finally {

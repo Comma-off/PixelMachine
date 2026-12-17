@@ -1,0 +1,3 @@
+0.4.11
+
+- PixelMachine now updates itself: it looks for new releases on GitHub, tells you when there is one, and installs it from the Updates page.
