@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Moves an installed app from the test key to a throwaway key on the connected emulator, with the script releases use.
+# test-rotation.sh [PixelMachine.apk signed with the test key]
+# Moves an installed app from the test key to a throwaway key on the connected emulator, with the script releases use:
+# first a small one, then PixelMachine itself.
 set -euo pipefail
 work=$(mktemp -d)
 pkg=com.pixel.machine.rotationtest
@@ -12,13 +14,22 @@ RELEASE_KEYSTORE_B64=$(base64 -w0 < "$work/new.p12"); export RELEASE_KEYSTORE_B6
 new=$(keytool -list -v -keystore "$work/new.p12" -storepass:env RELEASE_STORE_PASSWORD 2>/dev/null | awk '/SHA256:/ && !n++ { print $2 }' | tr -d ':' | tr A-F a-f)
 
 built() { # version code: an APK as Gradle leaves it, signed with the test key
-  printf '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="%s" android:versionCode="%s" android:versionName="%s"><uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28"/><application android:hasCode="false" android:debuggable="true"/></manifest>' "$pkg" "$1" "$1" > "$work/AndroidManifest.xml"
+  printf '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="%s" android:versionCode="%s" android:versionName="%s"><uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28"/><permission android:name="%s.OWN" android:protectionLevel="signature"/><uses-permission android:name="%s.OWN"/><application android:hasCode="false" android:debuggable="true"/></manifest>' "$pkg" "$1" "$1" "$pkg" "$pkg" > "$work/AndroidManifest.xml"
   "$tools/aapt2" link -I "$platform" --manifest "$work/AndroidManifest.xml" -o "$work/raw.apk"
   "$tools/zipalign" -f 4 "$work/raw.apk" "$work/built$1.apk"
   "$tools/apksigner" sign --ks keystore/testkey.p12 --ks-type PKCS12 --ks-key-alias testkey --ks-pass env:TEST_PASSWORD "$work/built$1.apk"
 }
 release() { built "$1"; bash tools/pixelmachine/sign.sh "$work/built$1.apk" "$work/release$1.apk"; }
-install() { adb install -r "$1" 2>&1 | tee "$work/log" | tail -1; grep -q '^Success' "$work/log"; }
+install() {
+  for _ in 1 2 3 4 5; do
+    adb install -r "$1" 2>&1 | tee "$work/log" | tail -1
+    grep -q '^Success' "$work/log" && return 0
+    # An emulator that is still busy starting can lose its package service for a while.
+    grep -qE "Broken pipe|Can't find service|device offline" "$work/log" || return 1
+    sleep 30
+  done
+  return 1
+}
 check() { # version code
   adb shell dumpsys package "$pkg" | grep -q "versionCode=$1 " || { echo "version $1 is not installed"; exit 1; }
   [ "$(adb shell run-as "$pkg" cat files/save | tr -d '\r')" = "my-save" ] || { echo "the data is gone"; exit 1; }
@@ -41,3 +52,17 @@ echo "ok: the test key alone can no longer update the app"
 echo "$(printf 'f%.0s' {1..64})" > "$RELEASE_SIGNER_FILE"
 if bash tools/pixelmachine/sign.sh "$work/built5.apk" "$work/wrong.apk"; then echo "signed with a key the repo does not name"; exit 1; fi
 echo "ok: a key the repo does not name is refused"
+
+[ -n "${1:-}" ] || exit 0
+app=com.pixel.machine
+first() { adb shell dumpsys package "$app" | sed -n 's/^ *firstInstallTime=//p' | head -1; }
+adb uninstall "$app" >/dev/null 2>&1 || true
+install "$1"
+since=$(first)
+echo "$new" > "$RELEASE_SIGNER_FILE"
+bash tools/pixelmachine/sign.sh "$1" "$work/app.apk"
+sleep 2
+install "$work/app.apk"
+[ -n "$since" ] && [ "$(first)" = "$since" ] || { echo "PixelMachine was installed afresh"; exit 1; }
+if install "$1"; then echo "the test key alone took PixelMachine back"; exit 1; fi
+echo "ok: PixelMachine itself moved to the new key in place"

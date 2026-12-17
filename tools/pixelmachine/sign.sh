@@ -29,9 +29,10 @@ else
   [ "$(fingerprint "$work/release.p12" pixelmachine RELEASE_STORE_PASSWORD)" = "$want" ] || fail "the key in GitHub's secrets is not the one $signer_file names"
   old_key=(--ks "$test_key" --ks-type PKCS12 --ks-key-alias testkey --ks-pass env:TEST_PASSWORD --key-pass env:TEST_PASSWORD)
   new_key=(--ks "$work/release.p12" --ks-type PKCS12 --ks-key-alias pixelmachine --ks-pass env:RELEASE_STORE_PASSWORD --key-pass env:RELEASE_STORE_PASSWORD)
-  # Anyone has the test key, so it may only hand its installs over: no way back to it, and no say in permissions.
+  # Anyone has the test key, so there is no way back to it. It keeps its say in permissions: without that Android sees the
+  # one the app declares for its own receivers as another app's, and refuses the update (INSTALL_FAILED_DUPLICATE_PERMISSION).
   "$tools/apksigner" rotate --out "$work/lineage" \
-    --old-signer "${old_key[@]}" --set-installed-data true --set-shared-uid false --set-permission false --set-rollback false --set-auth false \
+    --old-signer "${old_key[@]}" --set-installed-data true --set-shared-uid false --set-permission true --set-rollback false --set-auth false \
     --new-signer "${new_key[@]}"
   # Android 8 knows no rotation and keeps checking the test key.
   "$tools/apksigner" sign "${old_key[@]}" --next-signer "${new_key[@]}" --lineage "$work/lineage" --rotation-min-sdk-version 28 \

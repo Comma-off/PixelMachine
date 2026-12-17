@@ -1,4 +1,4 @@
-0.4.15
+0.4.16
 
-- Releases are now signed with PixelMachine's own key, so nobody else can make an update your phone accepts. Your games and settings stay.
+- Fixes the update to PixelMachine's own signing key, which Android refused in 0.4.15. Your games and settings stay.
 - If the app on your phone is older than 0.4.14, install this version by hand, over the one you have.

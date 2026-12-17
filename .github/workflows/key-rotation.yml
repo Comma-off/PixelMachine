@@ -1,6 +1,7 @@
 name: Key rotation
 
-# Updates a small test app from Android's test key to a throwaway key on an emulator, with the release signing script.
+# Updates a small app and PixelMachine itself from Android's test key to a throwaway key on an emulator, with the release
+# signing script. 0.4.14 is the last release with the test key.
 on:
   push:
     paths:
@@ -14,7 +15,7 @@ permissions:
 
 jobs:
   rotate:
-    name: Android API ${{ matrix.api }}
+    name: ${{ matrix.image }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -23,8 +24,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 28, image: default }
-          - { api: 35, image: google_apis }
+          - { image: 'android-28;default' }
+          - { image: 'android-35;google_apis', app: true }
+          - { image: 'android-36;google_apis', app: true }
+          - { image: 'android-37.0;google_apis', app: true }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,14 +37,23 @@ jobs:
           set -euo pipefail
           sudo chmod 666 /dev/kvm
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
-          package="system-images;android-${{ matrix.api }};${{ matrix.image }};x86_64"
+          package="system-images;${{ matrix.image }};x86_64"
           (yes || true) | "$sdk/sdkmanager" --install emulator platform-tools "$package" >/dev/null
           mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$sdk/avdmanager" create avd -n test -k "$package"
+          echo "disk.dataPartition.size=8G" >> "$ANDROID_AVD_HOME/test.avd/config.ini"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          nohup "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
+          nohup "$ANDROID_HOME/emulator/emulator" -avd test -memory 4096 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
           timeout 420 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ] && pm path android >/dev/null; do sleep 2; done'
       - name: Rotate the key
-        run: bash tools/pixelmachine/test-rotation.sh
+        run: |
+          set -euo pipefail
+          if [ "${{ matrix.app }}" = true ]; then
+            curl -fsSL -o app.apk https://github.com/Comma-off/PixelMachine/releases/download/v0.4.14/PixelMachine-0.4.14.apk
+            sleep 60
+            bash tools/pixelmachine/test-rotation.sh app.apk
+          else
+            bash tools/pixelmachine/test-rotation.sh
+          fi
       - if: failure()
         run: tail -40 emulator.log
