@@ -1,0 +1,44 @@
+name: Key rotation
+
+# Updates a small test app from Android's test key to a throwaway key on an emulator, with the release signing script.
+on:
+  push:
+    paths:
+      - 'tools/pixelmachine/sign.sh'
+      - 'tools/pixelmachine/test-rotation.sh'
+      - '.github/workflows/key-rotation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rotate:
+    name: Android API ${{ matrix.api }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 28, image: default }
+          - { api: 35, image: google_apis }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Start the emulator
+        run: |
+          set -euo pipefail
+          sudo chmod 666 /dev/kvm
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          package="system-images;android-${{ matrix.api }};${{ matrix.image }};x86_64"
+          (yes || true) | "$sdk/sdkmanager" --install emulator platform-tools "$package" >/dev/null
+          echo no | "$sdk/avdmanager" create avd -n test -k "$package"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
+          timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ] && pm path android >/dev/null; do sleep 2; done'
+      - name: Rotate the key
+        run: bash tools/pixelmachine/test-rotation.sh
+      - if: failure()
+        run: tail -40 emulator.log

@@ -90,6 +90,8 @@ def ciBuild = providers.environmentVariable('GITHUB_ACTIONS').getOrNull() == 'tr
 // The Unit tests workflow compiles no APK, so it has no add-on packs to pin.
 def unitTestsOnly = project.findProperty('unitTestsOnly')?.toString()?.toBoolean() ?: false
 def releaseSigner = rootProject.file('keystore/release-signer.sha256').text.trim()
+// The key the next releases move to, trusted one release early so the updater accepts the first one signed with it.
+def nextSigner = rootProject.file('keystore/next-signer.sha256').with { it.exists() ? it.text.trim() : '' }
 def commitTime = (gitValue(['show', '-s', '--format=%ct', '--end-of-options', sourceCommit]) ?: '0').with { it.isLong() ? it : '0' }
 def desktopKde = rootProject.file('tools/desktop-kde/release.env').readLines()
     .findAll { it.contains('=') && !it.startsWith('#') }
@@ -151,6 +153,7 @@ android {
         buildConfigField "boolean", "CI_BUILD", "${ciBuild}"
         buildConfigField "boolean", "VELA_NPU_BRIDGE", "${!velaNpuDir.isEmpty()}"
         buildConfigField "String", "RELEASE_SIGNER", "\"${releaseSigner}\""
+        buildConfigField "String", "NEXT_SIGNER", "\"${nextSigner}\""
         buildConfigField "long", "COMMIT_TIME", "${commitTime}L * 1000L"
         buildConfigField "String", "UPDATE_CATALOG_BRANCH", "\"${(System.getenv("DROIDDECK_UPDATE_CATALOG_BRANCH") ?: "main").with { it ==~ /[A-Za-z0-9._-]+/ ? it : "main" }}\""
         buildConfigField "String", "VARIANT_SUFFIXES", "\"${variantSuffixes}\""

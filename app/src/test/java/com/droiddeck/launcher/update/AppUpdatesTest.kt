@@ -507,4 +507,13 @@ class AppUpdatesTest {
         assertEquals(Channel.STABLE, AppUpdates.follow(context, releasesOnly, me("eeeeeee")).channel)
         assertEquals(Channel.NIGHTLY, AppUpdates.follow(context, catalog, me("eeeeeee")).channel)
     }
+
+    @Test
+    fun theNextKeyIsTrustedBesideTheCurrentOneAndNoOther() {
+        val (old, new, other) = listOf("a", "b", "c").map { it.repeat(64) }
+        assertTrue(AppUpdates.trustedSigner(old, old, new))
+        assertTrue(AppUpdates.trustedSigner(new.uppercase(), old, new))
+        assertFalse(AppUpdates.trustedSigner(other, old, new))
+        assertFalse(AppUpdates.trustedSigner("", old, ""))
+    }
 }

@@ -15,25 +15,13 @@ apks=(in/*.apk)
 mkdir -p out
 apk="out/PixelMachine-$version.apk"
 files=("$apk" out/SHA256SUMS.txt out/catalog.json)
-tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
-
-if [ -n "${RELEASE_KEYSTORE_B64:-}" ]; then
-  key="$RUNNER_TEMP/release.p12"
-  trap 'rm -f "$key"' EXIT
-  ( umask 077; base64 -d <<<"$RELEASE_KEYSTORE_B64" > "$key" )
-  "$tools/apksigner" sign --ks "$key" --ks-type PKCS12 --ks-key-alias pixelmachine \
-    --ks-pass env:RELEASE_STORE_PASSWORD --key-pass env:RELEASE_STORE_PASSWORD \
-    --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out "$apk" "${apks[0]}"
-  signed="Signed with PixelMachine's release key."
-else
-  cp "${apks[0]}" "$apk"
+signer=$(tr -d '[:space:]' < keystore/release-signer.sha256)
+bash "$(dirname "$0")/sign.sh" "${apks[0]}" "$apk"
+if [ "$signer" = a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc ]; then
   flags+=(--prerelease)
   signed="It is signed with Android's public test key, so Android cannot tell this APK from one somebody else built. Only install it from this page or from the app's update page."
-fi
-signer=$("$tools/apksigner" verify --print-certs "$apk" | sed -n 's/^.*certificate SHA-256 digest: //p' | head -1)
-if [ "$signer" != "$(tr -d '[:space:]' < keystore/release-signer.sha256)" ]; then
-  echo "::error::keystore/release-signer.sha256 does not name the key that signed this APK"
-  exit 1
+else
+  signed="Signed with PixelMachine's own key."
 fi
 news=tools/pixelmachine/whats-new.txt
 python3 tools/pixelmachine/catalog.py "$apk" --tag "$tag" --version "$version" --code "$code" \

@@ -124,6 +124,11 @@ object AppUpdates {
         }.getOrDefault(BuildConfig.CI_BUILD)
     }
 
+    /** [next] is the key releases are about to move to, empty when there is none. */
+    internal fun trustedSigner(
+        digest: String, release: String = BuildConfig.RELEASE_SIGNER, next: String = BuildConfig.NEXT_SIGNER,
+    ): Boolean = digest.isNotEmpty() && (digest.equals(release, ignoreCase = true) || digest.equals(next, ignoreCase = true))
+
     private fun signers(context: Context): List<String> {
         val pm = context.packageManager
         @Suppress("DEPRECATION")
@@ -419,7 +424,7 @@ object AppUpdates {
         if (!Regex("^[0-9a-f]{64}$").matches(sha)) {
             throw IOException("The update catalog has an invalid checksum")
         }
-        if (!signer.equals(BuildConfig.RELEASE_SIGNER, ignoreCase = true)) {
+        if (!trustedSigner(signer)) {
             throw IOException("The update catalog is not signed for PixelMachine's release key")
         }
         val allowed = listOf(

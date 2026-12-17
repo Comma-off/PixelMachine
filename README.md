@@ -48,7 +48,13 @@ GitHub Actions builds the APK on every push to `main` (**Build APK**, artifact `
 
 The app looks for new releases here twice a day and installs them from Settings › Updates. Write what changed in `tools/pixelmachine/whats-new.txt` before each release.
 
-Releases are signed with Android's public test key until you run `tools/release/make-release-key.sh`. Do that before sharing the app widely, since changing keys later means reinstalling. Back the key up.
+Releases are signed with Android's public test key. To move to your own key without anyone reinstalling:
+
+1. Run `tools/release/make-release-key.sh` on your computer, back up the folder it makes, and push `keystore/next-signer.sha256`.
+2. Publish a release. It still has the test key, and its updater trusts yours.
+3. Move the fingerprint from `keystore/next-signer.sha256` to `keystore/release-signer.sha256` and publish again. That release and every later one have your key.
+
+A phone that skips the release from step 2 has to install the next one by hand, over the app it has.
 
 To build locally, install what [DroidDeck lists](https://github.com/Droid-Deck/DroidDeck#build) and run `tools/build_local.sh`.
 

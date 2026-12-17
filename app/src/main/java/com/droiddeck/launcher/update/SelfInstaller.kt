@@ -52,7 +52,7 @@ object SelfInstaller {
         if (apk.packageName != context.packageName) {
             throw IOException(context.getString(R.string.selfinst_wrong_package, apk.packageName, context.packageName))
         }
-        if (!apk.signerSha256.equals(BuildConfig.RELEASE_SIGNER, ignoreCase = true)) {
+        if (!AppUpdates.trustedSigner(apk.signerSha256)) {
             throw IOException(context.getString(R.string.selfinst_metadata_signer))
         }
         @Suppress("DEPRECATION")
@@ -77,7 +77,7 @@ object SelfInstaller {
 
         val digests = archiveSignerDigests(info)
         if (digests.isEmpty()) throw IOException(context.getString(R.string.selfinst_no_signing))
-        if (digests.none { it.equals(BuildConfig.RELEASE_SIGNER, ignoreCase = true) }) {
+        if (digests.none { it.equals(apk.signerSha256, ignoreCase = true) }) {
             throw IOException(context.getString(R.string.selfinst_wrong_signer))
         }
     }
