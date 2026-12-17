@@ -2,7 +2,7 @@
 # Signs the built APK, then publishes it with the catalog the in-app updater reads.
 set -euo pipefail
 sha=${RELEASE_SHA:-$GITHUB_SHA}
-flags=()
+flags=(--prerelease)
 version=$(sed -n 's/^ *versionName "\(.*\)"$/\1/p' app/build.gradle)
 code=$(sed -n 's/^ *versionCode \([0-9]*\)$/\1/p' app/build.gradle)
 tag="v$version"
@@ -18,7 +18,6 @@ files=("$apk" out/SHA256SUMS.txt out/catalog.json)
 signer=$(tr -d '[:space:]' < keystore/release-signer.sha256)
 bash "$(dirname "$0")/sign.sh" "${apks[0]}" "$apk"
 if [ "$signer" = a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc ]; then
-  flags+=(--prerelease)
   signed="It is signed with Android's public test key, so Android cannot tell this APK from one somebody else built. Only install it from this page or from the app's update page."
 else
   signed="Signed with PixelMachine's own key."

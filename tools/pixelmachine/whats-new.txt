@@ -1,3 +1,4 @@
-0.4.14
+0.4.15
 
-- Gets the app ready for PixelMachine's own signing key. Install this version before the next one, so that the app can update itself to it.
+- Releases are now signed with PixelMachine's own key, so nobody else can make an update your phone accepts. Your games and settings stay.
+- If the app on your phone is older than 0.4.14, install this version by hand, over the one you have.

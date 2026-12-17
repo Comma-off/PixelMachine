@@ -44,17 +44,11 @@ If a game stutters, try **Performance > Game cores** without the slowest cores. 
 
 ## Build
 
-GitHub Actions builds the APK on every push to `main` (**Build APK**, artifact `droiddeck-apk`). To publish one, run that workflow by hand with **release** ticked. To publish a build that already passed, run **Publish a finished build** with its run number. Releases are marked pre-release until you have your own signing key.
+GitHub Actions builds the APK on every push to `main` (**Build APK**, artifact `droiddeck-apk`). To publish one, run that workflow by hand with **release** ticked. To publish a build that already passed, run **Publish a finished build** with its run number. Releases are marked pre-release.
 
 The app looks for new releases here twice a day and installs them from Settings › Updates. Write what changed in `tools/pixelmachine/whats-new.txt` before each release.
 
-Releases are signed with Android's public test key. To move to your own key without anyone reinstalling:
-
-1. Run `tools/release/make-release-key.sh` on your computer, back up the folder it makes, and push `keystore/next-signer.sha256`.
-2. Publish a release. It still has the test key, and its updater trusts yours.
-3. Move the fingerprint from `keystore/next-signer.sha256` to `keystore/release-signer.sha256` and publish again. That release and every later one have your key.
-
-A phone that skips the release from step 2 has to install the next one by hand, over the app it has.
+Releases since 0.4.15 are signed with PixelMachine's own key, which only the `release` environment on GitHub can use. Android's public test key signed the ones before and still signs the `droiddeck-apk` builds, so those do not install over a release. `keystore/release-signer.sha256` names the key, and `tools/pixelmachine/sign.sh` signs so that phones on an older version update without losing data.
 
 To build locally, install what [DroidDeck lists](https://github.com/Droid-Deck/DroidDeck#build) and run `tools/build_local.sh`.
 
