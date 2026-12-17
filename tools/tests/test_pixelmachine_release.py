@@ -37,6 +37,12 @@ class PixelMachineReleaseTest(unittest.TestCase):
         self.assertEqual(f"https://github.com/Comma-off/PixelMachine/releases/download/v{VERSION}/PixelMachine-{VERSION}.apk", apk["url"])
         self.assertEqual(hashlib.sha256(b"apk").hexdigest(), apk["sha256"])
 
+    def test_the_named_signing_keys_are_fingerprints(self):
+        for name in ("release-signer.sha256", "next-signer.sha256"):
+            path = ROOT / "keystore" / name
+            if path.exists():
+                self.assertRegex(path.read_text(), r"\A[0-9a-f]{64}\n\Z")
+
     def test_old_news_stop_a_release(self):
         self.assertNotEqual(0, self.catalog("99.0.0").returncode)
 
