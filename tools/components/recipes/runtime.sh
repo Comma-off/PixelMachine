@@ -95,4 +95,8 @@ install -Dm644 tools/linuxfs/desktop/droiddeck-desktop-gpu "$D/usr/local/bin/dro
 install -Dm644 tools/linuxfs/desktop/kwin_wayland_wrapper "$D/usr/local/bin/kwin_wayland_wrapper"
 install -Dm644 tools/linuxfs/desktop/firefox-droiddeck.js "$D/usr/lib/firefox/defaults/pref/droiddeck.js"
 install -Dm644 tools/linuxfs/desktop/pixelmachine-wallpaper.svg "$D/usr/share/wallpapers/PixelMachine/contents/images/1920x1080.svg"
+install -Dm644 tools/linuxfs/desktop/splash/metadata.json "$D/usr/share/plasma/look-and-feel/org.pixelmachine.splash/metadata.json"
+install -Dm644 tools/linuxfs/desktop/splash/Splash.qml "$D/usr/share/plasma/look-and-feel/org.pixelmachine.splash/contents/splash/Splash.qml"
+install -Dm644 tools/linuxfs/desktop/splash/wall.svg "$D/usr/share/plasma/look-and-feel/org.pixelmachine.splash/contents/splash/wall.svg"
+install -Dm644 tools/linuxfs/desktop/fastfetch-logo.txt "$D/usr/share/pixelmachine/fastfetch-logo.txt"
 ls -lR "$D"

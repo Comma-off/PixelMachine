@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [{ "Name": "PixelMachine" }],
+        "Category": "",
+        "Description": "PixelMachine's splash screen",
+        "Id": "org.pixelmachine.splash",
+        "License": "GPL-3.0-or-later",
+        "Name": "PixelMachine"
+    },
+    "X-Plasma-APIVersion": "2"
+}

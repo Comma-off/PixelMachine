@@ -47,6 +47,10 @@ object SessionFiles {
         "usr/share/applications/droiddeck-return-gaming.desktop" to "usr/share/applications/droiddeck-return-gaming.desktop",
         "etc/xdg/fastfetch/config.jsonc" to "etc/xdg/fastfetch/config.jsonc",
         "usr/share/wallpapers/PixelMachine/contents/images/1920x1080.svg" to "usr/share/wallpapers/PixelMachine/contents/images/1920x1080.svg",
+        "usr/share/plasma/look-and-feel/org.pixelmachine.splash/metadata.json" to "usr/share/plasma/look-and-feel/org.pixelmachine.splash/metadata.json",
+        "usr/share/plasma/look-and-feel/org.pixelmachine.splash/contents/splash/Splash.qml" to "usr/share/plasma/look-and-feel/org.pixelmachine.splash/contents/splash/Splash.qml",
+        "usr/share/plasma/look-and-feel/org.pixelmachine.splash/contents/splash/wall.svg" to "usr/share/plasma/look-and-feel/org.pixelmachine.splash/contents/splash/wall.svg",
+        "usr/share/pixelmachine/fastfetch-logo.txt" to "usr/share/pixelmachine/fastfetch-logo.txt",
     )
 
     private val SERVICE_PACKS = mapOf(

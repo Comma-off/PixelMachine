@@ -244,6 +244,10 @@ else
                 "$d/usr/lib/firefox/defaults/pref/droiddeck.js"
             put tools/linuxfs/desktop/pixelmachine-wallpaper.svg \
                 "$d/usr/share/wallpapers/PixelMachine/contents/images/1920x1080.svg"
+            put tools/linuxfs/desktop/splash/metadata.json "$d/usr/share/plasma/look-and-feel/org.pixelmachine.splash/metadata.json"
+            put tools/linuxfs/desktop/splash/Splash.qml "$d/usr/share/plasma/look-and-feel/org.pixelmachine.splash/contents/splash/Splash.qml"
+            put tools/linuxfs/desktop/splash/wall.svg "$d/usr/share/plasma/look-and-feel/org.pixelmachine.splash/contents/splash/wall.svg"
+            put tools/linuxfs/desktop/fastfetch-logo.txt "$d/usr/share/pixelmachine/fastfetch-logo.txt"
 
             bash tools/tegra/prepare-virgl.sh app/src/main/jniLibs/arm64-v8a "$d/usr/local/share/licenses/droiddeck-tegra"
             READELF=aarch64-linux-gnu-readelf bash tools/linuxfs/check-preloads.sh "$d"

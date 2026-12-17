@@ -132,6 +132,11 @@ if [ -f "$dd_wallpaper/contents/images/1920x1080.svg" ]; then
   echo '{"KPlugin":{"Id":"PixelMachine","Name":"PixelMachine","License":"GPL-3.0-or-later","Authors":[{"Name":"PixelMachine"}]}}' > "$dd_wallpaper/metadata.json"
   [ -f "$dd_panel_rc" ] && sed -i -E "s#^Image=(file://)?/usr/share/wallpapers/DroidDeck(/.*)?\$#Image=file://$dd_wallpaper#" "$dd_panel_rc"
 fi
+# The image turns Plasma's splash off system-wide. A splash picked in System Settings is in the user's own file and wins.
+dd_splash=org.pixelmachine.splash
+if [ -f "/usr/share/plasma/look-and-feel/$dd_splash/contents/splash/Splash.qml" ]; then
+  printf '[KSplash]\nEngine=KSplashQML\nTheme=%s\n' "$dd_splash" > /etc/xdg/ksplashrc
+fi
 # startplasma applies this file over the session environment, and keeps what an earlier session wrote.
 kwriteconfig6 --file plasma-localerc --group Formats --key LANG "${LANG:-C.UTF-8}"
 if [ -n "${LANGUAGE:-}" ]; then

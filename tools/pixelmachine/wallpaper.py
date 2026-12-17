@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Draws the desktop wallpaper: a wall of unlit pixels around PixelMachine's P, lit by its one orange pixel.
 
+The same wall with every light out is what Plasma's splash screen starts from.
+
 The light is traced from the orange pixel, so it leaves only through the gaps in the P. Plain rectangles and flat
 colours, because Qt draws this file with its small SVG renderer.
 """
@@ -8,7 +10,9 @@ import math
 import random
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[1] / "linuxfs/desktop/pixelmachine-wallpaper.svg"
+DESKTOP = Path(__file__).resolve().parents[1] / "linuxfs/desktop"
+OUT = DESKTOP / "pixelmachine-wallpaper.svg"
+UNLIT = DESKTOP / "splash/wall.svg"
 WIDTH, HEIGHT = 1920, 1080
 PITCH, SIZE, RADIUS = 48, 42, 5
 COLUMNS, ROWS = WIDTH // PITCH, math.ceil(HEIGHT / PITCH)
@@ -69,7 +73,7 @@ def light(cell, walls, lamp, rng):
     return min(seen / samples * reach, 0.82) + 0.12 * math.exp(-distance / 6)
 
 
-def draw():
+def draw(lit=True):
     walls, lamp = letter()
     rng = random.Random(6)
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">' % (WIDTH, HEIGHT, WIDTH, HEIGHT),
@@ -77,13 +81,16 @@ def draw():
     for y in range(ROWS):
         for x in range(COLUMNS):
             cell = (x, y)
-            if cell == lamp:
+            if not lit and (cell == lamp or cell in walls):
+                fill = TILE
+            elif cell == lamp:
                 fill = ORANGE
             elif cell in walls:
                 fill = CREAM
             else:
                 base = mix(TILE, INK, rng.random() * 0.45)
-                fill = mix(base, EMBER, light(cell, walls, lamp, rng))
+                glow = light(cell, walls, lamp, rng)
+                fill = mix(base, EMBER, glow if lit else 0)
             gap = (PITCH - SIZE) / 2
             out.append('<rect x="%g" y="%g" width="%d" height="%d" rx="%d" fill="%s"/>'
                        % (x * PITCH + gap, TOP + y * PITCH + gap, SIZE, SIZE, RADIUS, colour(fill)))
@@ -92,5 +99,7 @@ def draw():
 
 
 if __name__ == "__main__":
-    OUT.write_text(draw(), encoding="utf-8")
-    print(OUT, OUT.stat().st_size)
+    UNLIT.parent.mkdir(exist_ok=True)
+    for path, text in ((OUT, draw()), (UNLIT, draw(lit=False))):
+        path.write_text(text, encoding="utf-8")
+        print(path, path.stat().st_size)
