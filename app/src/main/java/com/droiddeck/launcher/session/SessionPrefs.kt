@@ -1226,6 +1226,20 @@ object SessionPrefs {
         prefs(context).edit().putBoolean("paceCores", on).apply()
     }
 
+    const val BATTERY_SAVER_FPS = 30
+    const val BATTERY_SAVER_HZ = 60
+
+    /** Holds sessions to 720p, DirectX games to [BATTERY_SAVER_FPS] and the panel to [BATTERY_SAVER_HZ], over the settings for each. */
+    fun batterySaver(context: Context): Boolean = prefs(context).getBoolean("batterySaver", false)
+
+    fun setBatterySaver(context: Context, on: Boolean) {
+        prefs(context).edit().putBoolean("batterySaver", on).apply()
+    }
+
+    /** DXVK and VKD3D-Proton wait out each frame themselves, so the game's processor work drops with its drawing. A game's own variables win. */
+    fun batterySaverEnvironment(context: Context): List<String> =
+        if (batterySaver(context)) listOf("DXVK_FRAME_RATE=$BATTERY_SAVER_FPS", "VKD3D_FRAME_RATE=$BATTERY_SAVER_FPS") else emptyList()
+
     fun gamescopeRealtime(context: Context): Boolean = prefs(context).getBoolean("gamescopeRealtime", false)
 
     fun setGamescopeRealtime(context: Context, on: Boolean) {
@@ -1427,7 +1441,7 @@ object SessionPrefs {
             STEAM_UI_OFF -> "$name=0"
             else -> if (onProcessor) "$name=1" else null
         }
-        return listOfNotNull(entry("DD_STEAM_UI_LITE", steamUiLite(context)), entry("DD_STEAM_DOWNLOAD_PAUSE", steamDownloadPause(context)))
+        return listOfNotNull(entry("DD_STEAM_UI_LITE", steamUiLite(context).let { if (it == STEAM_UI_AUTO && batterySaver(context)) STEAM_UI_ON else it }), entry("DD_STEAM_DOWNLOAD_PAUSE", steamDownloadPause(context)))
     }
 
     fun takeMemoryKillNotice(context: Context): Boolean {
@@ -1651,10 +1665,20 @@ object SessionPrefs {
 
     fun resolutionChoice(
         context: Context, mode: String, panel: Pair<Int, Int>, portrait: Boolean = false, nativeSteamDefault: Boolean = true,
-    ): String = SessionDisplay.effectiveChoice(
-        resolutionStored(context, mode, panel, false, nativeSteamDefault),
-        resolutionStored(context, mode, panel, true, nativeSteamDefault), portrait,
-    )
+    ): String {
+        val choice = SessionDisplay.effectiveChoice(
+            resolutionStored(context, mode, panel, false, nativeSteamDefault),
+            resolutionStored(context, mode, panel, true, nativeSteamDefault), portrait,
+        )
+        return if (batterySaver(context)) SessionDisplay.batterySaverChoice(panel, choice) else choice
+    }
+
+    /**
+     * Steam fills the panel by default. The PowerVR Tensors draw a 720p picture instead: at the panel's own size a
+     * Pixel 11 Pro has three times the pixels to draw and slows down from heat.
+     */
+    private fun steamDefaultResolution(): String =
+        if (com.droiddeck.launcher.gpu.TensorSoc.current()?.powerVr == true) SessionDisplay.DEFAULT_RESOLUTION else SessionDisplay.MATCH_SCREEN
 
     fun followScales(
         context: Context, mode: String, panel: Pair<Int, Int>, nativeSteamDefault: Boolean = true,
@@ -1669,7 +1693,7 @@ object SessionPrefs {
         val panelDefault = steam && nativeSteamDefault
         if (!portrait) return landscapeResolutionStored(context, mode, panel, panelDefault)
         val fallback = when {
-            panelDefault -> SessionDisplay.MATCH_SCREEN
+            panelDefault -> if (steamDefaultResolution() == SessionDisplay.MATCH_SCREEN) SessionDisplay.MATCH_SCREEN else SessionDisplay.LINK_LANDSCAPE
             steam -> SessionDisplay.LEGACY_STEAM_PORTRAIT_RESOLUTION
             else -> SessionDisplay.LINK_LANDSCAPE
         }
@@ -1693,7 +1717,7 @@ object SessionPrefs {
             parseResolution(value)?.let { return "${it.first}x${it.second}" }
         }
         if (!resolutionChosen(context, mode) && !saved.contains("shape"))
-            return if (panelDefault) SessionDisplay.MATCH_SCREEN else SessionDisplay.DEFAULT_RESOLUTION
+            return if (panelDefault) steamDefaultResolution() else SessionDisplay.DEFAULT_RESOLUTION
         val custom = customResolution(context, mode)
         val legacy = SessionDisplay.resolve(panel, resolutionCap(context, mode), shapeMode(context), custom)
         return if (legacy == SessionDisplay.screenSize(panel)) SessionDisplay.MATCH_SCREEN

@@ -732,6 +732,8 @@
     <string name="perf_game_cores_hint">Cores for games. With all selected, Android schedules freely.</string>
     <string name="perf_pace_cores">Save power on steady games</string>
     <string name="perf_pace_cores_hint">Runs a game on the slower cores while it holds a steady frame rate, and back on its usual cores once it falls behind.</string>
+    <string name="perf_battery_saver" translatable="false">Battery saver</string>
+    <string name="perf_battery_saver_hint" translatable="false">Holds sessions to 720p, DirectX games to 30 fps and the screen to 60 Hz, and turns off Steam\'s blur and long animations. Applies next session.</string>
     <string name="perf_client_ui">Client interface</string>
     <string name="perf_steam_ui">Steam interface</string>
     <string name="perf_steam_ui_lite">Lighter Steam interface</string>

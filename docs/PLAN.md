@@ -27,7 +27,7 @@ DroidDeck already runs Steam on PowerVR experimentally: it loads the phone's own
 
 ## Already right upstream, kept as is
 
-- The 720p default cap suits these GPUs.
+- The 720p default cap suits these GPUs, so Gaming Mode keeps it on them instead of filling the panel.
 - Moving a steady game off the fastest core reads core capacity, so it handles Tensor's one big core.
 - Auto never installs Turnip, an Adreno-only driver, on PowerVR.
 

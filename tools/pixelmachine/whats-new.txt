@@ -1,4 +1,4 @@
-0.4.12
+0.4.13
 
-- The home screen shows a card when a new version is out, with a button that installs it.
-- Updates moved from More to Settings.
+- Gaming Mode draws at 720p by default on the Tensor G5 and G6, a third of the pixels it drew before. A resolution you picked yourself stays.
+- New Battery saver switch in Settings › Performance: 720p, 30 fps in DirectX games and a 60 Hz screen.

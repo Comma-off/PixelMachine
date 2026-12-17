@@ -43,6 +43,7 @@ fun PerformancePage(
     clientCores: Set<Int>,
     gameCores: Set<Int>,
     paceCores: Boolean,
+    batterySaver: Boolean,
     tuSysmem: Boolean,
     zinkLazy: Boolean,
     glThread: Boolean,
@@ -62,6 +63,7 @@ fun PerformancePage(
     phantomWarning: String?,
     onClientOverride: (Boolean) -> Unit,
     onPaceCores: (Boolean) -> Unit,
+    onBatterySaver: (Boolean) -> Unit,
     onTuSysmem: (Boolean) -> Unit,
     onZinkLazy: (Boolean) -> Unit,
     onGlThread: (Boolean) -> Unit,
@@ -100,6 +102,13 @@ fun PerformancePage(
         if (jump != null && jump.label in compatibilityLabels) showCompatibility = true
     }
     val body: @Composable () -> Unit = {
+        SettingsGroup(stringResource(R.string.drawer_page_power)) {
+            ToggleRow(
+                host, "batterySaver", stringResource(R.string.perf_battery_saver),
+                stringResource(R.string.perf_battery_saver_hint),
+                batterySaver, sideBySide = true, onChange = onBatterySaver,
+            )
+        }
         SettingsGroup(stringResource(R.string.setup_performance_cpu)) {
             ToggleRow(
                 host, "override", stringResource(R.string.perf_override),

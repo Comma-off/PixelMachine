@@ -71,6 +71,10 @@ object SessionDisplay {
         else orient(resolve(panel, 720, SessionPrefs.SHAPE_AUTO))
     }
 
+    /** [choice], or 720p where it is larger. One that follows the window sizes itself. */
+    fun batterySaverChoice(panel: Pair<Int, Int>, choice: String): String =
+        if (!isFollow(choice) && resolveChoice(panel, choice).let { minOf(it.first, it.second) } > 720) DEFAULT_RESOLUTION else choice
+
     fun resolutionOptions(panel: Pair<Int, Int>): List<String> {
         val panelHeight = minOf(panel.first, panel.second)
         return PRESET_HEIGHTS.filter { it <= panelHeight }.map { "${it}p" }

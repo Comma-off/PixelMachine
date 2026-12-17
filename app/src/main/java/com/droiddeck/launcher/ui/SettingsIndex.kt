@@ -80,6 +80,7 @@ internal object SettingsIndex {
 
         s(SettingsSection.UPDATES, R.string.upd_check_now, "update", "upgrade", "version", "release", "new"),
 
+        s(SettingsSection.PERFORMANCE, R.string.perf_battery_saver, "power", "heat", "hot", "720p", "30 fps", "60 hz"),
         s(SettingsSection.PERFORMANCE, R.string.perf_override, "steam client cores", "cpu"),
         s(SettingsSection.PERFORMANCE, R.string.perf_game_cores, "cpu", "pin", "cores", "affinity"),
         s(SettingsSection.PERFORMANCE, R.string.perf_pace_cores, "cpu"),

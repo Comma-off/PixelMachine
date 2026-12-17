@@ -3675,8 +3675,10 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
         val choice = resolutionChoice()
         if (steamMatchesPanel(choice)) {
             bottomGame?.display?.let { return SessionDisplay.orientedPanelSize(it) }
-            if (controlsBelowWanted()) return SessionDisplay.steamControlsSize(rootContentWidth(), rootContentHeight())
         }
+        // Above the controls the picture is the panel's short side wide, about 720p already, so only a chosen size replaces it.
+        if (steamSession() && controlsBelowWanted() && (steamMatchesPanel(choice) || SessionPrefs.batterySaver(this) || !SessionPrefs.resolutionChosen(this, displayMode())))
+            return SessionDisplay.steamControlsSize(rootContentWidth(), rootContentHeight())
         return SessionDisplay.resolveChoice(SessionDisplay.panelSize(this), choice, portraitOutput())
     }
 
@@ -3724,6 +3726,12 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
     private fun mirrorRefreshLimit(): Int =
         GlassesRendering.mirrorRefreshLimit(glassesSettings, glasses, glassesScreen != null)
 
+    /** The fastest the panel may run, 0 for no limit. Glasses and a second screen present the game at their own rate. */
+    private fun panelRefreshLimit(): Int = listOf(
+        mirrorRefreshLimit(),
+        if (SessionPrefs.batterySaver(this) && glassesScreen == null && !bottomOutputActive) SessionPrefs.BATTERY_SAVER_HZ else 0,
+    ).filter { it > 0 }.minOrNull() ?: 0
+
     // Android holds the window to the Game Mode override while the panel runs faster; the guest paces to the panel,
     // so without this cap every frame past the override is drawn and dropped.
     private fun hostFrameCap(): Int {
@@ -3766,12 +3774,12 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
             PerfMode.pacedRate(ownLimit, guestFrameRate, guestRefresh, contentCadence.rate),
             frameGen?.outputFactor ?: 1, frameGen?.target ?: 0,
         )
-        Log.i(TAG, "perf: " + PerfMode.apply(this, content, mirrorRefreshLimit(), if (ownLimit > 0) 0 else guestRefresh, panelHeld))
+        Log.i(TAG, "perf: " + PerfMode.apply(this, content, panelRefreshLimit(), if (ownLimit > 0) 0 else guestRefresh, panelHeld))
         uiHandler.removeCallbacks(panelHeldCheck)
         if (!panelHeld) uiHandler.postDelayed(panelHeldCheck, PANEL_HELD_CHECK_MS)
         if (CompositorHost.isStarted) {
             WaylandCompositor.nativeSetPanelRates(
-                if (glassesScreen == null && !bottomOutputActive) PerfMode.panelRates(this, mirrorRefreshLimit(), panelHeldHz)
+                if (glassesScreen == null && !bottomOutputActive) PerfMode.panelRates(this, panelRefreshLimit(), panelHeldHz)
                 else IntArray(0),
             )
             val hz = refreshHz()
@@ -4733,7 +4741,7 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
     private val contentRateListener = WaylandCompositor.ContentRateListener { fps ->
         runOnUiThread {
             if (isDestroyed) return@runOnUiThread
-            val changed = if (fps > 0) contentCadence.note(fps, PerfMode.panelRates(this, mirrorRefreshLimit(), panelHeldHz))
+            val changed = if (fps > 0) contentCadence.note(fps, PerfMode.panelRates(this, panelRefreshLimit(), panelHeldHz))
                           else contentCadence.reset()
             if (changed) {
                 Log.i(TAG, "perf: steady content rate " + contentCadence.rate + " fps")
