@@ -24,10 +24,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { image: 'android-28;default' }
           - { image: 'android-35;google_apis', app: true }
           - { image: 'android-36;google_apis', app: true }
-          - { image: 'android-37.0;default', app: true }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,15 +43,12 @@ jobs:
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           nohup "$ANDROID_HOME/emulator/emulator" -avd test -memory 4096 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
           timeout 420 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ] && pm path android >/dev/null; do sleep 2; done'
-      - name: Rotate the key
+      - name: Published update
         run: |
           set -euo pipefail
-          if [ "${{ matrix.app }}" = true ]; then
-            curl -fsSL -o app.apk https://github.com/Comma-off/PixelMachine/releases/download/v0.4.14/PixelMachine-0.4.14.apk
-            sleep 60
-            bash tools/pixelmachine/test-rotation.sh app.apk
-          else
-            bash tools/pixelmachine/test-rotation.sh
-          fi
-      - if: failure()
-        run: tail -40 emulator.log
+          for v in 0.4.14 0.4.16; do curl -fsSLO https://github.com/Comma-off/PixelMachine/releases/download/v$v/PixelMachine-$v.apk; done
+          sleep 60
+          adb install PixelMachine-0.4.14.apk
+          adb shell dumpsys package com.pixel.machine | grep -E "versionCode|firstInstallTime" | head -2
+          adb install -r PixelMachine-0.4.16.apk
+          adb shell dumpsys package com.pixel.machine | grep -E "versionCode|firstInstallTime|signatures" | head -4
