@@ -282,10 +282,6 @@ private fun Content(
         CompanionsPage(modifier.padding(horizontal = padH).padding(top = padV))
         return
     }
-    if (selected == "updates") {
-        UpdatesPage(s, a, modifier.padding(horizontal = padH).padding(top = padV))
-        return
-    }
     if (selected == "steam") {
         Box(modifier) {
             SteamHome(s, a, Modifier.fillMaxSize())

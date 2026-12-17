@@ -242,6 +242,10 @@ private val storesLoaded = { com.droiddeck.launcher.stores.StoresState.accountsL
 /** Every preview above, for the render test. Add a case when adding a preview. */
 internal val previewCases: List<PreviewCase> = portsPreviewCases + componentsPreviewCases + nexusPreviewCases + listOf(
     PreviewCase("steam-tab") { Launcher("steam") },
+    PreviewCase("steam-update") { PreviewHost { FrontEndScreen(sampleState(navigate = "steam", updates = sampleUpdate()), sampleActions) } },
+    PreviewCase("steam-updating") { PreviewHost { FrontEndScreen(sampleState(navigate = "steam", updates = sampleUpdate("Downloading", 42)), sampleActions) } },
+    PreviewCase("settings-list-update") { PreviewHost { FrontEndScreen(sampleState(navigate = "setup", updates = sampleUpdate()), sampleActions) } },
+    PreviewCase("settings-updates") { PreviewHost { FrontEndScreen(sampleState(navigate = "updates", updates = sampleUpdate()), sampleActions) } },
     PreviewCase("library", storesLoaded) { Launcher("games") },
     PreviewCase("library-empty", storesLoaded) { Launcher("games", games = emptyList()) },
     PreviewCase("library-ratings", storesLoaded) { RatedLibrary() },

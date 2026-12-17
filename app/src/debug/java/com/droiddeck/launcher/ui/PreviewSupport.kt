@@ -55,13 +55,23 @@ internal fun sampleState(
     frozen: androidx.compose.ui.graphics.ImageBitmap? = null,
     storesSort: String = com.droiddeck.launcher.session.SessionPrefs.STORES_SORTS.first(),
     pageKey: String? = null,
+    updates: UpdatesState = UpdatesState(),
 ): FrontEndState = FrontEndState(
     installed = "ubuntu-r1", ready = ready, available = "ubuntu-r1", busy = false, stage = "", percent = 0,
     desktopInstalled = true, offlineAccount = null, frameGenLabel = "Off", romsDir = null, logsEnabled = true,
     steamGames = games, emulators = emptyList(), running = if (frozen != null) "Sonic Mania" else null, navigate = navigate,
     frozenSessions = if (frozen != null) listOf(FrozenEntry("slot-1", "Sonic Mania", System.currentTimeMillis() - 12 * 60_000, 2_100_000_000L, frozen)) else emptyList(),
-    sessionSnapshots = frozen != null, sessionRunning = frozen != null, storesSort = storesSort, pageKey = pageKey,
+    sessionSnapshots = frozen != null, sessionRunning = frozen != null, storesSort = storesSort, pageKey = pageKey, updates = updates,
 )
+
+internal fun sampleUpdate(stage: String? = null, percent: Int = -1): UpdatesState {
+    val apk = com.droiddeck.launcher.update.AppUpdates.Apk("PixelMachine-99.0.apk", "", 206_135_526L, "", "com.pixel.machine", 9_999_999, "")
+    val release = com.droiddeck.launcher.update.AppUpdates.Release(
+        "v99.0", "PixelMachine 99.0", "The home screen shows a card when a new version is out.", "a".repeat(40), 0, "99.0", 9_999_999,
+        System.currentTimeMillis() - 2 * 3_600_000L, "", apk,
+    )
+    return UpdatesState(com.droiddeck.launcher.update.AppUpdates.Catalog(release, null, emptyList(), System.currentTimeMillis()), stage = stage, percent = percent)
+}
 
 internal val sampleActions: FrontEndActions = FrontEndActions(
     onPlay = {}, onPlayDesktopUi = {}, onSteamGame = {}, onDesktop = {}, onEmulator = {}, onRom = {}, onResume = {},

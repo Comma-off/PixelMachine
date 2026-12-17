@@ -195,6 +195,15 @@ internal fun SteamHome(s: FrontEndState, a: FrontEndActions, modifier: Modifier)
     }
     Box(modifier) {
         StartPage(Modifier) { wide ->
+            val u = s.updates
+            val update = u.catalog?.let { com.droiddeck.launcher.update.AppUpdates.release(it, u.follow) }
+            if (u.hasUpdate && update != null) {
+                val open = { SetupTabs.openSection = SettingsSection.UPDATES }
+                UpdateCard(update.version ?: update.tag, u.stage, u.percent, onOpen = open) {
+                    open()
+                    if (!s.sessionRunning) a.updates.onInstall(update)
+                }
+            }
             if (wide) {
                 val tall = (maxHeight * 0.6f).coerceIn(324.dp, 400.dp)
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {

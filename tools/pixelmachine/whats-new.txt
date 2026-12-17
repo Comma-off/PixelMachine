@@ -1,3 +1,4 @@
-0.4.11
+0.4.12
 
-- PixelMachine now updates itself: it looks for new releases on GitHub, tells you when there is one, and installs it from the Updates page.
+- The home screen shows a card when a new version is out, with a button that installs it.
+- Updates moved from More to Settings.

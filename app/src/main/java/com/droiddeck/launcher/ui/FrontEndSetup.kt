@@ -96,6 +96,7 @@ import com.droiddeck.launcher.R
 internal enum class CheckState { OK, WARN, BUSY }
 
 private val OVERVIEW_TAB = SettingsSection.OVERVIEW.ordinal
+private val UPDATES_TAB = SettingsSection.UPDATES.ordinal
 private val PERFORMANCE_TAB = SettingsSection.PERFORMANCE.ordinal
 private val CONTROLLER_TAB = SettingsSection.CONTROLLER.ordinal
 private val GLASSES_TAB = SettingsSection.GLASSES.ordinal
@@ -280,7 +281,7 @@ internal fun SetupPanel(
             if (wide) Column(Modifier.width(320.dp)) {
                 PageHeader(stringResource(R.string.setup_title))
                 search(Modifier.fillMaxWidth().padding(bottom = 12.dp))
-                SettingsSectionList(tab, chipFocus, Modifier.weight(1f), attention = passing < checks.size, onPick = pick)
+                SettingsSectionList(tab, chipFocus, Modifier.weight(1f), attention = passing < checks.size, update = s.updates.hasUpdate, onPick = pick)
             }
             Column(Modifier.weight(1f)) {
             if (atList) {
@@ -290,8 +291,8 @@ internal fun SetupPanel(
                 BackLink(stringResource(R.string.setup_title), compact = true) { inSection = false }
                 PageHeader(tabs[tab])
             } else PageHeader(if (listing || history) stringResource(R.string.settings_search) else tabs[tab])
-            val fixed = tab == CONTROLLER_TAB && !listing && !history && !atList
-            if (atList && !listing && !history) SettingsSectionList(null, chipFocus, Modifier.weight(1f), attention = passing < checks.size, onPick = pick)
+            val fixed = (tab == CONTROLLER_TAB || tab == UPDATES_TAB) && !listing && !history && !atList
+            if (atList && !listing && !history) SettingsSectionList(null, chipFocus, Modifier.weight(1f), attention = passing < checks.size, update = s.updates.hasUpdate, onPick = pick)
             else Column(modifier = Modifier.weight(1f).fillMaxWidth().then(if (fixed) Modifier else Modifier.verticalScroll(rememberScrollState())).padding(bottom = if (fixed) 0.dp else 24.dp)) {
                 if (listing) SettingsSearchResults(query, frostRow, focusFirst = fromHistory, onSearched = keepSearch) { section -> pick(section.ordinal) }
                 else if (history) SettingsSearchHistoryList(onPick = { fromHistory = true; query = it }) { SettingsSearchHistory.clear(ctx) }
@@ -470,6 +471,7 @@ internal fun SetupPanel(
                             }
                         a.performancePanel { MemoryGroup(s, a, host, onPairWirelessDebugging) }
                     }
+                    UPDATES_TAB -> UpdatesPage(s, a, Modifier.fillMaxSize())
                     CONTROLLER_TAB -> {
                         val controller = s.controller
                         if (controller != null && a.controller != null) InputSettingsPage(onBack = { pick(OVERVIEW_TAB) }, embedded = true)

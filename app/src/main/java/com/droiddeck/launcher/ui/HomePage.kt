@@ -144,6 +144,35 @@ internal fun SplitAction(openTag: String, onOptions: () -> Unit, trailFocus: Foc
     }
 }
 
+/** Says that a new version of the app is out. The card opens its page, and the button also starts the update. */
+@Composable
+internal fun UpdateCard(version: String, stage: String?, percent: Int, onOpen: () -> Unit, onUpdate: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val pal = LocalPalette.current
+    val src = remember { MutableInteractionSource() }
+    val hot = rememberHot(src)
+    val detail = when {
+        stage == null -> stringResource(R.string.upd_droiddeck_version, version)
+        percent >= 0 -> stringResource(R.string.upd_stage_percent, stage, percent)
+        else -> stringResource(R.string.upd_stage, stage)
+    }
+    Row(
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+        modifier = Modifier.fillMaxWidth().paneItem("home:update").testTag("home-update").clip(TileShape).background(colors.tertiaryContainer)
+            .glideBorder(hot, TileShape, pal.signal)
+            .hoverable(src).clickable(interactionSource = src, indication = LocalIndication.current, role = Role.Button, onClick = onOpen)
+            .controllerConfirm(onClick = onOpen)
+            .padding(16.dp),
+    ) {
+        Icon(updatesIcon(BuildKind.STABLE), null, tint = colors.onTertiaryContainer, modifier = Modifier.size(28.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.upd_available), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colors.onTertiaryContainer)
+            Text(detail, fontSize = 14.sp, color = colors.onTertiaryContainer)
+        }
+        if (stage == null) PrimaryButton(stringResource(R.string.common_update), modifier = Modifier.testTag("home-update-install"), onClick = onUpdate)
+    }
+}
+
 @Composable
 internal fun StartHeading(text: String, trailing: @Composable RowScope.() -> Unit = {}) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(start = 4.dp)) {

@@ -324,17 +324,15 @@ internal fun railLabelIcon(key: String): Pair<Int, ImageVector> = when (key) {
     "npu" -> R.string.rail_npu to Icons.Filled.Memory
     COMPANIONS_TAB -> R.string.rail_companions to Icons.Filled.Extension
     NEXUS_TAB -> R.string.rail_nexus to Icons.Filled.Build
-    NavTabs.MORE -> R.string.rail_more to Icons.Filled.MoreHoriz
-    else -> R.string.rail_updates to updatesIcon(RunningBuild.kind())
+    else -> R.string.rail_more to Icons.Filled.MoreHoriz
 }
 
 internal fun setupNeedsAttention(s: FrontEndState): Boolean = !s.ready || (s.available != null && s.available != s.installed) ||
     PhantomProcessLimit.blocksSteam(s.phantomProcessStatus)
 
 internal fun railBadge(s: FrontEndState, key: String, setupNeedsAttention: Boolean = setupNeedsAttention(s)): Boolean = when (key) {
-    "setup" -> setupNeedsAttention
+    "setup" -> setupNeedsAttention || s.updates.hasUpdate
     "sync" -> com.droiddeck.launcher.sync.Syncthing.needsAttention
-    "updates" -> s.updates.hasUpdate
     PORTS_TAB -> com.droiddeck.launcher.ports.PortsState.updates.isNotEmpty()
     NavTabs.MORE -> NavTabs.more(s).any { it != NavTabs.MORE && railBadge(s, it, setupNeedsAttention) }
     else -> false

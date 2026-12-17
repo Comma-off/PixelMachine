@@ -48,9 +48,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.droiddeck.launcher.R
 
 private val SettingsSection.icon: ImageVector get() = when (this) {
     SettingsSection.OVERVIEW -> Icons.Filled.CheckCircle
+    SettingsSection.UPDATES -> updatesIcon(RunningBuild.kind())
     SettingsSection.PERFORMANCE -> Icons.Filled.Speed
     SettingsSection.CONTROLLER -> Icons.Filled.SportsEsports
     SettingsSection.GLASSES -> Icons.Filled.Visibility
@@ -60,7 +62,7 @@ private val SettingsSection.icon: ImageVector get() = when (this) {
 
 /** The sections of Settings as one segmented list. [selected] is null where the list is a page of its own. */
 @Composable
-internal fun SettingsSectionList(selected: Int?, focus: List<FocusRequester>, modifier: Modifier = Modifier, attention: Boolean = false, onPick: (Int) -> Unit) {
+internal fun SettingsSectionList(selected: Int?, focus: List<FocusRequester>, modifier: Modifier = Modifier, attention: Boolean = false, update: Boolean = false, onPick: (Int) -> Unit) {
     val context = LocalContext.current
     val sections = SettingsSection.entries
     val summaries = remember(context) {
@@ -71,8 +73,12 @@ internal fun SettingsSectionList(selected: Int?, focus: List<FocusRequester>, mo
     Column(modifier.verticalScroll(rememberScrollState()).focusGroup().selectableGroup().padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(ConnectedGap)) {
         sections.forEachIndexed { i, section ->
             SectionRow(
-                stringResource(section.title), summaries[i], section.icon, i, sections.size, i == selected,
-                attention = attention && section == SettingsSection.OVERVIEW,
+                stringResource(section.title),
+                if (section != SettingsSection.UPDATES) summaries[i]
+                else if (update) stringResource(R.string.upd_available)
+                else stringResource(R.string.upd_droiddeck_version, com.droiddeck.launcher.BuildConfig.VERSION_NAME),
+                section.icon, i, sections.size, i == selected,
+                attention = attention && section == SettingsSection.OVERVIEW || update && section == SettingsSection.UPDATES,
                 Modifier.focusRequester(focus[i]).testTag("settings-section-${section.key}"),
             ) { onPick(i) }
         }

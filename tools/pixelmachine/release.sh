@@ -28,7 +28,7 @@ if [ -n "${RELEASE_KEYSTORE_B64:-}" ]; then
 else
   cp "${apks[0]}" "$apk"
   flags+=(--prerelease)
-  signed="It is signed with Android's public test key, so Android cannot tell this APK from one somebody else built. Only install it from this page or from the app's Updates page."
+  signed="It is signed with Android's public test key, so Android cannot tell this APK from one somebody else built. Only install it from this page or from the app's update page."
 fi
 signer=$("$tools/apksigner" verify --print-certs "$apk" | sed -n 's/^.*certificate SHA-256 digest: //p' | head -1)
 if [ "$signer" != "$(tr -d '[:space:]' < keystore/release-signer.sha256)" ]; then

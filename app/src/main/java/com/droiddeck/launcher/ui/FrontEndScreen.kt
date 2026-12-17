@@ -532,7 +532,8 @@ private fun FrontEndScreenBody(s: FrontEndState, a: FrontEndActions, page: (@Com
             "stores:downloads" -> selected = "downloads"
             "components" -> a.onComponents(true)
             // A page open over the rail (Components, Performance) would keep covering the NPU tab.
-            "npu", "updates" -> { if (s.pageKey != null) a.onPageBack(); selected = target }
+            "npu" -> { if (s.pageKey != null) a.onPageBack(); selected = target }
+            "updates" -> SetupTabs.openSection = SettingsSection.UPDATES
             "setup:launcher" -> { SetupTabs.openLauncher = true; selected = "setup" }
             com.droiddeck.launcher.sync.SyncthingService.NAV -> com.droiddeck.launcher.sync.Syncthing.requestOpen()
             "setup:integration" -> { SetupTabs.openOverview = true; selected = "setup" }
@@ -641,6 +642,8 @@ private fun FrontEndScreenBody(s: FrontEndState, a: FrontEndActions, page: (@Com
     BackHandler(enabled = !processSettingsPageVisible && backToMore) {
         selected = NavTabs.MORE
     }
+    // Updates was a tab of its own until 0.4.12, and Android can bring that page back after the app updates.
+    LaunchedEffect(Unit) { if (selected == "updates") SetupTabs.openSection = SettingsSection.UPDATES }
     LaunchedEffect(s.soundtracksEnabled) {
         if (!s.soundtracksEnabled && (selected == "soundtracks" || selected.startsWith("sound:"))) selected = "games"
     }
